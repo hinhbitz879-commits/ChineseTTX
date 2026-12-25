@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🌈 生活万花筒 · 写作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.92);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3d3a35;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+        }
+
+        .header .badge {
+            background: #d6e6df;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #1e3b31;
+            font-weight: 600;
+            border: 1px solid #c2d6cb;
+        }
+
+        .card {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #a8b8c9;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #3a5a6b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #dacfc4;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2f2a26;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #f0f7f0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1f4d3d;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f0ea;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d3a;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        .writing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 6px;
+            font-size: 16px;
+        }
+
+        .writing-table th {
+            background: #e8f0ea;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #1f4d3d;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .writing-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8ddd2;
+            vertical-align: top;
+        }
+
+        .writing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .writing-table .step {
+            font-weight: 700;
+            color: #2d5a4a;
+            width: 80px;
+        }
+
+        .writing-table .example {
+            color: #5d4a3a;
+            font-style: italic;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .mini-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mini-card .desc {
+            color: #4a403a;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .mini-card .ex {
+            color: #7d6a5a;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe5;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #a8b8c9;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #4a6a8a;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #d6e6df;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3b31;
+            border: 2px solid #b8d0c0;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #b8d0c0;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #c9d8d0;
+            font-weight: 600;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #f5efe8;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5d4a3a;
+            border: 1px solid #e0d5c8;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #a8b8c9;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #3a5a6b;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #2f2a26;
+        }
+
+        .fanwen .comment {
+            background: #f5f0ea;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #5d4a3a;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .fanwen .comment strong {
+            color: #3a5a6b;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #5d4a3a;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #7d6a5a;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .material-card .emoji-big {
+            font-size: 28px;
+        }
+
+        .material-card .name {
+            font-weight: 600;
+            color: #2d5a4a;
+            font-size: 15px;
+        }
+
+        .material-card .info {
+            font-size: 13px;
+            color: #7d6a5a;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .writing-table td {
+                padding: 8px 10px;
+                font-size: 15px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🌈 生活万花筒
+                <small>四年级 · 第五单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：选一件印象深刻的事 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🔍</span> 第一步：选一件“印象深刻”的事
+            </div>
+            <div class="card-content">
+                <p><strong>生活就像一个万花筒，每天都有各种各样的事发生。从这些方面来找素材：</strong></p>
+                <div class="material-grid">
+                    <div class="material-card">
+                        <div class="emoji-big">🎉</div>
+                        <div class="name">高兴的事</div>
+                        <div class="info">获奖、过生日、收到礼物、出去玩、交新朋友</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">😢</div>
+                        <div class="name">难过的事</div>
+                        <div class="info">考试没考好、和朋友吵架、心爱的东西丢了</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">😂</div>
+                        <div class="name">有趣的事</div>
+                        <div class="info">闹笑话、学新本领、和宠物玩、家庭趣事</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">🌟</div>
+                        <div class="name">难忘的事</div>
+                        <div class="info">第一次做某件事、帮助别人、看了一场特别的表演</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">🌱</div>
+                        <div class="name">成长的事</div>
+                        <div class="info">学会了什么、明白了什么道理、发现自己长大了</div>
+                    </div>
+                </div>
+                <p style="background:#f5f0ea; padding:10px 16px; border-radius:14px; margin-top:8px;">
+                    💡 <strong>小提示：</strong>选一件 <span class="highlight">“亲身经历”</span> 的事，这样你才能写得真实、有感情！
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块2：写作支架 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🏗️</span> 第二步：把一件事写清楚
+            </div>
+            <div class="card-content">
+                <p style="background:#f0f7f0; padding:8px 16px; border-radius:14px; margin-bottom:12px;">
+                    📖 <strong>语文要素：</strong>写一件事，<span class="highlight">把事情写清楚</span>。
+                </p>
+                <p>怎么才能把一件事写得清清楚楚、让别人一看就懂？按 <strong>“三步法”</strong> 来写：</p>
+
+                <table class="writing-table">
+                    <thead>
+                        <tr>
+                            <th style="width:80px;">步骤</th>
+                            <th style="width:100px;">写什么</th>
+                            <th>怎么写</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag">第1步</span></td>
+                            <td><strong>起因</strong></td>
+                            <td>事情发生在什么时候？什么情况下发生的？<br/>
+                                <span class="example">“星期天下午，我在公园里学骑自行车。”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第2步</span></td>
+                            <td><strong>经过</strong><br/><span style="font-size:13px; color:#8a7a6e;">（重点详写）</span></td>
+                            <td>过程中发生了什么？你做了什么？别人做了什么？<br/>
+                                <span class="example">“我骑上自行车，摇摇晃晃地向前……”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第3步</span></td>
+                            <td><strong>结果</strong></td>
+                            <td>最后怎么样了？你有什么感受？<br/>
+                                <span class="example">“我终于学会了！我开心极了。”</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size:15px; color:#5d4a3a; margin-top:6px;">
+                    ✅ <strong>记住：</strong>按 <span class="highlight">“起因→经过→结果”</span> 的顺序写，其中 <span class="highlight">“经过”</span> 要写得最详细！
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块3：思维导图 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🧠</span> 第三步：可以这样写（思维导图）
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">🌈 生活万花筒</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node">📌 开头</div>
+                            <div class="sub">
+                                <span class="leaf">直接入题</span>
+                                <span class="leaf">倒叙开头</span>
+                                <span class="leaf">悬念开头</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">📝 正文</div>
+                            <div class="sub">
+                                <span class="leaf">起因（略）</span>
+                                <span class="leaf">经过（详）</span>
+                                <span class="leaf">结果（略）</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">🔚 结尾</div>
+                            <div class="sub">
+                                <span class="leaf">感受式</span>
+                                <span class="leaf">总结式</span>
+                                <span class="leaf">呼应式</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：写作锦囊 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🎨</span> 第四步：把事写生动
+            </div>
+            <div class="card-content">
+                <p><strong>🌟 把“经过”写具体的三个法宝</strong></p>
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">🏃</span>
+                        <div class="label">写动作</div>
+                        <div class="desc">写清楚人物的动作、表情</div>
+                        <div class="ex">“我紧紧地抓住车把，脚用力一蹬……”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">💬</span>
+                        <div class="label">写语言</div>
+                        <div class="desc">写出人物说的话</div>
+                        <div class="ex">“爸爸鼓励我说：‘别怕，我扶着你！’”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">💖</span>
+                        <div class="label">写感受</div>
+                        <div class="desc">写出当时的心情、想法</div>
+                        <div class="ex">“我心里像揣了一只小兔子，怦怦直跳。”</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>🌟 写“经过”的常用方法——把事情“拉长”</strong></p>
+                <table class="writing-table" style="font-size:15px;">
+                    <thead>
+                        <tr>
+                            <th style="width:100px;">阶段</th>
+                            <th style="width:120px;">可以写什么</th>
+                            <th>示例</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag">开始</span></td>
+                            <td>刚开始的样子、心情</td>
+                            <td><span class="example">“我小心翼翼地跨上车，腿有点发抖。”</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">中段</span></td>
+                            <td>发生了什么、遇到什么困难、怎么解决的</td>
+                            <td><span class="example">“刚骑了两步，车子就歪向一边，我赶紧用脚撑地……”</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">最后</span></td>
+                            <td>事情的结果、成功或失败</td>
+                            <td><span class="example">“经过一次又一次的尝试，我终于能骑出一段距离了！”</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top:16px;"><strong>🌟 用上好词好句</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📖 好词积累</div>
+                        <div class="desc">
+                            <span class="tag">紧张</span> 忐忑不安、心怦怦跳、提心吊胆、胆战心惊、手心冒汗<br/>
+                            <span class="tag">高兴</span> 兴高采烈、眉开眼笑、欢呼雀跃、喜出望外、心花怒放<br/>
+                            <span class="tag">难忘</span> 记忆犹新、历历在目、刻骨铭心、念念不忘
+                        </div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">✨ 好句示例</div>
+                        <div class="ex">“我的心像装了一只小兔子，怦怦地跳个不停。”</div>
+                        <div class="ex">“时间一分一秒地过去，我越来越着急。”</div>
+                        <div class="ex">“那一刻，我激动得说不出话来，眼泪在眼眶里打转。”</div>
+                        <div class="ex">“这件事虽然已经过去很久了，但每当想起来，我还是会忍不住笑出声。”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：好开头和好结尾 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🚀</span> 第五步：好开头和好结尾
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div>
+                        <p><strong>📌 好开头（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>直接入题</td><td>“在我的生活中，有许多难忘的事，其中最让我印象深刻的是学骑自行车。”</td></tr>
+                                <tr><td>倒叙开头</td><td>“每当我看到别人骑自行车时，就会想起自己学骑车的那一天。”</td></tr>
+                                <tr><td>悬念开头</td><td>“你第一次学骑自行车是什么时候？让我来告诉你我的故事。”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p><strong>📌 好结尾（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>感受式</td><td>“通过这件事，我明白了一个道理：只要不放弃，就一定能成功。”</td></tr>
+                                <tr><td>总结式</td><td>“这就是我最难忘的一件事，它让我成长了许多。”</td></tr>
+                                <tr><td>呼应式</td><td>“现在，我已经能熟练地骑自行车了。但学骑车的那一天，我永远都不会忘记。”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块6：写作清单 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">✅</span> 第六步：写完对照检查
+            </div>
+            <div class="card-content">
+                <ul class="checklist">
+                    <li><span class="box">☐</span> 选了一件自己亲身经历的事</li>
+                    <li><span class="box">☐</span> 写出了事情发生的时间、地点</li>
+                    <li><span class="box">☐</span> 写清楚了事情的起因、经过、结果</li>
+                    <li><span class="box">☐</span> “经过”部分写得最详细（有动作、语言、感受）</li>
+                    <li><span class="box">☐</span> 按事情发展的顺序来写</li>
+                    <li><span class="box">☐</span> 写出了自己的感受和想法</li>
+                    <li><span class="box">☐</span> 语句通顺，没有错别字</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块7：范文引路 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📖</span> 第七步：范文引路
+            </div>
+            <div class="card-content">
+                <div class="fanwen">
+                    <div class="title">🚲 学骑自行车</div>
+                    <div class="body">
+                        <p>每当我看到别人骑自行车时，就会想起自己学骑车的那一天。</p>
+                        <p>那是去年暑假的一个星期天，天气晴朗。爸爸对我说：“今天天气这么好，我们去学骑自行车吧！”我一听，又兴奋又紧张——兴奋是因为我终于可以学骑车了，紧张是因为我害怕摔倒。</p>
+                        <p>爸爸扶着自行车，我小心翼翼地跨上车座。我的脚踩在踏板上，手紧紧地握住车把，心里像揣了一只小兔子，怦怦直跳。爸爸在后面扶着车座说：“别怕，眼睛看前方，用力踩！”我深吸一口气，用力一蹬，车子果然动了！</p>
+                        <p>可是没骑出几米，车子就摇摇晃晃起来，像喝醉了酒一样。我慌得大叫：“爸爸，快扶住我！”爸爸赶紧扶稳车子，我才松了口气。可爸爸一松手，车子又开始摇晃，我一下子摔倒在地上，膝盖擦破了皮，疼得我眼泪都快流出来了。</p>
+                        <p>爸爸跑过来扶起我，拍拍我身上的土说：“没关系，学骑车哪有不摔跤的？再来一次！”我咬着牙站起来，心想：别人都能学会，我为什么不能？于是我又坐上了车座。</p>
+                        <p>这一次，我牢记爸爸教我的方法——眼睛看前方，身体保持平衡。我慢慢地、稳稳地踩着踏板，竟然骑出了一大段距离！我激动地大喊：“爸爸，我会骑了！”等我停下来回头看，发现爸爸早就松开了手，原来我真的是自己骑的！</p>
+                        <p>那天下午，我终于学会了骑自行车。虽然摔了几跤，但我特别开心。这件事让我明白了一个道理：只要不放弃，就一定能成功。现在我已经能骑着自行车在小区里自由穿梭了，但学骑车的那一天，我永远都不会忘记。</p>
+                    </div>
+                    <div class="comment">
+                        <strong>📝 点评：</strong> 这篇文章按“起因→经过→结果”的顺序，把学骑自行车的过程写得清清楚楚。“经过”部分写得最详细，用上了动作描写、语言描写和心理描写，让读者仿佛身临其境。结尾写出了收获和感受，点明了主题。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块8：教学建议 -->
+        <div class="card" style="border-left-color:#c9a87a;">
+            <div class="card-title">
+                <span class="emoji">🧑‍🏫</span> 教师教学建议
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">💬 先说后写</div>
+                        <div class="desc">让学生在小组里说说自己要写的事，互相提问补充，把事情的经过想清楚再动笔。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">📊 画流程图</div>
+                        <div class="desc">让学生画一画事情的“起因→经过→结果”流程图，帮助理清思路。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🔍 重点突破“经过”</div>
+                        <div class="desc">用“放大镜法”——把最精彩的一刻“放大”来写，写出动作、语言、表情、心理。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">👀 用好“五感”</div>
+                        <div class="desc">写事的时候也要用上五感——当时看到了什么？听到了什么？感受到了什么？</div>
+                    </div>
+                </div>
+                <div style="margin-top:10px; background:#f5f0ea; padding:10px 16px; border-radius:14px;">
+                    <strong>📌 题目自拟：</strong>“生活万花筒”是主题，习作题目可以自己拟，如 <span class="highlight">“第一次______”</span>、<span class="highlight">“难忘的______”</span>、<span class="highlight">“那次，我______了”</span> 等，题目要吸引人。
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div style="text-align:center; margin-top:16px; padding-top:16px; border-top:2px solid #e6ddd0; color:#8a7a6e; font-size:15px;">
+            📚 部编版四年级上册 · 第五单元习作 · 深度预习
+        </div>
+    </div>
+</body>
+</html>

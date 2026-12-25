@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🍶 22 古诗三首芙蓉楼送辛渐 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fcfaf2;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(20, 184, 166, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(217, 119, 6, 0.08) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.02);
+            padding: 24px;
+            border: 1px solid #ebd6bf;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #0d9488;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f766e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #fffbeb;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #fef3c7;
+            color: #d97706;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #fcf9f2;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #ebd6bf;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #0d9488;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f766e;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #ebd6bf;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #451a03;
+        }
+
+        .poem-box {
+            background: #fffbeb;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            font-size: 19px;
+            line-height: 2;
+            border: 1px solid #fef3c7;
+            margin: 10px 0;
+            color: #78350f;
+            font-family: 'STKaiti', 'KaiTi', Georgia, serif;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #0d9488;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #fafaf9;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #f0fdfa;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #115e59;
+            border-left: 3px solid #0d9488;
+        }
+
+        .btn-primary {
+            background: #fde68a;
+            border: 1px solid #fcd34d;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #78350f;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #0d9488;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🍶 22 古诗三首 · 芙蓉楼送辛渐
+                <small>四年级下册 · 第七单元 · 第22课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📁 古诗档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">作者</span> 王昌龄，唐代著名边塞诗人，被誉为“七绝圣手”或“诗家天子”。</p>
+                        <p><span class="tag">题材</span> 送别诗（情景交融，表白心志）。</p>
+                        <p><span class="tag">人物关系</span> 辛渐是诗人的朋友，当时正要动身前往洛阳。诗人此时被贬在江苏润州（镇江）。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">📖 古诗原文 & 译文</div>
+                    <div class="module-content">
+                        <div class="poem-box">
+                            <strong>《芙蓉楼送辛渐》</strong><br/>
+                            寒雨连江夜入吴，平明送客楚山孤。<br/>
+                            洛阳亲友如相问，一片冰心在玉壶。
+                        </div>
+                        <p style="margin-top: 10px; border-top: 1px dashed #ebd6bf; padding-top: 8px;">
+                            <strong>【大意译文】：</strong><br/>
+                            冷雨迷蒙，笼罩着漫漫大江，夜色里悄然进入了吴地。<br/>
+                            清晨，我在这芙蓉楼送别你，望着你渐渐远去，只剩下楚山孤独地耸立。<br/>
+                            如果你到了洛阳，那里的亲戚朋友问起我的近况，请替我转告他们：我依然坚贞不改，就像盛在玉壶里的冰块一样，高洁无瑕、清白正直。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 重点词汇注释</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>芙蓉楼：</strong>润州（今江苏镇江）的名胜。</p>
+                        <p>🔹 <strong>平明：</strong>清晨，天刚亮的时候。</p>
+                        <p>🔹 <strong>楚山孤：</strong>远处的山。这里既指山峦显得孤寂，也代指诗人自己的孤高、傲岸不屈。</p>
+                        <p>🔹 <strong>冰心：</strong>比喻心灵纯洁清白、高尚圣洁。</p>
+                        <p>🔹 <strong>玉壶：</strong>莹洁透明的玉质水壶，常用来比喻廉洁、高洁。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度赏析（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ “一片冰心在玉壶”表达了诗人怎样的思想感情？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                这是这首诗的<strong>千古名句</strong>。当时诗人正处于贬官失意的困境，且遭到朝廷奸邪之人的诽谤诋毁。诗人没有在信中诉苦，而是借由“玉壶盛冰”表明自己即使身处困厄，依然坚守廉洁清白、高洁傲岸的节操，绝对不会与世俗同流合污的信念。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 诗的前两句在景物描写上有什么特点？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                ① <strong>动静、时空交织：</strong>首句写夜雨（动景，由远及近），次句写晨景（静景，视野辽阔）。<br/>
+                                ② <strong>情景交融：</strong>用“寒雨”、“楚山孤”营造冷漠凄凉的送别氛围，衬托出诗人和朋友分别时内心的落寞与孤苦，也隐喻诗人傲然独立的风骨。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #0d9488;">🎮 古诗精魂智慧闯关</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '《芙蓉楼送辛渐》中，“一片冰心在玉壶”的作者是谁？',
+                options: ['A. 李白', 'B. 王昌龄', 'C. 杜甫', 'D. 白居易'],
+                answer: 1,
+                explanation: '《芙蓉楼送辛渐》是盛唐著名边塞诗人王昌龄贬官江南时所写。'
+            },
+            {
+                question: '诗句“平明送客楚山孤”中，“平明”一词的正确释义是？',
+                options: ['A. 平安和明白', 'B. 傍晚黄昏时分', 'C. 清晨，天刚亮的时候', 'D. 寂静的深夜'],
+                answer: 2,
+                explanation: '“平明”在文言文中专指清晨，天刚亮的时候。'
+            },
+            {
+                question: '诗句“一片冰心在玉壶”中，诗人用“冰心玉壶”来比喻什么？',
+                options: ['A. 自己身体非常寒冷', 'B. 赞美玉质茶壶极其华贵', 'C. 表明自己为官廉洁清白、高洁不屈的操守', 'D. 劝朋友买茶壶带回洛阳'],
+                answer: 2,
+                explanation: '“冰心”和“玉壶”完美契合，比喻内心清白无暇、坚守道德底线的高尚人格。'
+            },
+            {
+                question: '下列关于本诗的说法，表述不正确的一项是？',
+                options: ['A. 这是一首融抒情、叙事、表白心志于一体的经典送别诗', 'B. 诗中的“孤”字，不仅写出了山色，更托物言志，象征诗人高洁独立的性格', 'C. 诗人王昌龄被贬到江南后生活极度奢华，因此写信给洛阳炫耀玉壶', 'D. 诗中“寒雨连江”写出了凄凉的别离氛围'],
+                answer: 2,
+                explanation: '王昌龄当时是被贬官，处境堪忧，他用冰心玉壶表明自己不受世俗玷污，绝非奢华炫耀。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">妙哉！你已经完美感悟了王昌龄的送别名作，冰心永驻！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

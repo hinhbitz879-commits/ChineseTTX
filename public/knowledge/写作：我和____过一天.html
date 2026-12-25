@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>✨ 我和____过一天 · 写作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.92);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3d3a35;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+        }
+
+        .header .badge {
+            background: #f6e9d0;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #5d4a2e;
+            font-weight: 600;
+            border: 1px solid #e0d0b8;
+        }
+
+        .card {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c9b09a;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #dacfc4;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2f2a26;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #f0f7f0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1f4d3d;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f0ea;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d3a;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        .writing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 6px;
+            font-size: 16px;
+        }
+
+        .writing-table th {
+            background: #e8f0ea;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #1f4d3d;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .writing-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8ddd2;
+            vertical-align: top;
+        }
+
+        .writing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .writing-table .step {
+            font-weight: 700;
+            color: #2d5a4a;
+            width: 80px;
+        }
+
+        .writing-table .example {
+            color: #5d4a3a;
+            font-style: italic;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .mini-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mini-card .desc {
+            color: #4a403a;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .mini-card .ex {
+            color: #7d6a5a;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe5;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #c9b09a;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #4a8a6a;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #f6e9d0;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #5d4a2e;
+            border: 2px solid #e0d0b8;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #d0c0b0;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #d0c8b8;
+            font-weight: 600;
+            color: #5a4a3a;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #f5efe8;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5d4a3a;
+            border: 1px solid #e0d5c8;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #c9b09a;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #5a4a3a;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #2f2a26;
+        }
+
+        .fanwen .comment {
+            background: #f5f0ea;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #5d4a3a;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .fanwen .comment strong {
+            color: #5a4a3a;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .character-card {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .character-card .emoji-big {
+            font-size: 32px;
+        }
+
+        .character-card .name {
+            font-weight: 600;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .character-card .info {
+            font-size: 13px;
+            color: #7d6a5a;
+            margin-top: 2px;
+        }
+
+        .tip-icon {
+            display: inline-block;
+            background: #fff8e1;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #7a6a3a;
+            border: 1px solid #f0e0c0;
+            margin-right: 4px;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #5d4a3a;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #7d6a5a;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .writing-table td {
+                padding: 8px 10px;
+                font-size: 15px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                ✨ 我和____过一天
+                <small>四年级 · 第四单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：选一个“特别的朋友” -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">✨</span> 第一步：选一个“特别的朋友”
+            </div>
+            <div class="card-content">
+                <p><strong>和谁过一天？从这些人物中选一个！</strong></p>
+                <div class="character-grid">
+                    <div class="character-card">
+                        <div class="emoji-big">🐵</div>
+                        <div class="name">孙悟空</div>
+                        <div class="info">勇敢 · 调皮 · 金箍棒</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="emoji-big">⚡</div>
+                        <div class="name">哪吒</div>
+                        <div class="info">勇敢 · 正义 · 风火轮</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="emoji-big">🏹</div>
+                        <div class="name">后羿</div>
+                        <div class="info">勇敢 · 神箭 · 保护人类</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="emoji-big">🌸</div>
+                        <div class="name">白雪公主</div>
+                        <div class="info">善良 · 温柔 · 和小动物说话</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="emoji-big">🧚</div>
+                        <div class="name">小美人鱼</div>
+                        <div class="info">勇敢 · 美丽 · 向往人类世界</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="emoji-big">🌙</div>
+                        <div class="name">嫦娥</div>
+                        <div class="info">美丽 · 孤独 · 月宫</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="emoji-big">🧞</div>
+                        <div class="name">阿拉丁</div>
+                        <div class="info">勇敢 · 善良 · 神灯</div>
+                    </div>
+                    <div class="character-card">
+                        <div class="emoji-big">🧚</div>
+                        <div class="name">彼得潘</div>
+                        <div class="info">永远长不大 · 冒险 · 梦幻岛</div>
+                    </div>
+                </div>
+                <p style="background:#f5f0ea; padding:10px 16px; border-radius:14px; margin-top:8px;">
+                    💡 <strong>小提示：</strong>选一个你 <span class="highlight">最熟悉、最喜欢</span> 的人物，这样你才能把他/她写活！
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块2：写作支架 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🏗️</span> 第二步：把想象的一天写清楚
+            </div>
+            <div class="card-content">
+                <p style="background:#f0f7f0; padding:8px 16px; border-radius:14px; margin-bottom:12px;">
+                    📖 <strong>语文要素：</strong>展开想象，写一个故事。
+                </p>
+                <p>怎么才能把“我和____过一天”写有趣呢？按 <strong>“三步法”</strong> 来写：</p>
+
+                <table class="writing-table">
+                    <thead>
+                        <tr>
+                            <th style="width:80px;">步骤</th>
+                            <th style="width:120px;">写什么</th>
+                            <th>怎么写</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag">第1步</span></td>
+                            <td><strong>怎么见面的？</strong></td>
+                            <td>写出相遇的方式。<br/>
+                                <span class="example">“早上醒来，我发现孙悟空站在我的床边！”<br/>“突然一道金光闪过，哪吒出现在我面前。”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第2步</span></td>
+                            <td><strong>去了哪里？<br/>做了什么？</strong></td>
+                            <td>写出 <strong>2-3件</strong> 有趣的事。<br/>
+                                <span class="example">“他带我飞上了天空……”<br/>“我们一起去了花果山……”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第3步</span></td>
+                            <td><strong>分开时说了什么？<br/>有什么感受？</strong></td>
+                            <td>写出离别和感受。<br/>
+                                <span class="example">“他临走时说……”<br/>“这一天我永远都不会忘记。”</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 模块3：思维导图 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🧠</span> 第三步：可以这样写（思维导图）
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">✨ 我和____过一天</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node">📌 开头</div>
+                            <div class="sub">
+                                <span class="leaf">梦境开头</span>
+                                <span class="leaf">突然出现</span>
+                                <span class="leaf">穿越相遇</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">📝 中间</div>
+                            <div class="sub">
+                                <span class="leaf">🎯 事件1</span>
+                                <span class="leaf">🎯 事件2</span>
+                                <span class="leaf">🎯 事件3</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">🔚 结尾</div>
+                            <div class="sub">
+                                <span class="leaf">梦境结尾</span>
+                                <span class="leaf">期待再见</span>
+                                <span class="leaf">珍藏回忆</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：写作锦囊 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🎨</span> 第四步：让想象更精彩
+            </div>
+            <div class="card-content">
+                <p><strong>🌟 想象要“大胆”又要“合理”</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left:4px solid #4a8a6a;">
+                        <div class="label">🚀 大胆</div>
+                        <div class="desc">敢想、敢写，别怕不合理</div>
+                        <div class="ex">“孙悟空一个筋斗把我带到了月球”</div>
+                    </div>
+                    <div class="mini-card" style="border-left:4px solid #c9a87a;">
+                        <div class="label">✅ 合理</div>
+                        <div class="desc">人物行为要符合他原本的特点</div>
+                        <div class="ex">✅ “孙悟空用金箍棒帮我打跑了坏人”<br/>❌ “孙悟空安安静静地看书”</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>🌟 写出人物的“特点”</strong></p>
+                <table class="writing-table" style="font-size:15px;">
+                    <thead>
+                        <tr>
+                            <th style="width:100px;">人物</th>
+                            <th style="width:120px;">法宝/能力</th>
+                            <th style="width:100px;">性格</th>
+                            <th>口头禅/标志性动作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>孙悟空</td>
+                            <td>金箍棒、筋斗云</td>
+                            <td>勇敢、调皮</td>
+                            <td>“俺老孙来也！”</td>
+                        </tr>
+                        <tr>
+                            <td>哪吒</td>
+                            <td>乾坤圈、风火轮</td>
+                            <td>勇敢、正义</td>
+                            <td>“我命由我不由天！”</td>
+                        </tr>
+                        <tr>
+                            <td>后羿</td>
+                            <td>神弓、神箭</td>
+                            <td>勇敢、保护人类</td>
+                            <td>搭弓射箭的动作</td>
+                        </tr>
+                        <tr>
+                            <td>白雪公主</td>
+                            <td>善良的心</td>
+                            <td>温柔、善良</td>
+                            <td>和小动物说话</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top:16px;"><strong>🌟 用上好词好句</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📖 好词积累</div>
+                        <div class="desc">
+                            <span class="tag">神奇</span> 忽然、一瞬间、金光闪闪、腾云驾雾、不可思议<br/>
+                            <span class="tag">心情</span> 兴奋、激动、惊讶、难忘、幸福<br/>
+                            <span class="tag">动作</span> 飞驰、穿越、飘落、跳跃、旋转
+                        </div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">✨ 好句示例</div>
+                        <div class="ex">“孙悟空一个筋斗云，带我飞上了九霄云外。”</div>
+                        <div class="ex">“哪吒踩着风火轮，像一道闪电一样冲了出去。”</div>
+                        <div class="ex">“这一天过得真快，太阳不知不觉就落山了。”</div>
+                        <div class="ex">“他挥了挥手，化作一道金光消失在天空中。”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：好开头和好结尾 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🚀</span> 第五步：好开头和好结尾
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div>
+                        <p><strong>📌 好开头（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>梦境开头</td><td>“昨晚，我做了一个神奇的梦，梦见我和孙悟空过了一天。”</td></tr>
+                                <tr><td>突然出现</td><td>“早上我睁开眼，发现一个熟悉的身影站在我面前——竟然是哪吒！”</td></tr>
+                                <tr><td>穿越相遇</td><td>“我正在看《西游记》，突然书页里发出一道金光，孙悟空从书里跳了出来！”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p><strong>📌 好结尾（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>梦境结尾</td><td>“早上醒来，我才发现这原来是一场梦。但这场梦太真实了！”</td></tr>
+                                <tr><td>期待再见</td><td>“孙悟空临走时说：‘下次俺老孙还来找你玩！’我每天都在期待。”</td></tr>
+                                <tr><td>珍藏回忆</td><td>“这一天虽然过去了，但它将永远留在我的记忆里。”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块6：写作清单 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">✅</span> 第六步：写完对照检查
+            </div>
+            <div class="card-content">
+                <ul class="checklist">
+                    <li><span class="box">☐</span> 选择了自己喜欢的神话/童话人物</li>
+                    <li><span class="box">☐</span> 写出了和人物相遇的方式</li>
+                    <li><span class="box">☐</span> 写出了2-3件一起做的事（有事情节）</li>
+                    <li><span class="box">☐</span> 写的人物符合他/她原本的特点</li>
+                    <li><span class="box">☐</span> 用上了大胆而合理的想象</li>
+                    <li><span class="box">☐</span> 写出了自己的感受和心情</li>
+                    <li><span class="box">☐</span> 语句通顺，没有错别字</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块7：范文引路 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📖</span> 第七步：范文引路
+            </div>
+            <div class="card-content">
+                <div class="fanwen">
+                    <div class="title">🐵 我和孙悟空过一天</div>
+                    <div class="body">
+                        <p>早上，我正在津津有味地看《西游记》，突然一道金光从书页中射出，一个毛脸雷公嘴的身影出现在我面前——“俺老孙来也！”</p>
+                        <p>我简直不敢相信自己的眼睛！孙悟空真的站在我面前。他穿着金甲，头戴金冠，手里拿着金箍棒，正冲我挤眉弄眼。“小施主，今天俺老孙带你去玩玩！”说完，他一招手，一朵筋斗云飘了过来。我小心翼翼地站上去，只听“嗖”的一声，我们就飞上了天空。</p>
+                        <p>孙悟空带我飞到了花果山。那里的桃子又大又红，孙悟空摘了一个递给我：“尝尝俺老孙种的蟠桃！”我咬了一口，又甜又多汁，比超市里买的桃子好吃一百倍！接着他又带我去了水帘洞，瀑布从山顶倾泻而下，像一匹白布。孙悟空拉着我的手，轻松地穿过了瀑布，里面竟然是一个宽敞明亮的大山洞，石桌石凳一应俱全。</p>
+                        <p>下午，孙悟空说要带我去打妖怪。我们来到一个村庄，听说有个妖怪经常来偷吃村民的牛羊。孙悟空变成一只小蜜蜂飞进妖怪的洞里，只听“砰”的一声，妖怪被打了出来，连声求饶。孙悟空得意地说：“俺老孙出马，什么妖怪都得乖乖投降！”</p>
+                        <p>太阳快落山了，孙悟空把我送回了家。临走前，他对我说：“小施主，下次俺老孙再带你去龙宫玩玩！”说完，他一个筋斗云就消失在天际。</p>
+                        <p>这一天虽然结束了，但它是我最难忘的一天。真希望孙悟空能再来找我玩！</p>
+                    </div>
+                    <div class="comment">
+                        <strong>📝 点评：</strong> 这篇文章选择了孙悟空这个经典人物，写出了相遇、游玩花果山、打妖怪等有趣的情节，人物形象符合原著特点，想象大胆又合理，语言生动。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块8：教学建议 -->
+        <div class="card" style="border-left-color:#c9a87a;">
+            <div class="card-title">
+                <span class="emoji">🧑‍🏫</span> 教师教学建议
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📚 先读后写</div>
+                        <div class="desc">让学生读一读《西游记》《哪吒闹海》等故事，了解人物特点，再动笔写。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🎭 角色扮演</div>
+                        <div class="desc">让学生演一演“我和____过一天”的场景，在表演中激发灵感。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🎨 画一画</div>
+                        <div class="desc">让学生画一幅“我和____的一天”的情景画，辅助构思。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">📖 和课文结合</div>
+                        <div class="desc">本单元课文中的神话人物，可以引导学生借鉴课文中的人物和写法。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div style="text-align:center; margin-top:16px; padding-top:16px; border-top:2px solid #e6ddd0; color:#8a7a6e; font-size:15px;">
+            📚 部编版四年级上册 · 第四单元习作 · 深度预习
+        </div>
+    </div>
+</body>
+</html>

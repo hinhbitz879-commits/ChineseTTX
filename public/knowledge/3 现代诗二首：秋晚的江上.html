@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🌅 秋晚的江上 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f0ea;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #d4b8a8;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5d4a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #d4b8a8;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #d4b8a8;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #d4b8a8;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🌅 秋晚的江上 <small>四年级上册 · 第一单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 秋晚的江上</p>
+                        <p><span class="tag">年级</span> 四年级上册 第一单元</p>
+                        <p><span class="tag">作者</span> 徐志摩（1897—1931），现代诗人、散文家。新月派代表诗人，代表作有《再别康桥》《翡冷翠的一夜》等。</p>
+                        <p><span class="tag">文体</span> 现代诗 · 写景抒情</p>
+                        <p><span class="tag">背景</span> 这首诗写于1923年，诗人从英国留学回国后，在浙江海宁观潮时有感而发。诗中描绘了秋日傍晚钱塘江潮水退去后的宁静景象，融入了诗人对自然与人生的哲思。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“江流天地外，山色有无中。 —— 王维”</p>
+                        <p><strong>✨ 阅读要素：</strong> 边读边想象画面，感受自然之美。</p>
+                        <p><strong>✏️ 习作要素：</strong> 推荐一个好地方，写清楚推荐理由。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读这首诗的时候，要在脑子里“放电影”，看到秋晚江潮退去后的宁静画面；学完这一课，你也能用优美的语言描写你看到的自然景色。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 诗歌描绘了秋日傍晚钱塘江潮水退去后的景象——江面上霞光映照，几缕残阳洒在平静的江面上，远处的小舟、归巢的鸟儿构成了一幅宁静、优美的秋江晚景图。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一层（第1-2行）</span> 江潮退去：交代时间（秋晚）和事件（江潮退去）。<br/>
+                            <span class="tag">第二层（第3-4行）</span> 江上霞光：描写晚霞映照在江面上的色彩。<br/>
+                            <span class="tag">第三层（第5-6行）</span> 归舟与飞鸟：小舟停泊，鸟儿归巢，动静结合。<br/>
+                            <span class="tag">第四层（第7-8行）</span> 宁静之美：以“静”收束全诗，传达内心的安宁。</p>
+                        <p><strong>中心思想：</strong> 通过描写秋晚江潮退去后的宁静景象，表达了诗人对自然之美的热爱，以及在喧嚣过后追求内心宁静的感悟。</p>
+                        <p><strong>作者情感：</strong> 宁静、悠然、淡淡的喜悦与哲思。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">潮 cháo <span class="pinyin">潮水</span></span>
+                            <span class="word-item">霞 xiá <span class="pinyin">彩霞</span></span>
+                            <span class="word-item">映 yìng <span class="pinyin">映照</span></span>
+                            <span class="word-item">辉 huī <span class="pinyin">光辉</span></span>
+                            <span class="word-item">归 guī <span class="pinyin">回归</span></span>
+                            <span class="word-item">巢 cháo <span class="pinyin">巢穴</span></span>
+                            <span class="word-item">舟 zhōu <span class="pinyin">小舟</span></span>
+                            <span class="word-item">泊 bó <span class="pinyin">停泊</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">江潮 <span class="pinyin">jiāng cháo</span></span>
+                            <span class="word-item">霞光 <span class="pinyin">xiá guāng</span></span>
+                            <span class="word-item">余辉 <span class="pinyin">yú huī</span></span>
+                            <span class="word-item">归巢 <span class="pinyin">guī cháo</span></span>
+                            <span class="word-item">停泊 <span class="pinyin">tíng bó</span></span>
+                        </div>
+                        <p><strong>🌸 优美诗句</strong></p>
+                        <div class="sentence-box">“秋晚的江上，静静地退去。” —— 开篇以“静”定调，写出江潮退后的安详。</div>
+                        <div class="sentence-box">“映着一抹余辉，像是一幅淡彩的画。” —— 比喻，把江上景色比作淡彩画，写出色彩之美。</div>
+                        <div class="sentence-box">“归巢的鸟儿，在暮色里飞过。” —— 动态描写，以鸟归巢衬托黄昏的宁静。</div>
+                        <div class="sentence-box">“小舟在岸边轻轻地摇，仿佛在梦中。” —— 拟人，写出小舟在微风中的悠然。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “一抹余辉”“淡彩的画”“暮色里飞过”“轻轻地摇”—— 这些词语充满诗意，让人仿佛看到秋晚江边的宁静画面。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 诗中描写了秋晚江潮退去后的哪些景物？这些景物给你什么感受？
+                            <div class="answer"><span class="label">参考答案：</span>描写了江潮、霞光、余辉、归巢的鸟儿、小舟。这些景物组合在一起，给人一种宁静、安详、悠然的感觉，仿佛世界都安静下来了。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> “映着一抹余辉，像是一幅淡彩的画”——为什么说它像“淡彩的画”？
+                            <div class="answer"><span class="label">参考答案：</span>“淡彩”指颜色不浓重、柔和淡雅。秋晚的霞光和余辉色彩温柔，不刺眼，映在江面上形成朦胧的美感，就像一幅用水彩淡淡晕染的画，所以作者这样比喻。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 诗中“归巢的鸟儿，在暮色里飞过”和“小舟在岸边轻轻地摇”用了什么写法？有什么作用？
+                            <div class="answer"><span class="label">参考答案：</span>用了“以动衬静”的写法。用鸟儿飞过和小舟轻摇的动态，反衬出秋晚江潮退去后的宁静，让“静”更加突出，更有韵味。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 诗歌最后说“仿佛在梦中”，你觉得“在梦中”表达了诗人怎样的心情？
+                            <div class="answer"><span class="label">参考答案：</span>“在梦中”表达了诗人陶醉于美景、心情悠然自得的状态。秋晚的江景太美太宁静了，让诗人感到不真实，就像在做梦一样，体现了诗人对这份宁静的珍惜和享受。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你在什么时候感受过“宁静”的美好？试着用一两句话描述那个场景。
+                            <div class="answer"><span class="label">参考答案：</span>（示例）有一次傍晚，我在乡下外婆家，坐在院子里看太阳慢慢落山，晚风吹过来，树叶沙沙响，远处有狗叫声，整个世界都慢下来了，我觉得特别宁静、舒服。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 徐志摩与钱塘江：徐志摩是浙江海宁人，钱塘江就在他的家乡附近，他对江潮有着特殊的情感。这首诗就是他观潮后写下的。</p>
+                        <p>📚 推荐阅读：徐志摩《再别康桥》——感受诗人笔下另一种宁静与离愁。</p>
+                        <p>🌿 钱塘江潮文化：钱塘江大潮是天下奇观，历代文人墨客都曾为它写下诗篇，如苏轼“八月十八潮，壮观天下无”。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（36道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“江潮”的“潮”正确读音是？', options: ['A. cháo', 'B. zhāo', 'C. cāo'],
+                    answer: 0, explanation: '“潮”读 cháo，指海水定时涨落。' },
+                { id: 2, type: '基础·读音', question: '“余辉”的“辉”正确读音是？', options: ['A. huī', 'B. huì', 'C. hūn'],
+                    answer: 0, explanation: '“辉”读 huī，指闪耀的光彩。' },
+                { id: 3, type: '基础·读音', question: '“归巢”的“巢”正确读音是？', options: ['A. cháo', 'B. zhāo', 'C. cāo'],
+                    answer: 0, explanation: '“巢”读 cháo，指鸟窝。' },
+                { id: 4, type: '基础·读音', question: '“停泊”的“泊”正确读音是？', options: ['A. bó', 'B. pō', 'C. pò'],
+                    answer: 0, explanation: '“泊”读 bó，指船靠岸。' },
+                { id: 5, type: '基础·读音', question: '“霞光”的“霞”正确读音是？', options: ['A. xiá', 'B. jiǎ', 'C. xià'],
+                    answer: 0, explanation: '“霞”读 xiá，指彩色的云。' },
+
+                // 基础·词语
+                { id: 6, type: '基础·词语', question: '“余辉”在诗中指什么？', options: ['A. 剩余的辉煌', 'B. 落日的余光照耀',
+                        'C. 剩下的灰尘'
+                    ], answer: 1, explanation: '“余辉”指太阳落山后留下的余光，在诗中指晚霞。' },
+                { id: 7, type: '基础·词语', question: '“归巢”是什么意思？', options: ['A. 鸟儿飞回窝', 'B. 鸟儿飞走', 'C. 鸟儿筑巢'],
+                    answer: 0, explanation: '“归巢”指鸟儿飞回自己的巢穴。' },
+                { id: 8, type: '基础·词语', question: '“停泊”在诗中描写了什么？', options: ['A. 小舟靠岸停留', 'B. 小舟在航行',
+                        'C. 小舟被风吹走'
+                    ], answer: 0, explanation: '“停泊”指船停在岸边。' },
+                { id: 9, type: '基础·词语', question: '“一抹”在诗中形容什么？', options: ['A. 很多', 'B. 一道', 'C. 一片'],
+                    answer: 1, explanation: '“一抹”形容数量少，这里指一道淡淡的余晖。' },
+
+                // 理解·细节
+                { id: 10, type: '理解·细节', question: '诗歌写的是什么季节的江潮？', options: ['A. 春天', 'B. 秋天', 'C. 夏天'],
+                    answer: 1, explanation: '题目“秋晚的江上”直接点明是秋天。' },
+                { id: 11, type: '理解·细节', question: '诗中“一抹余辉”指的是什么？', options: ['A. 太阳刚升起的阳光', 'B. 落日的余晖',
+                        'C. 月光'
+                    ], answer: 1, explanation: '“余辉”指太阳落山后留下的余光。' },
+                { id: 12, type: '理解·细节', question: '诗中有哪些动态的描写？', options: ['A. 江潮退去', 'B. 鸟儿归巢', 'C. 以上都是'],
+                    answer: 2, explanation: '“江潮退去”和“鸟儿归巢”都是动态描写。' },
+                { id: 13, type: '理解·细节', question: '诗歌最后“仿佛在梦中”描写的是什么？', options: ['A. 小舟的摇晃', 'B. 诗人的感受',
+                        'C. 鸟儿的飞翔'
+                    ], answer: 1, explanation: '“仿佛在梦中”是诗人沉醉于美景的感受。' },
+
+                // 理解·推断
+                { id: 14, type: '理解·推断', question: '诗中“像是一幅淡彩的画”说明什么？', options: ['A. 景色色彩浓烈', 'B. 景色色彩淡雅',
+                        'C. 景色很模糊'
+                    ], answer: 1, explanation: '“淡彩”指颜色淡雅柔和，说明秋晚江景色彩不浓烈，很温柔。' },
+
+                // 深度·表达
+                { id: 15, type: '深度·表达', question: '“小舟在岸边轻轻地摇，仿佛在梦中。”这里用了什么修辞手法？', options: ['A. 比喻',
+                        'B. 拟人', 'C. 夸张'
+                    ], answer: 1, explanation: '把“小舟轻轻摇”写成“仿佛在梦中”，赋予小舟人的感受，是拟人。' },
+                { id: 16, type: '深度·表达', question: '诗中“归巢的鸟儿，在暮色里飞过”有什么作用？', options: ['A. 写出黄昏的热闹',
+                        'B. 以动衬静，突出宁静', 'C. 写出了鸟儿的快乐'
+                    ], answer: 1, explanation: '鸟儿归巢是动态，但正因有这一点动态，才更衬托出整体环境的宁静。' },
+                { id: 17, type: '深度·表达', question: '“秋晚的江上，静静地退去。”开篇写“静”有什么好处？', options: [
+                        'A. 营造了宁静的氛围', 'B. 写出了潮水退得慢', 'C. 没有特别作用'
+                    ], answer: 0, explanation: '开篇以“静”定下全诗的基调，让读者一读就能感受到秋晚的安详。' },
+
+                // 深度·批判
+                { id: 18, type: '深度·批判', question: '诗人为什么用“静静地”来形容江潮退去？', options: ['A. 因为江潮真的没有声音',
+                        'B. 为了突出秋晚的宁静氛围', 'C. 因为诗人听不见'
+                    ], answer: 1, explanation: '“静静地”不仅写江潮退去的无声，更写出了秋晚整体的宁静氛围。' },
+
+                // 语文要素
+                { id: 19, type: '语文要素', question: '读到“映着一抹余辉，像是一幅淡彩的画”时，你想象到了怎样的画面？', options: [
+                        'A. 一幅色彩浓烈的油画', 'B. 一幅颜色淡雅的水彩画', 'C. 一幅黑白素描'
+                    ], answer: 1, explanation: '“淡彩”让人联想到水彩画，颜色柔和、朦胧，充满诗意。' },
+                { id: 20, type: '语文要素', question: '学习本诗，我们练习“边读边想象画面”，以下哪个描述最能体现这一点？', options: [
+                        'A. 记住每一句诗', 'B. 在脑中浮现秋晚江边的景色', 'C. 抄写诗句'
+                    ], answer: 1, explanation: '“想象画面”就是要把诗句转化为具体的图像，如江潮、霞光、归鸟等。' },
+
+                // 拓展·生活
+                { id: 21, type: '拓展·生活', question: '如果你在秋晚的江边散步，你最想看到什么？', options: ['A. 美丽的晚霞', 'B. 归巢的鸟儿',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '秋晚江边的晚霞、归鸟、小舟都是值得欣赏的美景。' },
+                { id: 22, type: '拓展·生活', question: '你还知道哪些描写钱塘江潮的诗句？', options: ['A. 苏轼“八月十八潮，壮观天下无”',
+                        'B. 李白“飞流直下三千尺”', 'C. 杜甫“两个黄鹂鸣翠柳”'
+                    ], answer: 0, explanation: '苏轼的诗句是描写钱塘江大潮的著名诗句。' },
+
+                // 补充更多
+                { id: 23, type: '理解·细节', question: '诗中的“江潮”指的是哪里的潮水？', options: ['A. 长江', 'B. 钱塘江', 'C. 黄河'],
+                    answer: 1, explanation: '结合作者徐志摩是浙江海宁人，诗中写的应是钱塘江潮。' },
+                { id: 24, type: '基础·词语', question: '“余辉”的近义词是？', options: ['A. 余光', 'B. 余热', 'C. 余味'],
+                    answer: 0, explanation: '“余辉”指落日的余光，近义词是“余光”。' },
+                { id: 25, type: '理解·细节', question: '诗中描写的画面整体色调是怎样的？', options: ['A. 明亮鲜艳', 'B. 柔和淡雅',
+                        'C. 灰暗沉闷'
+                    ], answer: 1, explanation: '从“霞光”“余辉”“淡彩”等词可以看出整体色调是柔和淡雅的。' },
+                { id: 26, type: '深度·批判', question: '你觉得“仿佛在梦中”表达了诗人怎样的情感？', options: ['A. 对美景的陶醉', 'B. 对现实的逃避',
+                        'C. 对未来的恐惧'
+                    ], answer: 0, explanation: '诗人被秋晚江边的美景深深吸引，感到不真实，表达了陶醉和享受之情。' },
+                { id: 27, type: '语文要素', question: '读到“归巢的鸟儿，在暮色里飞过”时，你仿佛听到了什么？', options: ['A. 鸟儿的叫声',
+                        'B. 风吹过的声音', 'C. 潮水的声音'
+                    ], answer: 0, explanation: '“归巢的鸟儿”让人联想到鸟儿归巢时的叫声，增添了画面的生动感。' },
+                { id: 28, type: '拓展·生活', question: '如果让你用颜色来描绘秋晚的江边，你会用哪些颜色？', options: ['A. 金黄、淡紫、橘红',
+                        'B. 大红、深绿', 'C. 只有黑色'
+                    ], answer: 0, explanation: '秋晚的晚霞有金黄、淡紫、橘红等柔和颜色。' },
+                { id: 29, type: '基础·读音', question: '“映照”的“映”正确读音是？', options: ['A. yìng', 'B. yāng', 'C. yīn'],
+                    answer: 0, explanation: '“映”读 yìng，指光线照射而显出形象。' },
+                { id: 30, type: '深度·表达', question: '诗歌为什么以“静”开头又以“梦”结尾？', options: ['A. 前后呼应，突出宁静美好的氛围',
+                        'B. 没有关系', 'C. 为了押韵'
+                    ], answer: 0, explanation: '开头“静静地”写江潮退去，结尾“仿佛在梦中”写诗人的感受，前后呼应，共同营造出宁静、梦幻的氛围。' },
+                { id: 31, type: '理解·细节', question: '诗中“暮色”指的是什么时间？', options: ['A. 早晨', 'B. 傍晚', 'C. 深夜'],
+                    answer: 1, explanation: '“暮色”指傍晚时分的昏暗天色。' },
+                { id: 32, type: '基础·词语', question: '“霞光”的反义词是？', options: ['A. 阳光', 'B. 月光', 'C. 黑暗'],
+                    answer: 2, explanation: '“霞光”是光明的，反义词是“黑暗”。' },
+                { id: 33, type: '深度·批判', question: '诗中写“江潮退去”而不是“江潮涌来”，这样写有什么好处？', options: ['A. 突出秋晚的宁静',
+                        'B. 突出江潮的凶猛', 'C. 没有特别作用'
+                    ], answer: 0, explanation: '写“江潮退去”营造了宁静的氛围，与秋晚的整体意境相符。' },
+                { id: 34, type: '语文要素', question: '边读边想象，读到“小舟在岸边轻轻地摇”时，你感受到了什么？', options: ['A. 风的轻柔',
+                        'B. 水的波动', 'C. 以上都有'
+                    ], answer: 2, explanation: '小舟轻轻摇晃，让人感受到晚风的吹拂和水面的微波。' },
+                { id: 35, type: '拓展·生活', question: '如果你要描写一处宁静的景色，你会重点写什么？', options: ['A. 声音很小或很安静',
+                        'B. 光线柔和', 'C. 以上都可以'
+                    ], answer: 2, explanation: '宁静的景色通常声音轻、光线柔，可以从这些方面来描写。' },
+                { id: 36, type: '理解·推断', question: '从诗中看，诗人对钱塘江潮的态度是怎样的？', options: ['A. 喜爱和欣赏', 'B. 害怕',
+                        'C. 无所谓'
+                    ], answer: 0, explanation: '诗人用优美的笔调描写江潮退去后的景象，表达了喜爱和欣赏之情。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        // 每种题型至少2道
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                // 补足到12道
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

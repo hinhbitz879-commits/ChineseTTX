@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🐾 我的动物朋友 · 写作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f0ea;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.92);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3d3a35;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+        }
+
+        .header .badge {
+            background: #f6e9d0;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #5d4a2e;
+            font-weight: 600;
+            border: 1px solid #e0d0b8;
+        }
+
+        .card {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c9b8a8;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #dacfc4;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2f2a26;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #f0f7f0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1f4d3d;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f0ea;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d3a;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        .tag-animal {
+            display: inline-block;
+            background: #f5efe8;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 16px;
+            color: #5d4a3a;
+            margin-right: 4px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .mini-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mini-card .desc {
+            color: #4a403a;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .mini-card .ex {
+            color: #7d6a5a;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe5;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #c9b8a8;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #4a8a6a;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #f6e9d0;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #5d4a2e;
+            border: 2px solid #e0d0b8;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #d0c0b0;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #d0c8b8;
+            font-weight: 600;
+            color: #5a4a3a;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #f5efe8;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5d4a3a;
+            border: 1px solid #e0d5c8;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #c9b09a;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #5a4a3a;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #2f2a26;
+            text-indent: 2em;
+        }
+
+        .fanwen .body p {
+            margin-bottom: 12px;
+        }
+
+        .fanwen .comment {
+            background: #f5f0ea;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #5d4a3a;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .fanwen .comment strong {
+            color: #5a4a3a;
+        }
+
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .animal-card {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .animal-card .emoji-big {
+            font-size: 28px;
+        }
+
+        .animal-card .animal-name {
+            font-weight: 600;
+            color: #2d5a4a;
+        }
+
+        .animal-card .reason {
+            font-size: 14px;
+            color: #7d6a5a;
+            margin-top: 2px;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #5d4a3a;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #7d6a5a;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🐾 我的动物朋友
+                <small>四年级 · 第四单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：习作要求 -->
+        <div class="card" style="border-left-color: #8fae9b;">
+            <div class="card-title" style="color: #2d5a4a; border-bottom-color: #b2cbbd;">
+                <span class="emoji">📝</span> 习作要求
+            </div>
+            <div class="card-content">
+                <p>每个人都有自己喜欢的动物，比如活泼可爱的小狗、高傲威严的白鹅、温顺机灵的小兔。本次习作要求我们选择一个<strong>“动物朋友”</strong>介绍给别人：</p>
+                <ul class="checklist" style="margin-top: 10px;">
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>明确介绍对象：</strong>选择你熟悉并喜爱的一只小动物作为自己的“动物朋友”。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>写出外形特点：</strong>重点突出它最具代表性的长相和神态，要生动形象。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>刻画生活习性：</strong>介绍它的吃相、睡姿、步态或玩耍时的脾气和习惯。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>分享有趣故事：</strong>通过一两件人宠互动的真实趣事，流露出真挚的喜爱之情。</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块2：思维导图 -->
+        <div class="card" style="border-left-color: #dcb38c;">
+            <div class="card-title" style="color: #8c5d35; border-bottom-color: #e5cdb8;">
+                <span class="emoji">🗺️</span> 写作思维导图
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">我的动物朋友</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node" style="border-color: #cbb29b;">🎨 外形特点</div>
+                            <div class="sub">
+                                <span class="leaf">毛发颜色</span>
+                                <span class="leaf">亮晶晶的眼睛</span>
+                                <span class="leaf">神气的尾巴</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node" style="border-color: #b6c9bb;">🍖 生活习性</div>
+                            <div class="sub">
+                                <span class="leaf">独特的吃相</span>
+                                <span class="leaf">傲慢的步态</span>
+                                <span class="leaf">奇特睡姿</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node" style="border-color: #ccd0b8;">💖 有趣故事</div>
+                            <div class="sub">
+                                <span class="leaf">调皮捣蛋</span>
+                                <span class="leaf">人宠默契</span>
+                                <span class="leaf">温馨陪伴</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：写好动物的三大锦囊 -->
+        <div class="card" style="border-left-color: #b0a0db;">
+            <div class="card-title" style="color: #5d499e; border-bottom-color: #cfc6ed;">
+                <span class="emoji">💡</span> 写好动物的三大秘诀
+            </div>
+            <div class="card-content">
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">🧐</span>
+                        <div class="label">秘诀一：多角度细心观察</div>
+                        <div class="desc">不仅观察静态的外貌（颜色、大小），更要观察动态的特征（叫声、玩耍时的姿态）。</div>
+                        <div class="ex">“它吃东西时，腮帮子一鼓一鼓的”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🎨</span>
+                        <div class="label">秘诀二：运用生动比喻</div>
+                        <div class="desc">不要平铺直叙，善用孩子们熟悉的形象作生动的比喻，写出画面的质感。</div>
+                        <div class="ex">“那一身雪白的毛，摸上去像棉花糖”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🎭</span>
+                        <div class="label">秘诀三：拟人化真情流露</div>
+                        <div class="desc">把动物当作家庭一员或好朋友，给它赋予人的情感和神态，字里行间表达喜爱。</div>
+                        <div class="ex">“它轻轻蹭着我，像是在说悄悄话”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：优秀范文赏析 -->
+        <div class="card" style="border-left-color: #c9b09a;">
+            <div class="card-title" style="color: #5a4a3a; border-bottom-color: #dacfc4;">
+                <span class="emoji">🌟</span> 优秀范文赏析
+            </div>
+            <div class="card-content">
+                
+                <!-- 范文1 -->
+                <div class="fanwen">
+                    <div class="title">🐾 范文一：我家的小白兔“雪球”</div>
+                    <div class="body">
+                        <p>我家有一只活泼可爱的小白兔，因为它浑身雪白、胖乎乎的，缩起来就像一团洁白的雪，所以我给它取名叫“雪球”。</p>
+                        <p>“雪球”长着一双长长的、粉红色的耳朵，总是警惕地竖着，只要有一点风吹草动，它的耳朵就会动一动。最引人注目的是它那双红宝石般的眼睛，亮晶晶的，充满了灵气。它的小鼻子是一个粉红色的三角形，总是微微地颤动着，仿佛在寻找什么美味。它的尾巴很短，像一个小毛球，蹦蹦跳跳时一扭一扭的，十分滑稽。</p>
+                        <p>“雪球”不仅外表美丽，吃相也极其有趣。它最爱吃胡萝卜和新鲜的新鲜菜叶。每次我拿着菜叶去喂它，它就会立刻立起前半身，用两只前爪趴在笼子边，小巧的三瓣嘴不停地蠕动着。它吃菜叶时，会发出“吧唧、吧唧”的声音，不一会儿，一大片菜叶就被它像碎纸机一样“消灭”干净了，吃完后还会用前爪擦擦脸，仿佛在讲究卫生呢！</p>
+                        <p>这就是我的动物朋友“雪球”，它给我的童年生活带来了无尽的快乐，我真的很喜欢它！</p>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>作者抓住了小白兔“雪球”的代表性外形（长耳朵、红眼睛、三瓣嘴、短尾巴）和独特的吃相进行描写。运用了“雪团”、“红宝石”、“碎纸机”等生动比喻，将小白兔写得惟妙惟肖，情真意切！
+                    </div>
+                </div>
+
+                <!-- 范文2 -->
+                <div class="fanwen" style="margin-top: 24px;">
+                    <div class="title">🐾 范文二：傲娇的“咪咪”</div>
+                    <div class="body">
+                        <p>我们家有一位特殊的“家庭成员”，它是一只穿着橘黄色条纹外衣的小猫，名叫“咪咪”。它是一只脾气有些傲娇，但又让人不得不爱的小家伙。</p>
+                        <p>“咪咪”走起路来总是慢条斯理的，昂着头，迈着优雅的猫步，活像一位巡视领地的“小国王”。它的两只眼睛像两颗蓝色的玻璃弹珠，在黑夜里还会闪闪发光。最有趣的是它的胡须，又细又长，这可是它的“测量尺”，只要胡须能过去的地方，它的身体就能轻松穿过。</p>
+                        <p>说它傲娇，是因为它开心时和不开心时完全是两个样子。它心情好时，会主动跑过来，用毛茸茸的小脑袋轻轻蹭着我的裤腿，喉咙里发出“呼噜呼噜”的满足声，甚至翻过身来露出肚皮让我给它抓痒。可要是它不高兴了，无论我怎么叫它、拿玩具逗它，它都只是懒洋洋地摇一摇尾巴，或者索性把头扭向一边，找个高高的柜顶趴着，用居高临下的眼神看着我，真是神气极了！</p>
+                        <p>这就是我那既高傲又可爱的猫咪，虽然它偶尔不理人，但只要我放学回家，它总会在门口等我，它是我最忠实的倾听者和陪伴者。</p>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>这篇范文将猫咪的步态和多变的性格写得非常细致。通过“温顺蹭人”和“不高兴时高冷”的对比，运用拟人化手法让猫咪的“傲娇”跃然纸上，字里行间流淌着对猫咪陪伴的感激。
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

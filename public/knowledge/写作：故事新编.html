@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🪄 故事新编 · 习作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fffbeb;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(217, 119, 6, 0.04), 0 8px 16px rgba(0, 0, 0, 0.02);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #fef3c7;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #78350f;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #b45309;
+        }
+
+        .header .badge {
+            background: #fef3c7;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #92400e;
+            font-weight: 600;
+            border: 1px solid #fde68a;
+        }
+
+        .card {
+            background: #fafaf9;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #fbbf24;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #78350f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #fcd34d;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #4b5563;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #fef3c7;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #f59e0b;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #d97706;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #fef3c7;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #78350f;
+            border: 2px solid #fde68a;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #fde68a;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #fde68a;
+            font-weight: 600;
+            color: #b45309;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #fffdf5;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #92400e;
+            border: 1px solid #fef3c7;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #fef3c7;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #b45309;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #4b5563;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #fbbf24;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #fffbeb;
+            border-radius: 10px;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #f59e0b;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #78350f;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #374151;
+            text-indent: 2em;
+        }
+
+        .fanwen .body p {
+            margin-bottom: 12px;
+        }
+
+        .fanwen .comment {
+            background: #fffbeb;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #92400e;
+            border-left: 4px solid #fcd34d;
+        }
+
+        .fanwen .comment strong {
+            color: #78350f;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🪄 故事新编
+                <small>四年级 · 第八单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：习作要求 -->
+        <div class="card" style="border-left-color: #f59e0b;">
+            <div class="card-title" style="color: #78350f; border-bottom-color: #fcd34d;">
+                <span class="emoji">📝</span> 习作要求
+            </div>
+            <div class="card-content">
+                <p>我们读过许多经典神话、童话或历史故事，比如《神笔马良》《盘古开天地》《八仙过海》《龟兔赛跑》等。故事新编，就是要求我们<strong>打破原有的框架</strong>，插上想象的翅膀，编一个全新的、有趣的故事：</p>
+                <ul class="checklist" style="margin-top: 10px;">
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>选择经典故事：</strong>选一个大家都熟悉的故事作为“新编”的基础。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>确定改编方向：</strong>可以改变人物性格（如兔子的勤奋、乌龟的骄傲），可以改变故事背景（如马良来到了现代），或者改变故事结局。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>情节合理想象：</strong>新编的情节既要新奇有趣，又要符合逻辑。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>懂得揭示道理：</strong>新编的故事也应当像原著一样，传达某种有益的启示、正能量或者生活哲理。</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块2：思维导图 -->
+        <div class="card" style="border-left-color: #f59e0b;">
+            <div class="card-title" style="color: #78350f; border-bottom-color: #fcd34d;">
+                <span class="emoji">🗺️</span> 改编思维导图
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">故事新编</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node" style="border-color: #fde68a;">🌟 穿越现代 (时空交错)</div>
+                            <div class="sub">
+                                <span class="leaf">古人遇上现代黑科技</span>
+                                <span class="leaf">神笔马良帮灾区建楼</span>
+                                <span class="leaf">夸父坐上高铁追日</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node" style="border-color: #fde68a;">🎭 设定反转 (人设翻转)</div>
+                            <div class="sub">
+                                <span class="leaf">勤奋刻苦的懒兔子</span>
+                                <span class="leaf">胆小怕事的大灰狼</span>
+                                <span class="leaf">温顺体贴的白骨精</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node" style="border-color: #fde68a;">💖 结局改写 (另辟蹊径)</div>
+                            <div class="sub">
+                                <span class="leaf">愚公移山改为保护生态</span>
+                                <span class="leaf">精卫填海改与大海握手</span>
+                                <span class="leaf">东郭先生用法律维权</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：三大创作妙招 -->
+        <div class="card" style="border-left-color: #f59e0b;">
+            <div class="card-title" style="color: #78350f; border-bottom-color: #fcd34d;">
+                <span class="emoji">💡</span> 习作三大妙招
+            </div>
+            <div class="card-content">
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">🧐</span>
+                        <div class="label">妙招一：保留原角色的核心“灵魂”</div>
+                        <div class="desc">即使改变背景或性格，也要保留原角色一些让人能一眼认出的特质，这样才叫“新编”。</div>
+                        <div class="ex">“马良依然善良正直、乐于助人”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🛠️</span>
+                        <div class="label">妙招二：制造强烈的“冲突感”</div>
+                        <div class="desc">新奇环境或反向性格能带来强烈的喜剧冲突。写好古人对现代科技的惊愕和疑惑。</div>
+                        <div class="ex">“马良拿着神笔不知如何在触屏平板上画画”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🌱</span>
+                        <div class="label">妙招三：赋予现代的价值观</div>
+                        <div class="desc">不仅是娱乐，要在新编中融入环保、法治、合作、真诚等现代文明闪光点。</div>
+                        <div class="ex">“精卫鸟决定不再填海，转而清理海洋垃圾”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：优秀范文 -->
+        <div class="card" style="border-left-color: #f59e0b;">
+            <div class="card-title" style="color: #78350f; border-bottom-color: #fcd34d;">
+                <span class="emoji">🌟</span> 优秀范文赏析
+            </div>
+            <div class="card-content">
+                
+                <!-- 范文1 -->
+                <div class="fanwen">
+                    <div class="title">🐢 范文一：龟兔第二次赛跑</div>
+                    <div class="body">
+                        <p>自从上次在赛跑中输给乌龟后，兔子便成了森林里的笑柄。兔子羞愧万分，每天闭门思过。终于，它忍不住向乌龟发出了挑战：“老弟，上次是我太骄傲了。下周六，咱们在森林跑道再赛一场，不见不散！”乌龟欣然同意。</p>
+                        <p>为了准备比赛，兔子每天起早贪黑地练习。它不仅跑得飞快，还改掉了爱睡觉的坏习惯。可聪明的乌龟并没有一味地练长跑。它来到图书馆，借阅了大量《现代物理学》《动力学分析》等书籍，并一头扎进了自己的实验室，整天叮叮当当不知道在敲打些什么。</p>
+                        <p>转眼到了比赛日，终点依然设在红枫树下。发令枪响后，兔子像一道白色的闪电般猛冲了出去，眨眼间就跑出去了几百米，嘴里大喊着：“这次我绝对不会再停下来啦！”而乌龟呢，却慢条斯理地在背后按下了龟壳上的一个红色按钮。只听“嗖——”的一声，龟壳后面竟然喷射出两道蓝色火焰，原来乌龟自己研制了一套“纳米微型喷气火箭推进器”！乌龟像一颗流星一般飞入半空，以极高的时速在地面上方呼啸而过。</p>
+                        <p>兔子只觉得一阵狂风刮过，等它抬头看时，乌龟已经开着火箭推进器稳稳地降落在了终点线前。兔子揉了揉眼睛，彻底心服口服了。乌龟笑着走过来，拍拍兔子的肩膀说：“老兄，现在是高科技时代了，光靠两只脚傻跑是不行的，咱们得学会用智慧武装自己啊！”</p>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>作者十分有创意地把《龟兔赛跑》和现代“科技强国”的概念结合在了一起。描写了乌龟利用火箭推进器反超兔子，展示了“智慧与科技”的力量，语言活泼、画面感极强。
+                    </div>
+                </div>
+
+                <!-- 范文2 -->
+                <div class="fanwen" style="margin-top: 24px;">
+                    <div class="title">🖌️ 范文二：神笔马良在现代</div>
+                    <div class="body">
+                        <p>一天，善良的少年马良正在梦中，突然一阵耀眼的光芒将他裹挟。当他睁开眼时，发现自己竟然站在车水马龙的现代都市广场上，高楼大厦耸入云霄，宽阔的马路上开着各种“铁甲怪兽”（小汽车）。马良手里紧紧攥着那支能画物成真的神笔，感到不知所措。</p>
+                        <p>正当马良迷茫时，他看到广场旁巨大的LED屏幕上正在直播着一则紧急新闻：“某地发生特大干旱，麦田干涸，村民饮水极度困难。”看着屏幕上无助哭泣的农民和干裂如蛛网的农田，马良的心被深深地刺痛了。他想起了神仙送笔时对他说的话：“要用这支笔多给穷人做好事。”</p>
+                        <p>“我要帮帮他们！”马良眼神坚定地自言自语。他向路人借来了一张巨大的白色塑料海报纸，平铺在广场的空地上。马良神情凝重，手握神笔，蘸饱了墨汁，在海报上龙飞凤舞地画起来。他先画了一朵巨大无比、厚实重叠的乌云，又在乌云下方画出了千万条银色闪亮的雨丝。最后，他用嘴对着画卷轻轻一吹——</p>
+                        <p>瞬间，天空风起云涌，一团真实的乌云在广场上空迅速凝聚，伴随着雷声，呼呼地飞向干旱的灾区。几分钟后，灾区传来了捷报：一场沛雨甘霖从天而降，彻底滋润了干旱的庄稼，村民们欢呼雀跃！马良看着屏幕上重展笑颜的乡亲们，也欣慰地笑了起来。虽然马良不久后又回到了他的古代世界，但他的神笔在现代留下的雨露，依然滋润着大地的每一个角落。</p>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>这是一篇精彩的“古穿今”新编。作者保留了马良“惩恶扬善、舍己为人”的纯真本色，将他的救灾举动融入到了现代的新闻直播中。情节层层递进，既有古典神仙色彩，又极具现代现实关怀，意境开阔、打动人心。
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

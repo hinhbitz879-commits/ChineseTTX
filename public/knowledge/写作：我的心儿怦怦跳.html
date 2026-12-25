@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>💓 我的心儿怦怦跳 · 写作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f0ea;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 200, 200, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 215, 0.12) 0%, transparent 50%);
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 252, 248, 0.92);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 50px rgba(180, 140, 110, 0.10), 0 8px 20px rgba(0, 0, 0, 0.03);
+            padding: 28px 28px 32px;
+            border: 2px solid rgba(255, 215, 215, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app::before {
+            content: "💗💓💖💕💗";
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            font-size: 28px;
+            opacity: 0.06;
+            letter-spacing: 10px;
+            pointer-events: none;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #f0d0d0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6a3d4a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #8a7a7a;
+            margin-left: 6px;
+        }
+
+        .header .badge {
+            background: #fce4ec;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #8a4a5a;
+            font-weight: 600;
+            border: 2px solid #f5d0d8;
+        }
+
+        .card {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #f0c8c8;
+            box-shadow: 0 2px 12px rgba(160, 140, 120, 0.05);
+            position: relative;
+            transition: transform 0.15s;
+        }
+
+        .card:hover {
+            transform: translateY(-1px);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #6a3d4a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #f0d8d8;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2f2a26;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #fce8e8;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #8a3d4a;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f5ecec;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #6a5a5a;
+            border: 1px solid #e8d5d5;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        .writing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 6px;
+            font-size: 16px;
+        }
+
+        .writing-table th {
+            background: #f5ecec;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #6a3d4a;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .writing-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #f0d8d8;
+            vertical-align: top;
+        }
+
+        .writing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .writing-table .step {
+            font-weight: 700;
+            color: #6a3d4a;
+            width: 80px;
+        }
+
+        .writing-table .example {
+            color: #8a6a6a;
+            font-style: italic;
+            font-size: 15px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #f0d8d8;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .mini-card .label {
+            font-weight: 700;
+            color: #6a3d4a;
+            font-size: 16px;
+        }
+
+        .mini-card .desc {
+            color: #4a3a3a;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .mini-card .ex {
+            color: #8a6a6a;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #fcf5f5;
+            border-radius: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe5;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #f0c8c8;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #8a4a5a;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #fce4ec;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #6a3d4a;
+            border: 2px solid #f5d0d8;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #f0c8c8;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #f0d8d8;
+            font-weight: 600;
+            color: #6a3d4a;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #fcf5f5;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #6a4a4a;
+            border: 1px solid #f0d5d5;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #f0c0c0;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #6a3d4a;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #2f2a26;
+        }
+
+        .fanwen .body .heart-beat {
+            color: #d45a6a;
+            font-weight: 600;
+        }
+
+        .fanwen .comment {
+            background: #fcf5f5;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #6a4a4a;
+            border-left: 4px solid #f0c0c0;
+        }
+
+        .fanwen .comment strong {
+            color: #6a3d4a;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #f0d8d8;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #6a3d4a;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #5a4a4a;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #8a6a6a;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #fcf5f5;
+            border-radius: 10px;
+        }
+
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid #f0d8d8;
+            text-align: center;
+            transition: transform 0.1s;
+        }
+
+        .material-card:hover {
+            transform: scale(1.02);
+        }
+
+        .material-card .emoji-big {
+            font-size: 28px;
+        }
+
+        .material-card .name {
+            font-weight: 600;
+            color: #6a3d4a;
+            font-size: 15px;
+        }
+
+        .material-card .info {
+            font-size: 13px;
+            color: #8a7a7a;
+            margin-top: 2px;
+        }
+
+        .heart-vocab {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .heart-vocab {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .heart-vocab .hv-item {
+            background: white;
+            border-radius: 14px;
+            padding: 10px 14px;
+            border-left: 4px solid #f0c8c8;
+        }
+
+        .heart-vocab .hv-item .hv-label {
+            font-weight: 700;
+            color: #6a3d4a;
+            font-size: 15px;
+        }
+
+        .heart-vocab .hv-item .hv-words {
+            font-size: 14px;
+            color: #5a4a4a;
+            margin-top: 2px;
+        }
+
+        .heart-vocab .hv-item .hv-example {
+            font-size: 13px;
+            color: #8a6a6a;
+            font-style: italic;
+            margin-top: 2px;
+            padding: 4px 8px;
+            background: #fcf5f5;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .curve-chart {
+            background: #fcf5f5;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin: 10px 0;
+            border: 2px dashed #f0d0d0;
+            text-align: center;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #6a4a4a;
+        }
+
+        .curve-chart .highlight-red {
+            color: #d45a6a;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .writing-table td {
+                padding: 8px 10px;
+                font-size: 15px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+            .heart-vocab {
+                grid-template-columns: 1fr;
+            }
+            .app::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                💓 我的心儿怦怦跳
+                <small>四年级 · 第八单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：选一件“心跳加速”的事 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">💓</span> 第一步：选一件“心跳加速”的事
+            </div>
+            <div class="card-content">
+                <p><strong>什么时候你的心儿怦怦跳？想一想！</strong></p>
+                <div class="material-grid">
+                    <div class="material-card">
+                        <div class="emoji-big">😰</div>
+                        <div class="name">紧张的事</div>
+                        <div class="info">第一次上台表演、参加比赛、考试、演讲</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">😱</div>
+                        <div class="name">害怕的事</div>
+                        <div class="info">走夜路、看恐怖片、打雷下雨、一个人在家</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">🎉</div>
+                        <div class="name">激动的事</div>
+                        <div class="info">领奖、收到惊喜礼物、见到偶像、比赛获胜</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">😟</div>
+                        <div class="name">担心的事</div>
+                        <div class="info">家人没回家、朋友生病、重要物品丢了</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">🎁</div>
+                        <div class="name">惊喜的事</div>
+                        <div class="info">过生日、突然收到礼物、意外的惊喜</div>
+                    </div>
+                </div>
+                <p style="background:#fcf5f5; padding:10px 16px; border-radius:14px; margin-top:8px;">
+                    💡 <strong>小提示：</strong>选一件 <span class="highlight">“亲身经历”</span> 的事，这样才能写出真实的感受！选一件 <span class="highlight">“心跳最厉害”</span> 的事，写出来才吸引人。
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块2：写作支架 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🏗️</span> 第二步：把心跳的过程写清楚
+            </div>
+            <div class="card-content">
+                <p style="background:#fce8e8; padding:8px 16px; border-radius:14px; margin-bottom:12px;">
+                    📖 <strong>语文要素：</strong>写一件事，能写出 <span class="highlight">自己的感受</span>。
+                </p>
+                <p>按下面的 <strong>“三步法”</strong> 来写：</p>
+
+                <table class="writing-table">
+                    <thead>
+                        <tr>
+                            <th style="width:80px;">步骤</th>
+                            <th style="width:100px;">写什么</th>
+                            <th>怎么写</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag">第1步</span></td>
+                            <td><strong>起因</strong></td>
+                            <td>事情发生在什么时候？什么情况下开始的？<br/>
+                                <span class="example">“那是一个漆黑的夜晚，我独自走在回家的路上……”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第2步</span></td>
+                            <td><strong>经过</strong><br/><span style="font-size:13px; color:#8a7a7a;">（重点写心跳）</span></td>
+                            <td>过程中发生了什么？你的心跳有什么变化？你当时怎么想的？<br/>
+                                <span class="example">“我的心像打鼓一样，咚咚咚地响……”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第3步</span></td>
+                            <td><strong>结果</strong></td>
+                            <td>最后结果如何？你的心跳恢复了吗？你有什么感受？<br/>
+                                <span class="example">“终于到家了，我长舒了一口气……”</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size:15px; color:#6a4a4a; margin-top:6px;">
+                    ✅ <strong>记住：</strong>重点不是写事情本身，而是写 <span class="highlight">“心跳的感觉”</span> 和 <span class="highlight">“内心的感受”</span>！
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块3：思维导图 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🧠</span> 第三步：可以这样写（思维导图）
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">💓 心儿怦怦跳</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node">📌 开头</div>
+                            <div class="sub">
+                                <span class="leaf">直接感受</span>
+                                <span class="leaf">悬念开头</span>
+                                <span class="leaf">环境烘托</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">📝 正文</div>
+                            <div class="sub">
+                                <span class="leaf">💓 心跳感觉</span>
+                                <span class="leaf">🧠 心理活动</span>
+                                <span class="leaf">🏃 身体反应</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">🔚 结尾</div>
+                            <div class="sub">
+                                <span class="leaf">总结感受</span>
+                                <span class="leaf">收获感悟</span>
+                                <span class="leaf">回味式</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：写作锦囊 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🎨</span> 第四步：把“心跳”写生动
+            </div>
+            <div class="card-content">
+                <p><strong>🌟 写出“心跳”的三个法宝</strong></p>
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">💗</span>
+                        <div class="label">直接写心跳</div>
+                        <div class="desc">写出心跳的声音、速度、感觉</div>
+                        <div class="ex">“我的心像一只小兔子，在胸口扑通扑通地跳个不停。”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🙌</span>
+                        <div class="label">写身体反应</div>
+                        <div class="desc">手发抖、腿发软、脸发烫、冒冷汗</div>
+                        <div class="ex">“我的手心全是汗，腿也软得像棉花。”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">💭</span>
+                        <div class="label">写内心想法</div>
+                        <div class="desc">写出当时脑子里在想什么</div>
+                        <div class="ex">“我心里默默祈祷：千万不要被发现！”</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>🌟 “心跳”词汇库</strong></p>
+                <div class="heart-vocab">
+                    <div class="hv-item">
+                        <div class="hv-label">😰 很紧张</div>
+                        <div class="hv-words">心怦怦直跳、心里像揣了一只兔子、七上八下、忐忑不安</div>
+                        <div class="hv-example">“我心里像十五个吊桶打水——七上八下。”</div>
+                    </div>
+                    <div class="hv-item">
+                        <div class="hv-label">😱 很害怕</div>
+                        <div class="hv-words">心提到了嗓子眼、胆战心惊、毛骨悚然、后背发凉</div>
+                        <div class="hv-example">“我吓得魂飞魄散，大气都不敢出。”</div>
+                    </div>
+                    <div class="hv-item">
+                        <div class="hv-label">🎉 很激动</div>
+                        <div class="hv-words">心花怒放、欣喜若狂、热血沸腾、心像要跳出胸膛</div>
+                        <div class="hv-example">“我激动得说不出话来，心怦怦直跳。”</div>
+                    </div>
+                    <div class="hv-item">
+                        <div class="hv-label">😟 很担心</div>
+                        <div class="hv-words">提心吊胆、坐立不安、心里像压了一块大石头</div>
+                        <div class="hv-example">“我坐立不安，心里像压了一块大石头。”</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>🌟 心跳变化曲线</strong></p>
+                <div class="curve-chart">
+                    <div style="font-size:14px; font-weight:600; color:#6a3d4a; margin-bottom:4px;">💓 心跳程度变化</div>
+                    <div style="letter-spacing:1px;">
+                        <span class="highlight-red">▲</span> 开始 → <span class="highlight-red">⬆</span> 紧张上升 → <span class="highlight-red">⬆⬆</span> 高潮（心跳最快！）→ <span class="highlight-red">⬇</span> 慢慢平复 → <span class="highlight-red">—</span> 恢复平静
+                    </div>
+                    <div style="font-size:12px; color:#8a7a7a; margin-top:4px;">
+                        💡 写心跳时，要写出 <span class="highlight-red">变化</span>，不要一直写“很害怕”！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：好开头和好结尾 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🚀</span> 第五步：好开头和好结尾
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div>
+                        <p><strong>📌 好开头（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>直接感受</td><td>“每当想起那件事，我的心儿就忍不住怦怦直跳。”</td></tr>
+                                <tr><td>悬念开头</td><td>“你经历过心跳加速的时刻吗？那次，我的心儿真的怦怦跳！”</td></tr>
+                                <tr><td>环境烘托</td><td>“那是一个风雨交加的夜晚，我一个人在家……”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p><strong>📌 好结尾（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>总结感受</td><td>“这件事虽然已经过去了，但每次想起来，我的心还是会怦怦跳。”</td></tr>
+                                <tr><td>收获感悟</td><td>“这次经历让我明白了一个道理：遇到困难要冷静，不能慌张。”</td></tr>
+                                <tr><td>回味式</td><td>“现在我已经不怕走夜路了，但那天晚上的心跳声，我永远都忘不了。”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块6：写作清单 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">✅</span> 第六步：写完对照检查
+            </div>
+            <div class="card-content">
+                <ul class="checklist">
+                    <li><span class="box">☐</span> 选了一件让自己心跳加速的事</li>
+                    <li><span class="box">☐</span> 写清楚了事情的起因、经过、结果</li>
+                    <li><span class="box">☐</span> 重点写出了心跳的感觉（用上了比喻、夸张）</li>
+                    <li><span class="box">☐</span> 写出了身体的变化（手发抖、腿发软等）</li>
+                    <li><span class="box">☐</span> 写出了当时的心理活动（在想什么）</li>
+                    <li><span class="box">☐</span> 写出了心跳从快到慢的变化过程</li>
+                    <li><span class="box">☐</span> 结尾写出了感受或收获</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块7：范文引路 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📖</span> 第七步：范文引路
+            </div>
+            <div class="card-content">
+                <div class="fanwen">
+                    <div class="title">🌙 我的心儿怦怦跳</div>
+                    <div class="body">
+                        <p>每当想起那件事，我的心儿就忍不住怦怦直跳。那是我第一次一个人走夜路回家。</p>
+                        <p>那天晚上，妈妈临时有事不能来接我，让我自己回家。我看了看窗外，天已经全黑了，路灯昏黄的光芒在夜色中显得格外微弱。我深吸一口气，鼓起勇气走出了校门。</p>
+                        <p>走在回家的小路上，周围静得出奇，只听见自己的脚步声“沙沙”地响。路边的树木在夜风中摇摆，影子像一个个张牙舞爪的怪物。我的心脏开始<span class="heart-beat">“怦怦”</span>地跳了起来，像有一只小兔子在胸口乱撞。我不由得加快了脚步，心里默默地想：“不要怕，不要怕，很快就到家了。”</p>
+                        <p>突然，路边的草丛里传来“沙沙”的响声！我吓得浑身一颤，心一下子提到了嗓子眼，后背冒出了冷汗。我站在原地不敢动，眼睛死死地盯着那个方向。过了一会儿，一只小猫从草丛里钻了出来，原来是虚惊一场！我长舒了一口气，心跳也慢慢平静了一些。</p>
+                        <p>就在我继续往前走的时候，身后传来了脚步声。我的心又狂跳起来，像打鼓一样<span class="heart-beat">“咚咚咚”</span>地响。我不敢回头，只顾拼命往前跑。终于，我看到了家门口亮着的灯光，一下子冲了进去。</p>
+                        <p>“妈妈，我回来了！”我气喘吁吁地说。妈妈看到我满头大汗的样子，关切地问：“怎么了？”我笑了笑说：“没什么，就是心儿跳得太快了。”</p>
+                        <p>现在回想起来，那次走夜路虽然让我害怕，但也让我变得更勇敢了。我知道，以后遇到困难，只要勇敢面对，就一定能战胜它！</p>
+                    </div>
+                    <div class="comment">
+                        <strong>📝 点评：</strong> 这篇文章把“心儿怦怦跳”的感受写得非常生动——用了<span class="highlight">“像有一只小兔子在胸口乱撞”</span>、<span class="highlight">“心提到了嗓子眼”</span>、<span class="highlight">“像打鼓一样”</span>等比喻，还写出了身体反应（“浑身一颤”“后背冒冷汗”）和心理活动，让读者感同身受。结尾写出了感悟，升华了主题。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块8：教学建议 -->
+        <div class="card" style="border-left-color:#f0c0c0;">
+            <div class="card-title">
+                <span class="emoji">🧑‍🏫</span> 教师教学建议
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">💬 唤醒体验</div>
+                        <div class="desc">让学生回忆自己心跳最快的时刻，在小组里分享一下，互相启发。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">💓 关注“感受”</div>
+                        <div class="desc">重点不是“事情”本身，而是“心跳的感觉”。要引导学生把重点放在心理描写上。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🎨 用上“比喻”</div>
+                        <div class="desc">鼓励学生用比喻来写心跳——“像揣了一只兔子”“像打鼓一样”“七上八下”。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">📈 写出变化</div>
+                        <div class="desc">心跳不是一直一样的，要写出从平静→加速→慢慢平复的变化过程。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div style="text-align:center; margin-top:16px; padding-top:16px; border-top:2px solid #f0d8d8; color:#8a7a7a; font-size:15px;">
+            📚 部编版四年级上册 · 第八单元习作 · 深度预习
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>⛰️ 爬天都峰 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #8ab3a0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d5a4a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #8ab3a0;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #8ab3a0;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #8ab3a0;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>⛰️ 爬天都峰 <small>四年级上册 · 第五单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 爬天都峰</p>
+                        <p><span class="tag">年级</span> 四年级上册 第五单元</p>
+                        <p><span class="tag">作者</span> 本文作者是黄亦波，中国当代作家、编辑。</p>
+                        <p><span class="tag">文体</span> 叙事散文</p>
+                        <p><span class="tag">背景</span> 课文写的是暑假里“我”和爸爸去爬黄山天都峰的经历。天都峰是黄山三大主峰之一，以险峻著称。课文通过描写爬山的经过，告诉我们：在困难面前，要有勇气和信心，同时也要善于从别人身上汲取力量。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“我手写我心，彩笔绘生活。” —— 本单元主题为“多彩生活”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 了解作者是怎样把事情写清楚的。</p>
+                        <p><strong>✏️ 习作要素：</strong> 写一件事，把事情写清楚。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要学习作者是怎样把爬山这件事写得清清楚楚、让人看明白的；写作文的时候，要把一件事的起因、经过、结果写清楚，让别人一看就懂。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 暑假里，“我”和爸爸去爬黄山的天都峰。在山脚下，“我”看到天都峰又高又陡，心里发颤。这时遇到一位老爷爷，他也来爬山。“我们”互相鼓励，一起爬上了天都峰，在山顶互相道谢。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1段）</span> 起因：暑假里，“我”和爸爸去爬天都峰。<br/>
+                            <span class="tag">第二部分（第2-5段）</span> 经过：看到天都峰高陡，“我”有些害怕，遇到老爷爷，互相鼓励一起向上爬。<br/>
+                            <span class="tag">第三部分（第6-7段）</span> 结果：爬上山顶，“我”和老爷爷互相感谢，明白了“从别人身上汲取力量”的道理。</p>
+                        <p><strong>中心思想：</strong> 通过爬天都峰的经历，告诉我们面对困难要有勇气和信心，同时要善于从别人身上汲取力量，互相鼓励、共同进步。</p>
+                        <p><strong>作者情感：</strong> 从害怕到勇敢，再到成功的喜悦和对老爷爷的感激。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">级 jí <span class="pinyin">年级</span></span>
+                            <span class="word-item">链 liàn <span class="pinyin">铁链</span></span>
+                            <span class="word-item">颤 chàn <span class="pinyin">颤抖</span></span>
+                            <span class="word-item">攀 pān <span class="pinyin">攀登</span></span>
+                            <span class="word-item">辫 biàn <span class="pinyin">辫子</span></span>
+                            <span class="word-item">勇 yǒng <span class="pinyin">勇气</span></span>
+                            <span class="word-item">居 jū <span class="pinyin">居住</span></span>
+                            <span class="word-item">歇 xiē <span class="pinyin">歇息</span></span>
+                            <span class="word-item">鲫 jì <span class="pinyin">鲫鱼</span></span>
+                            <span class="word-item">背 bèi <span class="pinyin">背书</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">石级 <span class="pinyin">shí jí</span> 石头台阶</span>
+                            <span class="word-item">铁链 <span class="pinyin">tiě liàn</span> 铁制的链子</span>
+                            <span class="word-item">发颤 <span class="pinyin">fā chàn</span> 发抖、害怕</span>
+                            <span class="word-item">居然 <span class="pinyin">jū rán</span> 表示出乎意料</span>
+                            <span class="word-item">汲取 <span class="pinyin">jí qǔ</span> 吸取、获得</span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“我站在天都峰脚下抬头望：啊，峰顶这么高，在云彩上面哩！” —— 写出天都峰的高，为后文做铺垫。</div>
+                        <div class="sentence-box">“石级边上的铁链，似乎是从天上挂下来的。” —— 比喻，写出石级的陡峭。</div>
+                        <div class="sentence-box">“你们这一老一小真有意思，都会从别人身上汲取力量！” —— 点明中心，揭示主题。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “发颤”“石级”“攀着”“居然”“汲取”—— 这些词语生动地写出了爬山的过程和作者的感受。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> “我”在爬山前和爬山后的心情有什么变化？为什么会有这样的变化？
+                            <div class="answer"><span class="label">参考答案：</span>爬山前“我”心里发颤，有点害怕；爬山后“我”非常高兴，充满了自豪感。因为“我”克服了困难，成功爬上了天都峰，而且在这个过程中得到了老爷爷的鼓励，从别人身上汲取了力量。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> 老爷爷和“我”为什么能爬上这么高的天都峰？
+                            <div class="answer"><span class="label">参考答案：</span>因为他们互相鼓励、互相汲取力量。老爷爷看到“我”这么小的小朋友都有勇气爬山，受到了鼓舞；“我”看到老爷爷这么大年纪还来爬山，也受到了激励。他们从彼此身上获得了信心和勇气。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 课文是怎样把“天都峰很高很陡”写清楚的？
+                            <div class="answer"><span class="label">参考答案：</span>通过“我”的观察和感受来写：①“峰顶这么高，在云彩上面哩！”写出高；②“石级边上的铁链，似乎是从天上挂下来的”写出陡；③“我”心里发颤，写出自己的害怕，侧面衬托出天都峰的险峻。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> “从别人身上汲取力量”这句话对你有什么启发？
+                            <div class="answer"><span class="label">参考答案：</span>启发我们在学习生活中遇到困难时，可以看看身边的人是怎么做的，从他们身上学习勇气和方法。同时，我们自己也可以成为别人的榜样，给别人带来力量。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你遇到困难时，有没有从别人身上汲取过力量？当时的情况是怎样的？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）有一次我学习骑自行车，摔了很多次想要放弃。这时我看到比我小的弟弟都能骑得很好了，我就想：他都能做到，我为什么不行？于是我又鼓起勇气继续练习，终于学会了。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 黄山天都峰：天都峰是黄山三大主峰之一，海拔1810米，以险峻著称。有“不到天都峰，白跑一场空”的说法。</p>
+                        <p>📚 推荐阅读：徐霞客《游黄山日记》——感受古代旅行家对黄山的描述。</p>
+                        <p>🌿 关于“勇气”的名言：勇气不是没有恐惧，而是面对恐惧时依然前行。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“石级”的“级”正确读音是？', options: ['A. jí', 'B. jī', 'C. jì'],
+                    answer: 0, explanation: '“级”读 jí，指台阶。' },
+                { id: 2, type: '基础·读音', question: '“发颤”的“颤”正确读音是？', options: ['A. chàn', 'B. zhàn', 'C. chán'],
+                    answer: 0, explanation: '“颤”读 chàn，指发抖。' },
+                { id: 3, type: '基础·读音', question: '“攀着”的“攀”正确读音是？', options: ['A. pān', 'B. pán', 'C. bān'],
+                    answer: 0, explanation: '“攀”读 pān，指抓住东西向上爬。' },
+                { id: 4, type: '基础·读音', question: '“居然”的“居”正确读音是？', options: ['A. jū', 'B. jù', 'C. qū'],
+                    answer: 0, explanation: '“居”读 jū，这里表示出乎意料。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“发颤”在文中的意思是？', options: ['A. 发抖、害怕', 'B. 开心', 'C. 生气'],
+                    answer: 0, explanation: '“发颤”指害怕得发抖。' },
+                { id: 6, type: '基础·词语', question: '“居然”在文中的意思是？', options: ['A. 竟然、出乎意料', 'B. 果然', 'C. 当然'],
+                    answer: 0, explanation: '“居然”表示没想到、出乎意料。' },
+                { id: 7, type: '基础·词语', question: '“汲取”在文中的意思是？', options: ['A. 吸取、获得', 'B. 放弃', 'C. 拒绝'],
+                    answer: 0, explanation: '“汲取”指吸取、获得。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '“我”和谁一起去爬天都峰？', options: ['A. 妈妈', 'B. 爸爸', 'C. 爷爷'],
+                    answer: 1, explanation: '“我和爸爸去爬天都峰。”' },
+                { id: 9, type: '理解·细节', question: '“我”在天都峰脚下遇到了谁？', options: ['A. 一位老爷爷', 'B. 一个小女孩', 'C. 一位叔叔'],
+                    answer: 0, explanation: '“这时，我看到一位老爷爷。”' },
+                { id: 10, type: '理解·细节', question: '“我”和老爷爷为什么能爬上山顶？', options: ['A. 因为他们体力很好', 'B. 因为他们互相鼓励，从对方身上汲取力量',
+                        'C. 因为他们有缆车'
+                    ], answer: 1, explanation: '他们互相鼓励，汲取了力量。' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '“我”看到天都峰时为什么“心里发颤”？', options: ['A. 因为太冷了', 'B. 因为天都峰又高又陡，感到害怕',
+                        'C. 因为生病了'
+                    ], answer: 1, explanation: '天都峰的高和陡让“我”感到害怕。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“石级边上的铁链，似乎是从天上挂下来的”用了什么修辞？', options: ['A. 拟人', 'B. 比喻',
+                        'C. 夸张'
+                    ], answer: 1, explanation: '把铁链比作从天上挂下来的，是比喻。' },
+                { id: 13, type: '深度·表达', question: '课文是怎样把天都峰的“高”写清楚的？', options: ['A. 用数字说明', 'B. 通过“我”的感受和观察',
+                        'C. 通过别人介绍'
+                    ], answer: 1, explanation: '通过“我”抬头望、心里发颤等感受来写。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '课文告诉我们什么道理？', options: ['A. 爬山要小心', 'B. 遇到困难要勇敢，还要互相鼓励',
+                        'C. 天都峰很高'
+                    ], answer: 1, explanation: '课文告诉我们面对困难要勇敢，并善于从别人身上汲取力量。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '课文是怎样把事情写清楚的？', options: ['A. 按时间顺序写', 'B. 按地点变化写',
+                        'C. 按起因、经过、结果写'
+                    ], answer: 2, explanation: '课文按起因、经过、结果把事情写清楚。' },
+                { id: 16, type: '语文要素', question: '学习本单元，我们要练习“把事情写清楚”，以下哪个做法最能体现？', options: ['A. 只写一个片段',
+                        'B. 写清楚起因、经过、结果', 'C. 只写自己的感受'
+                    ], answer: 1, explanation: '写清楚起因、经过、结果是关键。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道黄山有哪些著名的山峰？', options: ['A. 莲花峰', 'B. 光明顶', 'C. 以上都是'],
+                    answer: 2, explanation: '莲花峰、光明顶都是黄山的著名山峰。' },
+                { id: 18, type: '拓展·生活', question: '你有没有“从别人身上汲取力量”的经历？', options: ['A. 有，同学鼓励我学好数学', 'B. 没有',
+                        'C. 不确定'
+                    ], answer: 0, explanation: '生活中我们常常能从他人身上获得鼓励和力量。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“汲取”的近义词是？', options: ['A. 吸取', 'B. 放弃', 'C. 浪费'],
+                    answer: 0, explanation: '“汲取”指吸取，近义词是“吸取”。' },
+                { id: 20, type: '理解·细节', question: '爬山时“我”是怎么做的？', options: ['A. 哭着要下山', 'B. 奋力向上爬', 'C. 坐在石阶上休息'],
+                    answer: 1, explanation: '“我奋力向峰顶爬去。”' },
+                { id: 21, type: '深度·表达', question: '“峰顶这么高，在云彩上面哩！”中的“哩”表达了什么语气？', options: ['A. 惊讶', 'B. 平淡',
+                        'C. 无所谓'
+                    ], answer: 0, explanation: '“哩”表达了惊讶和感慨的语气。' },
+                { id: 22, type: '语文要素', question: '故事的起因是什么？', options: ['A. 暑假里“我”和爸爸去爬天都峰', 'B. “我”看到天都峰很高',
+                        'C. “我”害怕了'
+                    ], answer: 0, explanation: '“我”和爸爸去爬山是故事的起因。' },
+                { id: 23, type: '拓展·生活', question: '如果让你去爬山，你会做好哪些准备？', options: ['A. 穿合适的鞋子', 'B. 带水和食物',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '爬山前要做好充分准备。' },
+                { id: 24, type: '基础·读音', question: '“鲫鱼”的“鲫”正确读音是？', options: ['A. jì', 'B. jí', 'C. jī'],
+                    answer: 0, explanation: '“鲫”读 jì，指鲫鱼。' },
+                { id: 25, type: '理解·细节', question: '老爷爷和“我”在山上做了什么？', options: ['A. 互相道谢', 'B. 一起拍照', 'C. 一起下山'],
+                    answer: 0, explanation: '“老爷爷拉拉我的小辫子，笑呵呵地说……”' },
+                { id: 26, type: '深度·批判', question: '你觉得“我”和老爷爷谁对谁的影响更大？', options: ['A. 老爷爷对“我”影响更大', 'B. “我”对老爷爷影响更大',
+                        'C. 互相影响，互相鼓励'
+                    ], answer: 2, explanation: '他们互相鼓励，从彼此身上汲取力量。' },
+                { id: 27, type: '语文要素', question: '故事的经过是什么？', options: ['A. “我”和爸爸去爬山', 'B. “我”和老爷爷互相鼓励爬山',
+                        'C. 他们爬上山顶'
+                    ], answer: 1, explanation: '互相鼓励爬山是故事的经过。' },
+                { id: 28, type: '拓展·生活', question: '你从“汲取力量”这个词中想到了什么？', options: ['A. 要向别人学习', 'B. 要互相鼓励',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '“汲取力量”包含了向别人学习和互相鼓励的意思。' },
+                { id: 29, type: '基础·词语', question: '“发颤”的反义词是？', options: ['A. 发抖', 'B. 镇定', 'C. 害怕'],
+                    answer: 1, explanation: '“发颤”指害怕发抖，反义词是“镇定”。' },
+                { id: 30, type: '理解·推断', question: '老爷爷为什么也来爬天都峰？', options: ['A. 因为想来锻炼身体', 'B. 因为被“我”的勇气感染了',
+                        'C. 课文没有直接说明'
+                    ], answer: 1, explanation: '老爷爷看到“我”这样小的小朋友都有勇气爬，所以也来爬。' },
+                { id: 31, type: '深度·表达', question: '“我奋力向峰顶爬去”中的“奋力”写出了什么？', options: ['A. “我”很努力', 'B. “我”很轻松',
+                        'C. “我”很慢'
+                    ], answer: 0, explanation: '“奋力”写出了“我”非常努力地爬山。' },
+                { id: 32, type: '语文要素', question: '故事的结果是什么？', options: ['A. “我”和老爷爷都爬上了山顶', 'B. “我”放弃了',
+                        'C. 老爷爷放弃了'
+                    ], answer: 0, explanation: '两人都成功爬上了山顶。' },
+                { id: 33, type: '拓展·生活', question: '你还读过哪些关于“勇气”的故事？', options: ['A. 《小马过河》', 'B. 《再试一次》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '《小马过河》和《再试一次》都与勇气有关。' },
+                { id: 34, type: '理解·细节', question: '“我”和老爷爷在爬山的路上说了什么？', options: ['A. 互相鼓励的话', 'B. 聊家常',
+                        'C. 没有聊天'
+                    ], answer: 0, explanation: '他们互相鼓励，比如“一起爬吧”等。' },
+                { id: 35, type: '深度·批判', question: '你觉得课文中的“我”是一个怎样的小朋友？', options: ['A. 勇敢、有毅力', 'B. 胆小、容易放弃',
+                        'C. 骄傲自大'
+                    ], answer: 0, explanation: '“我”虽然害怕，但没有放弃，坚持爬上了山顶。' },
+                { id: 36, type: '语文要素', question: '如果你要写一件事，你会怎样写清楚？', options: ['A. 按时间顺序写', 'B. 写清起因、经过、结果',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '写清楚事情要按顺序，写清起因、经过、结果。' },
+                { id: 37, type: '基础·读音', question: '“辫子”的“辫”正确读音是？', options: ['A. biàn', 'B. biǎn', 'C. biān'],
+                    answer: 0, explanation: '“辫”读 biàn，指辫子。' },
+                { id: 38, type: '理解·细节', question: '“我”是怎么称呼老爷爷的？', options: ['A. 老爷爷', 'B. 爷爷', 'C. 老先生'],
+                    answer: 0, explanation: '“这时，我看到一位老爷爷。”' },
+                { id: 39, type: '深度·表达', question: '“你们这一老一小真有意思”中的“有意思”是什么意思？', options: ['A. 有趣、可爱', 'B. 很奇怪',
+                        'C. 很无聊'
+                    ], answer: 0, explanation: '“有意思”指有趣、值得赞赏。' },
+                { id: 40, type: '拓展·生活', question: '如果让你写一篇关于“挑战”的故事，你会怎么写？', options: ['A. 写一次克服困难的经历',
+                        'B. 写自己和别人互相鼓励的故事', 'C. 以上都可以'
+                    ], answer: 2, explanation: '关于“挑战”的故事可以从多个角度来写。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

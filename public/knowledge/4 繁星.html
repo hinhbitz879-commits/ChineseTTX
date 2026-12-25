@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>✨ 繁星 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #b8b0d0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #3d3a6b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #b8b0d0;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #b8b0d0;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #b8b0d0;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>✨ 繁星 <small>四年级上册 · 第一单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 繁星</p>
+                        <p><span class="tag">年级</span> 四年级上册 第一单元</p>
+                        <p><span class="tag">作者</span> 巴金（1904—2005），原名李尧棠，现代著名作家、翻译家。代表作有《家》《春》《秋》等。</p>
+                        <p><span class="tag">文体</span> 散文 · 叙事抒情</p>
+                        <p><span class="tag">背景</span> 这篇散文是巴金1927年赴法国留学途中，在邮轮上所作。作者通过回忆从前在家乡、在南京看星星的经历，以及如今在海上仰望星空的感受，表达了对繁星的热爱和对光明的向往。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“江流天地外，山色有无中。 —— 王维”</p>
+                        <p><strong>✨ 阅读要素：</strong> 边读边想象画面，感受自然之美。</p>
+                        <p><strong>✏️ 习作要素：</strong> 推荐一个好地方，写清楚推荐理由。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要在脑子里“放电影”，看到星空的美丽画面；学完这一课，你也能向别人推荐一个你喜欢的地方，把它的好处说清楚。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 课文回忆了“我”从前在家乡庭院、在南京菜园看星星的情景，重点描写了如今在海上仰望星空的所见所感，表达了“我”对繁星的热爱和对光明的向往。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1段）</span> 总起：我爱月夜，但更爱繁星，引出回忆。<br/>
+                            <span class="tag">第二部分（第2段）</span> 回忆从前：在家乡庭院和南京菜园看星星的经历。<br/>
+                            <span class="tag">第三部分（第3段）</span> 海上观星：描写在海上船上看星星的美丽景象和独特感受。<br/>
+                            <span class="tag">第四部分（第4段）</span> 情感升华：在海上看星星，仿佛睡在母亲的怀里。</p>
+                        <p><strong>中心思想：</strong> 通过描写在不同地方看星星的经历，表达了作者对大自然的热爱、对光明的追求，以及对童年和故乡的怀念。</p>
+                        <p><strong>作者情感：</strong> 喜爱、怀念、宁静、温暖。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">繁 fán <span class="pinyin">繁星</span></span>
+                            <span class="word-item">星 xīng <span class="pinyin">星星</span></span>
+                            <span class="word-item">眠 mián <span class="pinyin">安眠</span></span>
+                            <span class="word-item">昧 mèi <span class="pinyin">暧昧</span></span>
+                            <span class="word-item">坠 zhuì <span class="pinyin">坠入</span></span>
+                            <span class="word-item">怀 huái <span class="pinyin">怀念</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">繁星 <span class="pinyin">fán xīng</span></span>
+                            <span class="word-item">半明半昧 <span class="pinyin">bàn míng bàn mèi</span></span>
+                            <span class="word-item">摇摇欲坠 <span class="pinyin">yáo yáo yù zhuì</span></span>
+                            <span class="word-item">怀抱 <span class="pinyin">huái bào</span></span>
+                            <span class="word-item">光明 <span class="pinyin">guāng míng</span></span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“我爱月夜，但我也爱星天。” —— 开篇点题，写出对星空的喜爱。</div>
+                        <div class="sentence-box">“渐渐地我的眼睛模糊了，我好像看见无数萤火虫在我的周围飞舞。” —— 比喻，把星星比作萤火虫，写出星光的闪烁。</div>
+                        <div class="sentence-box">“我望着那许多认识的星，我仿佛看见它们在对我眨眼，我仿佛听见它们在小声说话。” —— 拟人，写出星星的生动和亲切。</div>
+                        <div class="sentence-box">“这时我忘记了一切。在星的怀抱中我微笑着，我沉睡着。我觉得自己是一个小孩子，现在睡在母亲的怀里了。” —— 比喻，写出在星空下的温暖与安宁。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “半明半昧”“摇摇欲坠”“萤火虫飞舞”“星的怀抱”—— 这些词语充满诗意，把星空写得格外生动。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 作者在不同地方看星星，感受有什么不同？
+                            <div class="answer"><span class="label">参考答案：</span>在家乡庭院看星星，是“最爱”的开始；在南京菜园看星星，觉得星星“像朋友”；在海上船上看星星，感到星星“像母亲”，最温暖、最安宁。感受一次比一次深刻。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> “我好像看见无数萤火虫在我的周围飞舞。”——作者为什么把星星比作萤火虫？
+                            <div class="answer"><span class="label">参考答案：</span>因为星星在夜空中一闪一闪的，和萤火虫飞舞时发出的光很像，都很美、很灵动。这个比喻写出了星光的闪烁和夜晚的梦幻，让画面更生动。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> “我仿佛看见它们在对我眨眼，我仿佛听见它们在小声说话。”用了什么修辞？有什么好处？
+                            <div class="answer"><span class="label">参考答案：</span>用了拟人修辞。把星星当作人来写，赋予它们“眨眼”“说话”的动作，让星星显得更亲切、更生动，也写出了作者对星星的喜爱和亲近感。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 课文最后说“在星的怀抱中我微笑着，我沉睡着。我觉得自己是一个小孩子，现在睡在母亲的怀里了。”你体会到了作者怎样的情感？
+                            <div class="answer"><span class="label">参考答案：</span>体会到作者在星空下感到无比温暖、安全、幸福，就像回到了童年，被母亲温柔地抱着。这种情感既是对星空的热爱，也是对童年和故乡的深深怀念。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你观察过星空吗？描述一下你看到的星空和当时的心情。
+                            <div class="answer"><span class="label">参考答案：</span>（示例）去年夏天我和爸妈去乡下，晚上抬头看到满天星星，像宝石一样闪亮。还有一条银河横跨天空，特别震撼。我躺在草地上看星星，觉得世界好大，自己好小，心情特别平静。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 巴金与星空：巴金一生热爱星空，在《繁星》之外，他的很多作品中也写到星星，如《海上日出》等。</p>
+                        <p>📚 推荐阅读：巴金《海上日出》——同样描写海上的自然景象，感受日出与星空的不同之美。</p>
+                        <p>🌿 天文知识：星星是宇宙中的天体，有的比太阳还大，但因为离我们太远，所以看起来很小。我们看到的星星大多是恒星。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“繁星”的“繁”正确读音是？', options: ['A. fán', 'B. fǎn', 'C. fàn'],
+                    answer: 0, explanation: '“繁”读 fán，指多而杂。' },
+                { id: 2, type: '基础·读音', question: '“半明半昧”的“昧”正确读音是？', options: ['A. mèi', 'B. wèi', 'C. méi'],
+                    answer: 0, explanation: '“昧”读 mèi，指昏暗。' },
+                { id: 3, type: '基础·读音', question: '“摇摇欲坠”的“坠”正确读音是？', options: ['A. zhuì', 'B. zuì', 'C. zhuī'],
+                    answer: 0, explanation: '“坠”读 zhuì，指掉下来。' },
+                { id: 4, type: '基础·读音', question: '“怀抱”的“怀”正确读音是？', options: ['A. huái', 'B. huài', 'C. huán'],
+                    answer: 0, explanation: '“怀”读 huái，指胸部或胸前。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“半明半昧”形容什么？', options: ['A. 非常明亮', 'B. 一会儿明亮一会儿昏暗',
+                        'C. 完全黑暗'
+                    ], answer: 1, explanation: '“半明半昧”形容光线忽明忽暗，闪烁不定。' },
+                { id: 6, type: '基础·词语', question: '“摇摇欲坠”形容什么？', options: ['A. 非常稳定', 'B. 非常危险，快要掉下来',
+                        'C. 非常坚固'
+                    ], answer: 1, explanation: '“摇摇欲坠”形容非常危险，快要掉下来或倒塌。' },
+                { id: 7, type: '基础·词语', question: '“繁星”的意思是？', options: ['A. 一颗星星', 'B. 很多星星', 'C. 星星的名字'],
+                    answer: 1, explanation: '“繁星”指很多星星，像繁花一样多。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '课文第1段写“我爱月夜，但我也爱星天”，表达了什么？', options: ['A. 只爱星天',
+                        'B. 更爱星天', 'C. 月夜和星天都爱'
+                    ], answer: 2, explanation: '“但我也爱”说明作者两者都爱，但更突出对星空的喜爱。' },
+                { id: 9, type: '理解·细节', question: '作者在南京时，看星星的地方是哪里？', options: ['A. 庭院', 'B. 菜园', 'C. 海上'],
+                    answer: 1, explanation: '课文第2段：“在南京时，我住在菜园边。”' },
+                { id: 10, type: '理解·细节', question: '作者在海上看星星时，感觉星星像什么？', options: ['A. 萤火虫', 'B. 母亲', 'C. 朋友'],
+                    answer: 0, explanation: '“我好像看见无数萤火虫在我的周围飞舞。”' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '作者为什么说在海上看星星“仿佛在母亲的怀里”？', options: ['A. 因为星星像母亲',
+                        'B. 因为星空让他感到温暖、安全', 'C. 因为他想念母亲'
+                    ], answer: 1, explanation: '星空广阔、宁静，让作者感到被呵护、被包容，就像在母亲怀里一样温暖安全。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“我好像看见无数萤火虫在我的周围飞舞”用了什么修辞？', options: ['A. 拟人', 'B. 比喻',
+                        'C. 夸张'
+                    ], answer: 1, explanation: '把星星比作萤火虫，是比喻，写出了星光的闪烁和灵动。' },
+                { id: 13, type: '深度·表达', question: '“我仿佛看见它们在对我眨眼，我仿佛听见它们在小声说话”用了什么修辞？',
+                    options: ['A. 比喻', 'B. 拟人', 'C. 夸张'], answer: 1, explanation: '把星星当作人来写，赋予它们“眨眼”“说话”的动作，是拟人。' },
+                { id: 14, type: '深度·表达', question: '课文中“渐渐地我的眼睛模糊了”与“我觉得自己是一个小孩子”有什么关系？', options: [
+                        'A. 没有关系', 'B. 写作者从现实进入想象', 'C. 写作者眼睛真的看不清了'
+                    ], answer: 1, explanation: '“眼睛模糊”是进入想象状态的开始，接着作者想象自己变成了小孩子，进入了梦幻般的感觉。' },
+
+                // 深度·批判
+                { id: 15, type: '深度·批判', question: '作者在不同地方看星星，感受越来越深，你觉得这说明了什么？', options: ['A. 作者越来越喜欢星星',
+                        'B. 作者在成长过程中对星空的理解越来越深', 'C. 星星越来越亮'
+                    ], answer: 1, explanation: '从“爱”到“像朋友”再到“像母亲”，体现了作者情感和思考的深化。' },
+
+                // 语文要素
+                { id: 16, type: '语文要素', question: '读到“我好像看见无数萤火虫在我的周围飞舞”时，你想象到了怎样的画面？', options: [
+                        'A. 一群萤火虫在飞', 'B. 星星在闪烁', 'C. 以上都有'
+                    ], answer: 2, explanation: '这句话既让人想到萤火虫飞舞，又让人联想到星星闪烁，两者合在一起画面很生动。' },
+                { id: 17, type: '语文要素', question: '学习本课，我们练习“边读边想象画面”，以下哪个描述最能体现这一点？', options: [
+                        'A. 记住每一句话', 'B. 在脑中浮现星空的画面', 'C. 抄写句子'
+                    ], answer: 1, explanation: '“想象画面”就是要把文字转化为具体的图像，如星空、萤火虫、小船等。' },
+
+                // 拓展·生活
+                { id: 18, type: '拓展·生活', question: '如果你在夜晚看星星，你会选择去哪里看？', options: ['A. 城市中心', 'B. 乡村或山顶',
+                        'C. 家里'
+                    ], answer: 1, explanation: '乡村或山顶灯光少，能看到更多更亮的星星。' },
+                { id: 19, type: '拓展·生活', question: '你还知道哪些关于星星的古诗？', options: ['A. 李白“床前明月光”', 'B. 杜牧“天阶夜色凉如水，坐看牵牛织女星”',
+                        'C. 杜甫“两个黄鹂鸣翠柳”'
+                    ], answer: 1, explanation: '“天阶夜色凉如水，坐看牵牛织女星”是写星星的古诗。' },
+
+                // 补充更多
+                { id: 20, type: '理解·细节', question: '课文最后一段，“我”觉得自己像什么？', options: ['A. 一个大人', 'B. 一个小孩子',
+                        'C. 一只小鸟'
+                    ], answer: 1, explanation: '“我觉得自己是一个小孩子，现在睡在母亲的怀里了。”' },
+                { id: 21, type: '基础·词语', question: '“光明”的反义词是？', options: ['A. 黑暗', 'B. 光亮', 'C. 光芒'],
+                    answer: 0, explanation: '“光明”指明亮，反义词是“黑暗”。' },
+                { id: 22, type: '深度·表达', question: '课文开头“我爱月夜，但我也爱星天”中的“但”字有什么作用？', options: ['A. 表示转折',
+                        'B. 表示递进', 'C. 表示并列'
+                    ], answer: 0, explanation: '“但”表示转折，强调作者虽然爱月夜，但更突出对星天的喜爱。' },
+                { id: 23, type: '语文要素', question: '读到“我觉得自己是一个小孩子，现在睡在母亲的怀里了”时，你感受到了什么？', options: [
+                        'A. 温暖和安心', 'B. 寒冷和孤独', 'C. 害怕和紧张'
+                    ], answer: 0, explanation: '这句话表达了在星空下的温暖、安全和幸福。' },
+                { id: 24, type: '拓展·生活', question: '如果让你向别人推荐看星星的地方，你会怎么介绍？', options: ['A. 说那里星星很多',
+                        'B. 说那里很安静', 'C. 以上都可以'
+                    ], answer: 2, explanation: '推荐时可以写星星多、环境好、感受舒服等多方面。' },
+                { id: 25, type: '基础·读音', question: '“模糊”的“模”正确读音是？', options: ['A. mó', 'B. mú', 'C. mō'],
+                    answer: 0, explanation: '“模糊”读 mó hu，表示不清楚。' },
+                { id: 26, type: '理解·细节', question: '作者在海上船上看星星时，船在什么状态？', options: ['A. 停在岸边', 'B. 在海上行驶',
+                        'C. 在修理'
+                    ], answer: 1, explanation: '课文第3段写“在海上，船静静地航行”。' },
+                { id: 27, type: '深度·批判', question: '课文中“星天”和“月夜”对比，突出了什么？', options: ['A. 月夜更美', 'B. 星天更吸引作者',
+                        'C. 两者一样美'
+                    ], answer: 1, explanation: '通过对比，突出了作者对星空的特别喜爱。' },
+                { id: 28, type: '语文要素', question: '边读边想象，读到“繁星闪烁着”时，你仿佛看到了什么？', options: ['A. 星星在发光',
+                        'B. 星星在动', 'C. 星星很安静'
+                    ], answer: 1, explanation: '“闪烁”让人联想到星星一亮一暗地闪动。' },
+                { id: 29, type: '拓展·生活', question: '你平时喜欢观察什么自然现象？', options: ['A. 星星', 'B. 云朵', 'C. 以上都是'],
+                    answer: 2, explanation: '星星、云朵等都是大自然中值得观察的美丽现象。' },
+                { id: 30, type: '基础·词语', question: '“繁星”中“繁”的意思是？', options: ['A. 复杂', 'B. 多', 'C. 难'],
+                    answer: 1, explanation: '“繁”在这里指数量很多。' },
+                { id: 31, type: '理解·推断', question: '作者为什么说“我爱星天”？', options: ['A. 因为星星很亮', 'B. 因为星空让他感到宁静和美好',
+                        'C. 因为星星很多'
+                    ], answer: 1, explanation: '星空给作者带来了宁静、美好的感受。' },
+                { id: 32, type: '深度·表达', question: '“在星的怀抱中我微笑着，我沉睡着”中“怀抱”一词好在哪里？', options: ['A. 写出了星星的温暖',
+                        'B. 写出了作者对星星的亲近感', 'C. 以上都是'
+                    ], answer: 2, explanation: '“怀抱”既写出了星星给予的温暖，也写出了作者的亲近和依赖。' },
+                { id: 33, type: '语文要素', question: '读到“我望着那许多认识的星”时，你觉得“认识的星”指的是什么？', options: [
+                        'A. 作者以前见过的星星', 'B. 作者认识的星座', 'C. 以上都有可能'
+                    ], answer: 2, explanation: '“认识的星”可能指作者以前见过的星星，也可能是他认识的星座。' },
+                { id: 34, type: '拓展·生活', question: '如果让你记录一次看星星的经历，你会怎么写？', options: ['A. 写时间、地点、看到的星星',
+                        'B. 写自己的感受', 'C. 以上都会写'
+                    ], answer: 2, explanation: '写一次经历可以从时间、地点、看到的景物和感受等多方面来写。' },
+                { id: 35, type: '理解·细节', question: '课文第2段中，作者在南京时看星星的感受是什么？', options: ['A. 很害怕', 'B. 像朋友',
+                        'C. 像母亲'
+                    ], answer: 1, explanation: '“我望着那许多认识的星，我仿佛看见它们在对我眨眼。”——像朋友一样亲切。' },
+                { id: 36, type: '深度·批判', question: '作者把星星比作“母亲”，你同意这个比喻吗？为什么？', options: ['A. 同意，因为星星给人温暖',
+                        'B. 不同意，星星不是人', 'C. 没感觉'
+                    ], answer: 0, explanation: '这个比喻很贴切，因为星星的宁静和广袤能让人感到被呵护和安慰，就像母亲一样。' },
+                { id: 37, type: '基础·读音', question: '“萤火虫”的“萤”正确读音是？', options: ['A. yíng', 'B. yín', 'C. yìng'],
+                    answer: 0, explanation: '“萤”读 yíng，指萤火虫。' },
+                { id: 38, type: '理解·细节', question: '作者在海上看到的星星和在家乡看到的有什么不同？', options: ['A. 海上的星星更亮',
+                        'B. 海上的星星更多更近', 'C. 没有不同'
+                    ], answer: 1, explanation: '海上视野开阔，没有遮挡，所以星星看起来更多更近。' },
+                { id: 39, type: '语文要素', question: '边读边想象，读到“船静静地航行”时，你感受到了什么？', options: ['A. 船的平稳',
+                        'B. 夜晚的宁静', 'C. 以上都有'
+                    ], answer: 2, explanation: '“静静地”写出了船的平稳和夜晚的宁静。' },
+                { id: 40, type: '拓展·生活', question: '你还读过巴金的哪些作品？', options: ['A. 《家》', 'B. 《春》', 'C. 以上都是'],
+                    answer: 2, explanation: '《家》《春》《秋》都是巴金的代表作。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

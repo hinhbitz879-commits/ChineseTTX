@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🐦 燕子 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fef9f0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f0e5d8;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #4a3f3a;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #8a7a6e;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #b8d9d0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #3b5e4b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #b0c9c0;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #b0c9c0;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #b8d9d0;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🐦 燕子 <small>三年级下册 · 第一单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 燕子</p>
+                        <p><span class="tag">年级</span> 三年级下册 第一单元</p>
+                        <p><span class="tag">作者</span> 郑振铎（1898—1958），现代作家、文学史家。笔名西谛，福建长乐人。</p>
+                        <p><span class="tag">文体</span> 散文 · 状物抒情</p>
+                        <p><span class="tag">背景</span> 本文节选自郑振铎的散文《海燕》，原文写于1927年，作者旅居法国，借燕子表达对故乡的思念。课文选取描写燕子形态与春光的部分，充满生机与童趣。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“飞鸟在空中翱翔，虫儿在花间嬉戏。大自然中，处处有可爱的生灵。”</p>
+                        <p><strong>✨ 阅读要素：</strong> 试着一边读一边想象画面。</p>
+                        <p><strong>✏️ 习作要素：</strong> 试着把观察到的事物写清楚。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，脑子里要像放电影一样出现小燕子飞的样子；学着用眼睛看、用心记，把自己看到的景物写得像照片一样清楚。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 课文描绘了燕子的外形、飞行姿态和休憩时的样子，展现了一幅生机勃勃的春光图，表达了作者对燕子的喜爱和对春天的赞美。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（1）</span> 燕子的外形——活泼可爱<br/>
+                            <span class="tag">第二部分（2）</span> 春光里的燕子——增添生趣<br/>
+                            <span class="tag">第三部分（3-4）</span> 燕子的飞行——轻快灵活<br/>
+                            <span class="tag">第五部分（5）</span> 燕子休憩——如画般宁静</p>
+                        <p><strong>中心思想：</strong> 通过描写燕子活泼可爱的形象，赞美了春天的生机与美丽，表达了作者对大自然的热爱。</p>
+                        <p><strong>作者情感：</strong> 喜爱、赞美、愉悦。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">凑 còu <span class="pinyin">凑合</span></span>
+                            <span class="word-item">拂 fú <span class="pinyin">吹拂</span></span>
+                            <span class="word-item">集 jí <span class="pinyin">集合</span></span>
+                            <span class="word-item">聚 jù <span class="pinyin">聚集</span></span>
+                            <span class="word-item">形 xíng <span class="pinyin">形状</span></span>
+                            <span class="word-item">掠 lüè <span class="pinyin">掠过</span></span>
+                            <span class="word-item">偶 ǒu <span class="pinyin">偶尔</span></span>
+                            <span class="word-item">尔 ěr <span class="pinyin">偶尔</span></span>
+                            <span class="word-item">沾 zhān <span class="pinyin">沾水</span></span>
+                            <span class="word-item">倦 juàn <span class="pinyin">疲倦</span></span>
+                            <span class="word-item">闲 xián <span class="pinyin">空闲</span></span>
+                            <span class="word-item">纤 xiān <span class="pinyin">纤维</span></span>
+                            <span class="word-item">痕 hén <span class="pinyin">裂痕</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">伶俐 <span class="pinyin">líng lì</span></span>
+                            <span class="word-item">光彩夺目 <span class="pinyin">guāng cǎi duó mù</span></span>
+                            <span class="word-item">旷亮无比 <span class="pinyin">kuàng liàng wú bǐ</span></span>
+                            <span class="word-item">波光粼粼 <span class="pinyin">bō guāng lín lín</span></span>
+                            <span class="word-item">闲散 <span class="pinyin">xián sǎn</span></span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“一身乌黑的羽毛，一对轻快有力的翅膀，加上剪刀似的尾巴，凑成了那样可爱的活泼的小燕子。” —— 比喻、外形描写</div>
+                        <div class="sentence-box">“二三月的春日里，轻风微微地吹拂着，如毛的细雨由天上洒落着……” —— 拟人、景物铺陈</div>
+                        <div class="sentence-box">“小燕子带了它的剪刀似的尾巴，在阳光满地时，斜飞于旷亮无比的天空……” —— 动态描写、比喻</div>
+                        <p><strong>✨ 新鲜词句：</strong> “赶集似的聚拢来”“伶俐可爱”“波光粼粼的湖面” —— 让景物活起来，充满动感。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解 -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解</div>
+                    <div class="module-content">
+                        <div class="deep-q"><strong>❓ 内容理解：</strong> 课文从哪几个方面写出了燕子的“可爱”？</div>
+                        <div class="deep-q"><strong>❓ 推断探究：</strong> “小燕子也由南方飞来，加入这光彩夺目的图画中”，为什么说是“加入”而不是“飞入”？</div>
+                        <div class="deep-q"><strong>❓ 表达方式：</strong> 作者怎样把燕子的飞行写得既轻快又有画面感？</div>
+                        <div class="deep-q"><strong>❓ 批判思维：</strong> 有人说燕子休憩时的画面“多么有趣”，你从哪些词句中感受到这种趣味？</div>
+                        <div class="deep-q"><strong>❓ 联系生活：</strong> 你见过燕子吗？说说你眼中的燕子和课文中的有什么相同或不同？</div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 郑振铎《海燕》全文——感受原文中更浓的乡愁。</p>
+                        <p>📚 推荐阅读：冯骥才《珍珠鸟》——同样描写人与鸟的亲近。</p>
+                        <p>🌿 传统文化：燕子是春天的使者，古诗词中常有“谁家新燕啄春泥”“燕子来时新社”等名句。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 10</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---- 丰富题库（30道，涵盖多方面） ----
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“凑成”的“凑”正确读音是？', options: ['A. zòu', 'B. còu', 'C. chòu'],
+                answer: 1, explanation: '“凑”读 còu，意思是聚拢、拼合。' },
+                { id: 2, type: '基础·读音', question: '“伶俐”的“伶”正确读音是？', options: ['A. líng', 'B. lín', 'C. lìng'],
+                    answer: 0, explanation: '“伶”读 líng，与“俐”组成“伶俐”。' },
+                { id: 3, type: '基础·读音', question: '“闲散”的“散”正确读音是？', options: ['A. sàn', 'B. sǎn', 'C. shàn'],
+                    answer: 1, explanation: '“闲散”中“散”读 sǎn，表示自由松散。' },
+                { id: 4, type: '基础·读音', question: '“吹拂”的“拂”正确读音是？', options: ['A. fó', 'B. fú', 'C. fèi'],
+                    answer: 1, explanation: '“拂”读 fú，轻轻擦过的意思。' },
+                { id: 5, type: '基础·读音', question: '“翼尖”的“翼”正确读音是？', options: ['A. yì', 'B. jì', 'C. yí'],
+                    answer: 0, explanation: '“翼”读 yì，翅膀的意思。' },
+
+                // 基础·词语
+                { id: 6, type: '基础·词语', question: '“伶俐”形容什么？', options: ['A. 笨拙', 'B. 聪明灵活', 'C. 安静'],
+                answer: 1, explanation: '“伶俐”指聪明、灵活，课文中说小燕子“伶俐可爱”。' },
+                { id: 7, type: '基础·词语', question: '“波光粼粼”中“粼粼”的意思是？', options: ['A. 形容水波清澈', 'B. 形容水波闪亮',
+                        'C. 形容波浪很大'
+                    ], answer: 0, explanation: '“粼粼”形容水波明净闪亮的样子。' },
+                { id: 8, type: '基础·词语', question: '“旷亮无比”中的“旷”意思是？', options: ['A. 开阔', 'B. 明亮', 'C. 空旷'],
+                    answer: 2, explanation: '“旷”指空间开阔、空旷，这里形容天空十分开阔明亮。' },
+                { id: 9, type: '基础·词语', question: '“光彩夺目”形容什么？', options: ['A. 颜色暗淡', 'B. 色彩鲜艳耀眼',
+                        'C. 形状奇特'
+                    ], answer: 1, explanation: '“光彩夺目”形容色彩鲜艳，十分耀眼。' },
+
+                // 理解·细节
+                { id: 10, type: '理解·细节', question: '课文中燕子的尾巴像什么？', options: ['A. 一把扇子', 'B. 剪刀', 'C. 树枝'],
+                    answer: 1, explanation: '课文原句：“剪刀似的尾巴”。' },
+                { id: 11, type: '理解·细节', question: '燕子飞行时，翼尖或剪尾偶尔沾了一下水面，会产生什么？', options: ['A. 大浪花',
+                        'B. 小圆晕', 'C. 水珠'
+                    ], answer: 1, explanation: '“那小圆晕便一圈一圈地荡漾开去。”' },
+                { id: 12, type: '理解·细节', question: '课文里燕子飞行时“叽的一声”，说明什么？', options: ['A. 燕子飞得慢',
+                        'B. 燕子飞得很快', 'C. 燕子很害怕'
+                    ], answer: 1, explanation: '“叽的一声”表示燕子飞过时声音短促，说明速度极快。' },
+                { id: 13, type: '理解·细节', question: '课文写燕子“横掠”过湖面，“横掠”的意思是？', options: ['A. 横着飞过',
+                        'B. 快速飞过', 'C. 贴着水面飞'
+                    ], answer: 0, explanation: '“横掠”指从一侧横着飞过，姿态轻快。' },
+
+                // 理解·推断
+                { id: 14, type: '理解·推断', question: '为什么说小燕子“为春光平添了许多生趣”？', options: ['A. 因为燕子很漂亮',
+                        'B. 因为燕子的到来让春天更有活力', 'C. 因为燕子会唱歌'
+                    ], answer: 1, explanation: '燕子是春天的使者，它的活泼飞行为静态的春天增添了动态美和生机。' },
+                { id: 15, type: '理解·推断', question: '为什么说燕子是“光彩夺目的图画”中的一部分？', options: ['A. 因为燕子羽毛很亮',
+                        'B. 因为燕子为春天增添了动态美', 'C. 因为燕子会发光'
+                    ], answer: 1, explanation: '燕子作为春天的生灵，它的出现让静态的春景变得生动鲜活。' },
+
+                // 深度·表达
+                { id: 16, type: '深度·表达', question: '课文写“轻风微微地吹拂着，如毛的细雨由天上洒落着”，这里用了什么修辞？',
+                    options: ['A. 比喻', 'B. 拟人', 'C. 夸张'], answer: 0, explanation: '把细雨比作“毛”，形象写出雨丝细密轻柔。' },
+                { id: 17, type: '深度·表达', question: '课文结尾说“多么有趣的一幅图画呀！”这里的“图画”指什么？', options: [
+                        'A. 一幅真正的画', 'B. 燕子休憩时的场景', 'C. 整个春天的景色'
+                    ], answer: 1, explanation: '特指燕子停歇在电线上的场景，像一幅简洁的水墨画。' },
+                { id: 18, type: '深度·表达', question: '作者为什么把燕子的尾巴比作“剪刀”？', options: ['A. 因为尾巴形状像剪刀',
+                        'B. 因为燕子会用尾巴剪东西', 'C. 因为燕子尾巴很锋利'
+                    ], answer: 0, explanation: '燕子的尾巴分叉，形状酷似剪刀，比喻形象生动。' },
+
+                // 深度·批判
+                { id: 19, type: '深度·批判', question: '“嫩蓝的春天，几支木杆，几痕细线连于杆与杆之间，线上停着几个小黑点，那便是燕子。”你觉得这幅画面怎么样？',
+                    options: ['A. 很普通', 'B. 有趣又宁静', 'C. 有点乱'], answer: 1,
+                explanation: '“嫩蓝”“几痕细线”“小黑点”组合成简洁淡雅的画面，充满了诗意和趣味。' },
+
+                // 语文要素
+                { id: 20, type: '语文要素', question: '一边读一边想象画面，读到“斜飞于旷亮无比的天空”时，你脑海里会出现什么？', options: [
+                        'A. 燕子笔直往上飞', 'B. 燕子侧着身子快速飞过', 'C. 燕子慢慢盘旋'
+                    ], answer: 1, explanation: '“斜飞”就是侧着身子飞，显得轻快灵活。' },
+                { id: 21, type: '语文要素', question: '读到“波光粼粼的湖面”，你想象到怎样的画面？', options: ['A. 湖水很平静',
+                        'B. 湖面闪着细碎的光', 'C. 湖面有波浪'
+                    ], answer: 1, explanation: '“粼粼”就是形容水波在光下闪亮的样子。' },
+
+                // 拓展·生活
+                { id: 22, type: '拓展·生活', question: '如果你来写春天里的燕子，你会重点描写它的什么？', options: ['A. 羽毛颜色',
+                        'B. 飞行姿态', 'C. 叫声', 'D. 以上都可以'
+                    ], answer: 3, explanation: '可以从外形、动态、声音等多角度观察，只要写清楚就好。' },
+                { id: 23, type: '拓展·生活', question: '春天里除了燕子，你还见过哪些可爱的生灵？', options: ['A. 蝴蝶', 'B. 蜜蜂',
+                        'C. 小鸟', 'D. 以上都是'
+                    ], answer: 3, explanation: '春天万物复苏，蝴蝶、蜜蜂、小鸟都是常见的生灵。' },
+
+                // 补充更多深度题
+                { id: 24, type: '深度·表达', question: '课文第一段从哪些方面描写了燕子的外形？', options: ['A. 羽毛、翅膀、尾巴',
+                        'B. 羽毛、翅膀、爪子', 'C. 翅膀、尾巴、眼睛'
+                    ], answer: 0, explanation: '课文从“乌黑的羽毛”“轻快有力的翅膀”“剪刀似的尾巴”三个方面描写。' },
+                { id: 25, type: '理解·推断', question: '课文中“都像赶集似的聚拢来”描写了什么场景？', options: ['A. 人们去赶集',
+                        'B. 花草树木在春天生长', 'C. 燕子从南方飞回'
+                    ], answer: 1, explanation: '用拟人手法描写春天万物复苏、花草竞相生长的热闹景象。' },
+                { id: 26, type: '基础·词语', question: '“烂漫无比”形容什么？', options: ['A. 色彩绚丽，充满生机',
+                        'B. 非常混乱', 'C. 十分安静'
+                    ], answer: 0, explanation: '“烂漫”指颜色鲜艳美丽，“无比”表示程度极深。' },
+                { id: 27, type: '深度·批判', question: '作者把燕子停歇在电线上的画面比作“图画”，你认为这样的比喻好吗？', options: [
+                        'A. 好，因为画面很美', 'B. 不好，不够准确', 'C. 一般'
+                    ], answer: 0, explanation: '这个比喻非常贴切，电线上的燕子像五线谱上的音符，画面充满诗意。' },
+                { id: 28, type: '语文要素', question: '学习本课，我们练习“一边读一边想象画面”，以下哪个描述最能体现这一点？',
+                    options: ['A. 记住每句话的内容', 'B. 在脑中浮现燕子飞行的样子', 'C. 背诵课文'],
+                answer: 1, explanation: '“想象画面”就是要在阅读时把文字转化为具体的图像，如燕子飞行的姿态。' },
+                { id: 29, type: '拓展·生活', question: '如果你是一只小燕子，你会怎样向朋友介绍春天的美丽？', options: ['A. 描述花朵的颜色',
+                        'B. 描述飞行的快乐', 'C. 描述温暖的春风', 'D. 以上都可以'
+                    ], answer: 3, explanation: '可以从视觉、触觉、听觉等多角度介绍春天。' },
+                { id: 30, type: '理解·细节', question: '课文中“嫩蓝的春天”中“嫩蓝”形容什么？', options: ['A. 天空的颜色',
+                        'B. 草地的颜色', 'C. 湖水的颜色'
+                    ], answer: 0, explanation: '“嫩蓝”形容春天天空清新、柔和的蓝色。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            // 从题库中随机抽取10道（确保题目不重复）
+            function pickRandomQuestions() {
+                const shuffled = [...fullQuestionBank].sort(() => Math.random() - 0.5);
+                return shuffled.slice(0, 10);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msg = isCorrect ? '太棒啦！' : '再想想哦！';
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (20 + Math.random() * 60) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (30 + Math.random() * 40) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 0.8s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = 'translateY(-120px) rotate(40deg)';
+                        }, 50);
+                        setTimeout(() => span.remove(), 900);
+                    }, i * 120);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            // 重置（重新抽题）
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            // 初次加载
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

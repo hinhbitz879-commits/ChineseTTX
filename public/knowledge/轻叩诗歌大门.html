@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>✍️ 轻叩诗歌大门 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fdfaf6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 5% 15%, rgba(219, 234, 254, 0.4) 0%, transparent 35%),
+                radial-gradient(circle at 95% 85%, rgba(254, 226, 226, 0.4) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #e2e8f0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #4f46e5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #faf5ff;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #fbfbfb;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #f3f4f6;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #6366f1;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #312e81;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        .poem-sample {
+            background: #f5f3ff;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.8;
+            border: 1px solid #ddd6fe;
+            margin: 10px 0;
+            color: #5b21b6;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #10b981;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #f8fafc;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #f0fdf4;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1e3a8a;
+            border-left: 3px solid #059669;
+        }
+
+        .btn-primary {
+            background: #e0e7ff;
+            border: 1px solid #c7d2fe;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #3730a3;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #6366f1;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                ✍️ 轻叩诗歌大门
+                <small>四年级下册 · 第三单元 · 综合性学习</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📁 活动简介</div>
+                    <div class="module-content">
+                        <p><span class="tag">活动主题</span> 轻叩诗歌大门</p>
+                        <p><span class="tag">学习目标</span> 通过搜集诗歌、整理诗歌、合编小诗集、举办诗歌朗诵会，亲近诗歌、体验诗歌的魅力，提高审美鉴赏力和文学创作热情。</p>
+                        <p><span class="tag">核心任务</span> 合作整理平时搜集的经典诗歌或自己写的小诗，分工合作编出一本精美的班级/小组小诗集。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 怎样写出有诗意的诗？</div>
+                    <div class="module-content">
+                        <p><strong>1. 善用联想与比喻：</strong>把平凡的事物赋予生命（拟人）或奇妙的比拟。例如：把绿叶比作风的脚印。</p>
+                        <p><strong>2. 捕捉真实的细节：</strong>写出眼睛看到的、耳朵听到的、心里感受到的独特一瞬间。</p>
+                        <p><strong>3. 具有节奏与韵律：</strong>诗歌语言要简练，通过换行、重叠等技巧，营造优美的节奏感。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">📖 优秀童诗赏析</div>
+                    <div class="module-content">
+                        <div class="poem-sample">
+                            <strong>《风的足迹》</strong><br/>
+                            风是一个调皮的邮差，<br/>
+                            踩着金黄的麦浪，<br/>
+                            把秋天的信件，<br/>
+                            一张张塞进落叶的信封。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度理解（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 编小诗集包含哪些步骤？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                ① 收集与分类：搜集诗歌并分类整理。<br/>
+                                ② 甄选与修改：挑选满意的诗歌（包括自己写的和大家收集的），进行润色修辞。<br/>
+                                ③ 排版设计：设计精美的封面、目录、插画，写上美妙的序言。<br/>
+                                ④ 装订成册：手工或打印装订。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 如何在朗诵诗歌时打动听众？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                ① 读准字音，把握好停顿和节奏。<br/>
+                                ② 融入情感，随着诗歌中情感的变化起伏高低、轻重缓急。<br/>
+                                ③ 辅以大方得体的眼神和肢体动作。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #4f46e5;">🎮 诗歌奥秘闯关</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '在诗歌中，“风是调皮的邮差”运用了什么修辞手法？',
+                options: ['A. 排比', 'B. 拟人和比喻', 'C. 夸张', 'D. 反问'],
+                answer: 1,
+                explanation: '将风比作邮差是比喻，说它“调皮”是赋予人的性格，因此是拟人和比喻。'
+            },
+            {
+                question: '合编小诗集的正确流程第一步通常是？',
+                options: ['A. 写序言', 'B. 设计封面', 'C. 收集与整理诗歌', 'D. 直接复印装订'],
+                answer: 2,
+                explanation: '编小诗集应该先收集和整理好素材，再进行排版设计。'
+            },
+            {
+                question: '下列关于现代诗的特点，表述不正确的一项是？',
+                options: ['A. 现代诗必须严格押韵、字数完全对等', 'B. 现代诗一般蕴含着真挚而丰富的想象', 'C. 现代诗常常具有独特的节奏感', 'D. 现代诗可以分行写，留给读者思考空间'],
+                answer: 0,
+                explanation: '现代诗写法自由，不强求像古诗那样严格押韵和字数完全对等。'
+            },
+            {
+                question: '“轻叩诗歌大门”这一单元中，我们主要学习和欣赏的是什么？',
+                options: ['A. 神话故事', 'B. 现代诗歌', 'C. 文言文说明文', 'D. 新闻报道'],
+                answer: 1,
+                explanation: '四年级下册第三单元是以“现代诗歌”为主题，所以这一课对应的正是现代诗歌。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">太棒了！你已经成功跨进诗歌大门，开启更奇妙的文学之旅！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

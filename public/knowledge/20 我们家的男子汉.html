@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🧒 20 我们家的男子汉 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0f7ff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #3b82f6;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #eff6ff;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #dbeafe;
+            color: #2563eb;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #3b82f6;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #bfdbfe;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        .highlight-box {
+            background: #eff6ff;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.8;
+            border: 1px solid #bfdbfe;
+            margin: 10px 0;
+            color: #1e40af;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3b82f6;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #f0f7ff;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #eff6ff;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1e3a8a;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .btn-primary {
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #1d4ed8;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #3b82f6;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🧒 20 我们家的男子汉
+                <small>四年级下册 · 第六单元 · 第20课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📌 课文概述</div>
+                    <div class="module-content">
+                        <p><span class="tag">作者</span> 王安忆</p>
+                        <p><span class="tag">主人公</span> 作者的外甥，一个逐渐长大的小男孩。</p>
+                        <p><span class="tag">核心线索</span> 课文以风趣、细腻的笔调，按性格成长的三个侧面（小标题）描写了小男孩身上萌芽的男子汉气概，表达了长辈对孩子自立、勇敢的欣喜与赞美。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">✨ 核心小标题结构</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>他对食物的兴趣：</strong>对待吃东西非常专心，有极大的热情，而且能专心致志地品尝，这也折射出他单纯、质朴的童真。</p>
+                        <p>🔹 <strong>他要独立自主：</strong>买熟食、过马路时坚决不让大人牵手，渴望能像一个成熟的男人那样，依靠自己去完成事情。</p>
+                        <p>🔹 <strong>他的眼泪和坚强：</strong>虽然年纪小会因为打针或惊吓而掉眼泪，但他能够很快地擦干眼泪，忍耐困难，体现了一种初具雏形的坚强与自控力。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 精彩句子品读</div>
+                    <div class="module-content">
+                        <div class="highlight-box">
+                            “我看着他，仿佛看着一棵小树正在萌芽，正在抽枝，心中有一种神圣而充满喜悦的期待。”
+                        </div>
+                        <p><strong>【品析】：</strong>作者用“小树萌芽、抽枝”作比喻，生动写出了看到外甥不断成长、逐步自立时的欣慰与快乐，透露了对新一代生命力量的尊重与赞美。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度思考（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 一个爱吃、爱哭的小男孩，为什么作者能称其为“男子汉”？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                男子汉不代表不能哭、不能吃，而是看他是否拥有<strong>独立自立、面对苦痛时努力克制、迎难而上</strong>的宝贵品质。小男孩对摆脱大人依赖、勇敢面对生活的渴望，正是男子汉风骨的闪光。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 课文使用“小标题”的形式有什么好处？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                ① <strong>条理清晰：</strong>将纷繁的生活锁事提炼分类，结构一目了然。<br/>
+                                ② <strong>多维刻画：</strong>从不同的层面勾勒出一个栩栩如生、立体丰满的人物性格。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #3b82f6;">🎮 探索男子汉智慧关卡</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '课文中被称作“我们家的男子汉”的男孩是作者王安忆的？',
+                options: ['A. 亲生儿子', 'B. 邻居的孩子', 'C. 堂哥的儿子', 'D. 外甥'],
+                answer: 3,
+                explanation: '文章描写的是作者王安忆的外甥，即姐姐的孩子。'
+            },
+            {
+                question: '在买熟食或过马路的时候，男孩最执着的行为是？',
+                options: ['A. 要买最贵的零食', 'B. 坚决不让大人牵手，要独立走和买', 'C. 哭着要大人抱他', 'D. 顺手抓柜台里的糖果'],
+                answer: 1,
+                explanation: '男孩有着极强的自立心，认为牵大人的手是依赖的表现，他要去自己付钱买熟食。'
+            },
+            {
+                question: '关于“男孩子的眼泪”，作者在文章中是怎么评价和叙述的？',
+                options: ['A. 嘲笑他动不动就哭，太懦弱了', 'B. 他虽然会流泪，但能很快克制并坚强面对打针，是一种小小的勇敢', 'C. 他打针时从来没哭过，非常勇敢', 'D. 不管遇到什么，他都拒绝去医院'],
+                answer: 1,
+                explanation: '孩子虽然会哭，但能很快收敛眼泪，忍住苦痛，这体现了男孩子小小的坚强与担当。'
+            },
+            {
+                question: '“我们家的男子汉”使用的说明性叙述结构，其最大特色是？',
+                options: ['A. 按照倒叙时间轴', 'B. 运用了奇幻的神话想象', 'C. 采用了小标题分项结构', 'D. 带有写信的形式'],
+                answer: 2,
+                explanation: '文章按“我对食物的兴趣”、“他要独立自主”、“他的眼泪和坚强”三个小标题分类推进，属于小标题结构。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">超棒！你成功通过了《我们家的男子汉》所有的考卷内容！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

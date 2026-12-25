@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🚀 千年梦圆在今朝 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(30, 58, 138, 0.5) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(88, 28, 135, 0.4) 0%, transparent 45%);
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.3);
+            padding: 24px 24px 32px;
+            border: 2px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #334155;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #94a3b8;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #1e293b;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 22px;
+            border: 2px solid #334155;
+            color: #fbbf24;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            border: 2px solid #334155;
+        }
+
+        .game-area {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            border: 2px solid #334155;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #1e293b;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 18px;
+            border-left: 6px solid #38bdf8;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed #334155;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .module-content p {
+            margin: 5px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #334155;
+            padding: 0 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #38bdf8;
+            border: 1px solid #475569;
+            margin-right: 6px;
+            font-weight: 600;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 2px solid #334155;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 4px;
+        }
+
+        .timeline-desc {
+            color: #94a3b8;
+        }
+
+        .click-card {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 14px 16px 16px;
+            margin-bottom: 14px;
+            border-left: 6px solid #8b5cf6;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .click-card:hover {
+            background: #334155;
+        }
+
+        .click-card .q-number {
+            display: inline-block;
+            background: #312e81;
+            color: #a78bfa;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 2px 14px;
+            border-radius: 60px;
+            margin-bottom: 4px;
+        }
+
+        .click-card .question {
+            font-size: 17px;
+            font-weight: 600;
+            color: #f1f5f9;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .click-card .hint-text {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .click-card .hint-text .arrow {
+            transition: transform 0.25s;
+            display: inline-block;
+            font-size: 12px;
+        }
+
+        .click-card .hint-text .arrow.open {
+            transform: rotate(90deg);
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 16px;
+            background: #0f172a;
+            border-radius: 14px;
+            border-left: 4px solid #38bdf8;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .click-card .answer-box.open {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary {
+            background: #0284c7;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 4px 0 #0369a1;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #0284c7;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #0369a1;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0369a1;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #1e293b;
+            height: 12px;
+            border-radius: 30px;
+            margin: 8px 0 14px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #38bdf8;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #1e293b;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            border: 2px solid #334155;
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 500;
+            color: #f1f5f9;
+            margin-bottom: 18px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 18px;
+            color: #f1f5f9;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option:hover {
+            border-color: #38bdf8;
+            background: #1e293b;
+        }
+
+        .option.selected-correct {
+            background: #064e3b;
+            border-color: #10b981;
+            color: #34d399;
+        }
+
+        .option.selected-wrong {
+            background: #7f1d1d;
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 24px;
+            background: #0f172a;
+            font-size: 16px;
+            border-left: 6px solid #38bdf8;
+            color: #94a3b8;
+        }
+
+        .result-panel {
+            background: #1e293b;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+            border: 2px solid #334155;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        .knowledge-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .knowledge-area::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+        .knowledge-area::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🚀 千年梦圆在今朝
+                <small>四年级下册 · 第二单元 · 第8课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- ===== 知识点区 ===== -->
+            <div class="knowledge-area" id="knowledgeArea">
+
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">课题</span> 千年梦圆在今朝</p>
+                        <p><span class="tag">体裁</span> 纪实报告 / 科普说明</p>
+                        <p><span class="tag">核心线索</span> “飞天梦想”的追逐、探索与实现</p>
+                        <p><span class="tag">主要内容</span> 本文记叙了中华民族几千年来追求飞天梦想的历程。从古代神话到万户飞天的英勇尝试，再到新中国成立后发射东方红一号、神舟五号载人航天飞行圆满成功，展现了中国航天人热爱祖国、团结合作、默默奉献、勇于探索的精神。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 历史性飞跃 -->
+                <div class="module">
+                    <div class="module-title">🗺️ 飞天梦想演进史</div>
+                    <div class="module-content">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-time">远古时期</div>
+                                <div class="timeline-desc">嫦娥奔月、敦煌壁画飞天，寄托着古人对未知太空的美好向往。</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">明朝时期</div>
+                                <div class="timeline-desc"><strong>万户飞天：</strong>世界上第一个利用火箭飞天的开拓者，虽然牺牲，但勇气震铄古今。</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">1970年4月24日</div>
+                                <div class="timeline-desc"><strong>东方红一号：</strong>中国第一颗人造地球卫星成功发射，宣告中国正式进入太空时代。</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">2003年10月15日</div>
+                                <div class="timeline-desc"><strong>神舟五号：</strong>航天员杨利伟升空，中国成为世界上第三个独立掌握载人航天技术的国家，中华民族千年梦圆！</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-time">今朝今时</div>
+                                <div class="timeline-desc">探月工程、天问探火、中国空间站运营，飞天梦想在不断谱写新的篇章。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 深度理解 ===== -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#94a3b8;">（点击卡片看答案）</span></div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="q-number">问题一 · 课题解析</div>
+                            <div class="question">❓ “千年梦圆在今朝”中的“千年梦”指什么？“圆”又是什么意思？</div>
+                            <div class="hint-text"><span class="arrow">▶</span> 点击查看答案</div>
+                            <div class="answer-box">
+                                <div class="content">“千年梦”指中华民族数千年来翱翔太空、飞天揽月的崇高梦想。“圆”是<strong>实现、圆满</strong>的意思，点明中国载人航天工程取得的伟大胜利。</div>
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="q-number">问题二 · 历史英雄</div>
+                            <div class="question">❓ 课文为什么花不少笔墨描写明代的“万户飞天”？</div>
+                            <div class="hint-text"><span class="arrow">▶</span> 点击查看答案</div>
+                            <div class="answer-box">
+                                <div class="content">万户是世界上首位尝试用火箭飞天的人，他的尝试具有里程碑意义。虽然失败了，但他向太空跨出的第一步表明了中华民族敢于探索的卓越勇气，为后人提供了巨大精神鼓舞。</div>
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="q-number">问题三 · 航天精神</div>
+                            <div class="question">❓ “载人航天精神”具体包含哪些内容？</div>
+                            <div class="hint-text"><span class="arrow">▶</span> 点击查看答案</div>
+                            <div class="answer-box">
+                                <div class="content">具体表现为：<strong>特别能吃苦、特别能战斗、特别能攻关、特别能奉献</strong>。正是成千上万科学家、工程技术人员的精益求精与奉献，才迎来了神舟腾空、千年梦圆。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 课外拓展</div>
+                    <div class="module-content">
+                        <p>🪐 <strong>万户命名：</strong>为了纪念万户的伟大尝试，国际天文学联合会将月球背面的一座环形山命名为“万户环形山” (Wan-Hoo)。</p>
+                        <p>📡 <strong>东方红一号：</strong>它发射成功后在太空播放了陕北民歌《东方红》乐曲，使悠扬的旋律传遍寰宇。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin:12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- ===== 游戏区 ===== -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:600; color:#38bdf8;">🎮 航天知识挑战</span>
+                    <span id="questionCounter" style="background:#1e293b; padding:4px 18px; border-radius:60px; font-weight:600;">1 / 5</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#475569; box-shadow:0 4px 0 #334155;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            const arrow = el.querySelector('.arrow');
+            if (answerBox) {
+                if (answerBox.style.display === 'block') {
+                    answerBox.style.display = 'none';
+                    if (arrow) arrow.classList.remove('open');
+                } else {
+                    answerBox.style.display = 'block';
+                    if (arrow) arrow.classList.add('open');
+                }
+            }
+        }
+
+        const questions = [
+            {
+                question: '中国第一颗人造地球卫星于哪一年成功发射？',
+                options: ['A. 1949年', 'B. 1970年', 'C. 2003年', 'D. 1999年'],
+                answer: 1,
+                explanation: '1970年4月24日，我国成功发射第一颗人造地球卫星“东方红一号”。'
+            },
+            {
+                question: '我国第一位进入太空的航天员是？',
+                options: ['A. 费俊龙', 'B. 景海鹏', 'C. 杨利伟', 'D. 聂海胜'],
+                answer: 2,
+                explanation: '杨利伟在2003年乘“神舟五号”成功飞天，成为中华首位飞天勇士。'
+            },
+            {
+                question: '明代尝试利用自制火箭与风筝飞天的世界飞天开拓先驱是？',
+                options: ['A. 祖冲之', 'B. 张衡', 'C. 万户', 'D. 鲁班'],
+                answer: 2,
+                explanation: '明代的万户将四十多支火箭绑在椅子上尝试升空，被称为飞天开拓先驱。'
+            },
+            {
+                question: '神舟五号载人飞船成功发射并安全返回，标志着我国掌握了什么技术？',
+                options: ['A. 人造卫星技术', 'B. 载人航天技术', 'C. 月球软着陆技术', 'D. 火星探测技术'],
+                answer: 1,
+                explanation: '神舟五号圆满完成，标志着我国独立掌握了载人航天技术。'
+            },
+            {
+                question: '以下哪一词语最能准确形容载人航天精神？',
+                options: ['A. 敢为天下先', 'B. 特别能吃苦、特别能战斗、特别能攻关、特别能奉献', 'C. 自强不息，奋斗不止', 'D. 百折不挠，勇往直前'],
+                answer: 1,
+                explanation: '这四个“特别”是对我国伟大载人航天精神的核心表述。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="big-number">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">恭喜你完成了《千年梦圆在今朝》的答题挑战！你的表现非常卓越！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

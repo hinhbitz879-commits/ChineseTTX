@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🚴 我学会了____ · 习作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05), 0 8px 16px rgba(0, 0, 0, 0.02);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #e2e8f0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .header .badge {
+            background: #e2e8f0;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #334155;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+        }
+
+        .card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #64748b;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #f0fdf4;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #166534;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0f2fe;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #0369a1;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #94a3b8;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #0284c7;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #e0f2fe;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0369a1;
+            border: 2px solid #bae6fd;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #cbd5e1;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #cbd5e1;
+            font-weight: 600;
+            color: #334155;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #f1f5f9;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #38bdf8;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #334155;
+            text-indent: 2em;
+        }
+
+        .fanwen .body p {
+            margin-bottom: 12px;
+        }
+
+        .fanwen .comment {
+            background: #f8fafc;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #475569;
+            border-left: 4px solid #bae6fd;
+        }
+
+        .fanwen .comment strong {
+            color: #1e293b;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #0369a1;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #64748b;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🚴 我学会了____
+                <small>四年级 · 第六单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：习作要求 -->
+        <div class="card" style="border-left-color: #0ea5e9;">
+            <div class="card-title" style="color: #0369a1; border-bottom-color: #bae6fd;">
+                <span class="emoji">📝</span> 习作要求
+            </div>
+            <div class="card-content">
+                <p>在成长过程中，我们学会了许多本领，比如：骑自行车、游泳、做饭、洗衣服、画画、弹琴等。这些本领不仅让我们变得能干，更带给我们成功的喜悦。</p>
+                <ul class="checklist" style="margin-top: 10px;">
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>补充题目：</strong>把题目补充完整，如《我学会了骑自行车》《我学会了炒土豆丝》等。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>写清起因：</strong>为什么想学这项本领？当时心情如何？</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>重点写过程：</strong>把由“不会”到“学会”的过程写具体，尤其是遇到了什么困难，又是如何克服的。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>写出体会：</strong>写出你学会这项本领后的喜悦，或者从中感悟到了什么道理。</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块2：思维导图 -->
+        <div class="card" style="border-left-color: #f59e0b;">
+            <div class="card-title" style="color: #b45309; border-bottom-color: #fde68a;">
+                <span class="emoji">🗺️</span> 写作思维导图
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">我学会了____</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node" style="border-color: #fed7aa;">🌟 激发兴趣 (起因)</div>
+                            <div class="sub">
+                                <span class="leaf">看到别人熟练操作</span>
+                                <span class="leaf">生活自理需要</span>
+                                <span class="leaf">好奇心驱使</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node" style="border-color: #bbf7d0;">🔥 刻苦学习 (过程)</div>
+                            <div class="sub">
+                                <span class="leaf">初次尝试的笨拙</span>
+                                <span class="leaf">遭遇挫折/困难</span>
+                                <span class="leaf">坚持不懈/高人指点</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node" style="border-color: #fef08a;">💖 收获满满 (结尾)</div>
+                            <div class="sub">
+                                <span class="leaf">大功告成时的喜悦</span>
+                                <span class="leaf">懂得“世上无难事”</span>
+                                <span class="leaf">分享劳动成果</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：写好动作与细节的三大锦囊 -->
+        <div class="card" style="border-left-color: #8b5cf6;">
+            <div class="card-title" style="color: #6d28d9; border-bottom-color: #ddd6fe;">
+                <span class="emoji">💡</span> 习作三大妙招
+            </div>
+            <div class="card-content">
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">👀</span>
+                        <div class="label">妙招一：动作描写要细腻</div>
+                        <div class="desc">学本领离不开一连串的动作。要把动作分解，使用准确的动词进行连续描写。</div>
+                        <div class="ex">“两手紧握、脚踩踏板、重心前倾”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">❤️</span>
+                        <div class="label">妙招二：心理活动要真实</div>
+                        <div class="desc">写出自己从期待、紧张、气馁到最后兴奋、自豪的心路历程，增强文章说服力。</div>
+                        <div class="ex">“我的心里像揣着一只小兔子，怦怦乱跳”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🧗</span>
+                        <div class="label">妙招三：写足困难和克服</div>
+                        <div class="desc">没有困难的过程是不精彩的，多花笔墨写跌倒了怎么站起来，菜烧糊了怎么重新调整。</div>
+                        <div class="ex">“汗水浸湿了衣背，但我咬咬牙，继续尝试”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：优秀范文赏析 -->
+        <div class="card" style="border-left-color: #06b6d4;">
+            <div class="card-title" style="color: #0e7490; border-bottom-color: #cffafe;">
+                <span class="emoji">🌟</span> 优秀范文赏析
+            </div>
+            <div class="card-content">
+                
+                <!-- 范文1 -->
+                <div class="fanwen">
+                    <div class="title">🚲 范文一：我学会了骑自行车</div>
+                    <div class="body">
+                        <p>每当我看到高年级的哥哥姐姐们双手稳握车把、欢快地在小区林荫道上骑着自行车穿梭，像小鸟一样自由自在时，我的心里便直痒痒，羡慕极了。在八岁生日那天，爸爸送给我一辆崭新的红色折叠自行车。我下定决心：一定要征服这只“钢铁怪兽”！</p>
+                        <p>刚开始学的时候，这只“怪兽”可真不听话。我双手紧握车把，左脚踏在脚踏板上，右脚往地上一蹬，车子便摇摇晃晃地向前歪去。我心里一慌，两手一死抠车把，连人带车重重地摔在草地上，膝盖顿时火辣辣地疼。我垂头丧气地拍拍灰，嘴里嘟囔着：“太难了，我不学了！”爸爸见状，摸着我的头笑着说：“孩子，世上无难事，只怕有心人。眼睛要往前看，身子要放松，双手扶稳，脚底下要用力蹬起来才有惯性。”</p>
+                        <p>听了爸爸的教导，我深吸了一口气，再次跨上车座。爸爸在后面紧紧地帮我扶着车后座。这回我目视前方，两手稳住龙头，脚底用力一蹬，车轮飞快地转动起来。耳边的风呼呼作响，我欣喜若狂，忍不住大喊：“爸爸！我骑起来了！你别放手啊！”“早就放手啦！”身后传来爸爸洪亮的笑声。我回头一看，爸爸正站在十米开外朝我招手呢。一激动，我龙头一歪，险些又撞上了树，但我赶紧捏下刹车，双脚稳稳地撑在了地上。</p>
+                        <p>那一刻，夕阳洒在我的身上，温暖极了。我终于学会了骑自行车！这件事让我明白：在面对困难时，只要坚持不懈、掌握方法，就一定能够取得成功。</p>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>作者巧妙地运用了“心里直痒痒”、“钢铁怪兽”等生动的比喻，表现了学骑车前的强烈期盼。在摔跤和再次尝试的过程中，细腻地展现了动作和心理变化，并从爸爸的教导中悟出成长的道理，非常扎实！
+                    </div>
+                </div>
+
+                <!-- 范文2 -->
+                <div class="fanwen" style="margin-top: 24px;">
+                    <div class="title">🍳 范文二：我学会了炒土豆丝</div>
+                    <div class="body">
+                        <p>看着妈妈每天在厨房里挥舞大勺，像魔术师一样变出一盘盘色香味俱全的佳肴，我便下定决心，要向妈妈拜师学艺，学会我的第一道菜——酸辣土豆丝。</p>
+                        <p>学习的第一步是切土豆丝，这可是一项硬功夫。我学着妈妈的样子，左手按住土豆，右手紧握菜刀，小心翼翼地切起来。可那圆滚滚的土豆总是不听使唤地乱滚，我切出来的土豆丝简直成了“土豆条”和“土豆板”。妈妈在一旁鼓励我：“别着急，先切片再切丝，慢工出细活。”在妈妈的指点下，我沉下心，终于切出了一大碗粗细均匀的土豆丝。</p>
+                        <p>接着，最刺激的“下锅”环节到了。我按妈妈的吩咐点燃煤气，倒上油。没过多久，锅里便升起了缕缕青烟，并伴随着“噼里啪啦”的油爆声。我吓得连连后退，心里直打退堂鼓。妈妈递给我锅铲说：“别怕，顺着锅边把水控干的土豆丝倒进去就行。”我硬着头皮，隔着大老远把土豆丝“哗”地一下扔进锅里，溅起几滴油星烫在手臂上，我强忍着疼，抄起锅铲笨拙地翻炒起来。</p>
+                        <p>在妈妈的指挥下，我陆续加入了适量的盐、醋和干辣椒。大火翻炒了几分钟，一盘香气四溢的酸辣土豆丝终于出锅了。看着全家人吃着我亲手做的菜，赞不绝口的样子，我心里比吃了蜜还要甜。通过炒土豆丝，我不仅学会了一项生活本领，也体会到了父母平日里做家务的辛劳。</p>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>文章将炒菜时的“烟熏油爆”和“切丝难关”写得烟火气十足、极为真实。紧密结合了视觉、听觉和触觉（烫伤的痛、香气、蜜一样的甜），把“我”笨拙而努力的形象刻画得栩栩如生！
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

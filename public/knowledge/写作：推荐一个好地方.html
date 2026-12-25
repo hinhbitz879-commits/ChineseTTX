@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>📝 推荐一个好地方 · 写作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f0ea;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.92);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3d3a35;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+        }
+
+        .header .badge {
+            background: #d6e6df;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #1e3b31;
+            font-weight: 600;
+            border: 1px solid #c2d6cb;
+        }
+
+        /* 卡片 */
+        .card {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #b8d0c0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d5a4a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #dacfc4;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2f2a26;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #f0f7f0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1f4d3d;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f0ea;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d3a;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        /* 表格样式 */
+        .writing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 6px;
+            font-size: 16px;
+        }
+
+        .writing-table th {
+            background: #e8f0ea;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #1f4d3d;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .writing-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8ddd2;
+            vertical-align: top;
+        }
+
+        .writing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .writing-table .step {
+            font-weight: 700;
+            color: #2d5a4a;
+            width: 80px;
+        }
+
+        .writing-table .example {
+            color: #5d4a3a;
+            font-style: italic;
+        }
+
+        /* 网格布局 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .mini-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mini-card .desc {
+            color: #4a403a;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .mini-card .ex {
+            color: #7d6a5a;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        /* 清单 */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe5;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #b8d0c0;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #4a8a6a;
+        }
+
+        /* 思维导图 */
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #d6e6df;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3b31;
+            border: 2px solid #b8d0c0;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #b8d0c0;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #c9d8d0;
+            font-weight: 600;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #f5efe8;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5d4a3a;
+            border: 1px solid #e0d5c8;
+        }
+
+        /* 范文 */
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #8ab3a0;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #2d5a4a;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #2f2a26;
+        }
+
+        .fanwen .comment {
+            background: #f5f0ea;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #5d4a3a;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .fanwen .comment strong {
+            color: #2d5a4a;
+        }
+
+        .tip-icon {
+            display: inline-block;
+            background: #fff8e1;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #7a6a3a;
+            border: 1px solid #f0e0c0;
+            margin-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .writing-table td {
+                padding: 8px 10px;
+                font-size: 15px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                📝 推荐一个好地方
+                <small>四年级 · 第一单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：选一个好地方 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📍</span> 第一步：选一个好地方
+            </div>
+            <div class="card-content">
+                <p><strong>想一想，你要推荐什么地方？</strong></p>
+                <div class="grid-3">
+                    <div class="mini-card">
+                        <div class="label">🌳 美丽风景</div>
+                        <div class="desc">公园、海边、山间、湖边、田野、森林……</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🎡 有趣乐园</div>
+                        <div class="desc">游乐场、动物园、植物园、博物馆、科技馆……</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🏠 特别地方</div>
+                        <div class="desc">家乡老街、外婆家院子、学校附近的小书店、村口大榕树……</div>
+                    </div>
+                </div>
+                <p style="margin-top:10px; background:#f5f0ea; padding:10px 16px; border-radius:14px;">
+                    💡 <strong>小提示：</strong>选一个你 <span class="highlight">最熟悉、最喜欢</span> 的地方，这样你才能把它写得生动、具体。
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块2：写作支架 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🏗️</span> 第二步：把推荐理由写清楚
+            </div>
+            <div class="card-content">
+                <p style="background:#f0f7f0; padding:8px 16px; border-radius:14px; margin-bottom:12px;">
+                    📖 <strong>语文要素：</strong>推荐一个好地方，<span class="highlight">写清楚推荐理由</span>。
+                </p>
+                <p>怎么才能把推荐理由写清楚呢？你可以按下面的 <strong>“三步法”</strong> 来写：</p>
+
+                <table class="writing-table">
+                    <thead>
+                        <tr>
+                            <th style="width:80px;">步骤</th>
+                            <th style="width:100px;">写什么</th>
+                            <th>怎么写</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag">第1步</span></td>
+                            <td><strong>这个地方在哪里？</strong></td>
+                            <td>用一句话说清楚位置。<br/>
+                                <span class="example">“我家附近有一个美丽的公园。”<br/>“暑假里妈妈带我去了一座海边小城。”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第2步</span></td>
+                            <td><strong>有什么好玩的/好看的？</strong></td>
+                            <td>写出 <strong>两到三个</strong> 吸引你的地方。<br/>
+                                <span class="example">✅ 有美丽的景色  ✅ 有好玩的设施  ✅ 有好吃的东西  ✅ 有特别的体验</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第3步</span></td>
+                            <td><strong>你在这里有什么感受？</strong></td>
+                            <td>写出你的 <strong>心情和感受</strong>。<br/>
+                                <span class="example">“我在这里度过了最快乐的时光。”<br/>“每次去都觉得特别放松。”</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 模块3：思维导图 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🧠</span> 第三步：可以这样写（思维导图）
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">📝 推荐一个好地方</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node">📌 开头</div>
+                            <div class="sub">
+                                <span class="leaf">点明地点</span>
+                                <span class="leaf">设问引入</span>
+                                <span class="leaf">感受开头</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">📝 中间</div>
+                            <div class="sub">
+                                <span class="leaf">🏞️ 景色优美</span>
+                                <span class="leaf">🎯 活动有趣</span>
+                                <span class="leaf">💖 感受快乐</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">🔚 结尾</div>
+                            <div class="sub">
+                                <span class="leaf">呼吁式</span>
+                                <span class="leaf">总结式</span>
+                                <span class="leaf">感受式</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：写作锦囊 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🎨</span> 第四步：让文章更生动
+            </div>
+            <div class="card-content">
+                <p><strong>🌟 用上“五感”描写</strong></p>
+                <div class="grid-4">
+                    <div class="mini-card">
+                        <div class="label">👀 看</div>
+                        <div class="desc">颜色、形状、大小、动态</div>
+                        <div class="ex">“湖水蓝蓝的，像一面大镜子”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">👂 听</div>
+                        <div class="desc">声音、音乐、鸟叫、风声</div>
+                        <div class="ex">“小鸟在枝头叽叽喳喳地唱歌”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">👃 闻</div>
+                        <div class="desc">花香、草香、食物的香味</div>
+                        <div class="ex">“一阵花香飘过来，让人心旷神怡”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">👅 尝</div>
+                        <div class="desc">食物的味道</div>
+                        <div class="ex">“草莓又甜又多汁，好吃极了”</div>
+                    </div>
+                </div>
+                <p style="margin-top:6px; font-size:15px; color:#5d4a3a;">✋ <strong>摸</strong>：触感、温度 —— “沙子软软的，踩上去很舒服”</p>
+
+                <p style="margin-top:16px;"><strong>🌟 用上好词好句</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📖 好词积累</div>
+                        <div class="desc">
+                            <span class="tag">景色</span> 美丽、迷人、秀丽、壮观、如画、五彩缤纷、鸟语花香<br/>
+                            <span class="tag">心情</span> 开心、快乐、难忘、兴奋、陶醉、流连忘返<br/>
+                            <span class="tag">声音</span> 清脆、悦耳、动听、叮咚、哗哗、叽叽喳喳
+                        </div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">✨ 好句示例</div>
+                        <div class="ex">“那里的天空特别蓝，云朵像棉花糖一样飘在空中。”</div>
+                        <div class="ex">“我坐在秋千上，风轻轻地吹过我的脸颊，感觉自己像小鸟一样自由。”</div>
+                        <div class="ex">“这里不仅风景美，还能学到很多知识，真是一举两得！”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：好开头和好结尾 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🚀</span> 第五步：好开头和好结尾
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div>
+                        <p><strong>📌 好开头（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>直接介绍</td><td>“今天我要给大家推荐一个好地方——我家附近的湿地公园。”</td></tr>
+                                <tr><td>设问引入</td><td>“你知道我心目中最美的地方是哪里吗？那就是……”</td></tr>
+                                <tr><td>感受开头</td><td>“如果有人问我最喜欢去哪里，我一定会说……”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p><strong>📌 好结尾（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>呼吁式</td><td>“听了我的介绍，你是不是也想去看看呢？”</td></tr>
+                                <tr><td>总结式</td><td>“这就是我推荐的好地方，一个让我流连忘返的地方。”</td></tr>
+                                <tr><td>感受式</td><td>“每次来到这里，我都觉得特别快乐，你也一定要来感受一下！”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块6：写作清单 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">✅</span> 第六步：写完对照检查
+            </div>
+            <div class="card-content">
+                <ul class="checklist">
+                    <li><span class="box">☐</span> 开头点明了推荐的地方在哪里</li>
+                    <li><span class="box">☐</span> 写出了这个地方2-3个吸引人的理由</li>
+                    <li><span class="box">☐</span> 用上了“五感”中的至少两种描写</li>
+                    <li><span class="box">☐</span> 写出了自己的感受和心情</li>
+                    <li><span class="box">☐</span> 结尾有总结或号召</li>
+                    <li><span class="box">☐</span> 语句通顺，没有错别字</li>
+                    <li><span class="box">☐</span> 用上了积累的好词好句</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块7：范文引路 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📖</span> 第七步：范文引路
+            </div>
+            <div class="card-content">
+                <div class="fanwen">
+                    <div class="title">🌿 好地方推荐：美丽的湿地公园</div>
+                    <div class="body">
+                        <p>今天我要给大家推荐一个好地方——我家附近的湿地公园。</p>
+                        <p>湿地公园最吸引人的是那片碧绿的湖水。湖水清清的，像一面大镜子，倒映着蓝天白云。湖边长满了芦苇，风一吹，芦苇便像海浪一样起伏，发出“沙沙”的响声，好听极了！</p>
+                        <p>公园里还有一条长长的木栈道。走在上面，脚下是湖水，头顶是蓝天，感觉自己像走在水面上一样。我最喜欢栈道尽头的观鸟台，站在那里能看到成群的白鹭在水边觅食，它们优雅的样子真像舞蹈家。</p>
+                        <p>湿地公园不仅风景美，空气也特别清新。每次去那里散步，我都觉得心旷神怡。如果你也想找个地方放松心情，不妨来这里走一走！</p>
+                    </div>
+                    <div class="comment">
+                        <strong>📝 点评：</strong> 这篇文章按“位置—景色—活动—感受”的顺序，写出了湿地公园的美景、声音和自己的感受，语言生动，推荐理由充分。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块8：教学建议 -->
+        <div class="card" style="border-left-color:#c9a87a;">
+            <div class="card-title">
+                <span class="emoji">🧑‍🏫</span> 教师教学建议
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📚 联系课文</div>
+                        <div class="desc">本单元课文《观潮》《走月亮》等都是写景的典范，可以引导学生回忆课文中的写法。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🎨 先画后写</div>
+                        <div class="desc">让学生先画一画要推荐的地方，再对照图画来写，降低写作难度。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">💬 先说后写</div>
+                        <div class="desc">让学生在小组内口头推荐，相互补充，再动笔写作。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🤝 互相评价</div>
+                        <div class="desc">写完后交换阅读，对照“写作清单”互相检查，提出修改建议。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div style="text-align:center; margin-top:16px; padding-top:16px; border-top:2px solid #e6ddd0; color:#8a7a6e; font-size:15px;">
+            📚 部编版四年级上册 · 第一单元习作 · 深度预习
+        </div>
+    </div>
+</body>
+</html>

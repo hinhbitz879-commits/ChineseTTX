@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🎃 26 宝葫芦的秘密 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fffbeb;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(245, 158, 11, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            border: 1px solid #fef3c7;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #f59e0b;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #d97706;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #fffbeb;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #fcd34d;
+            color: #d97706;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #fffdf5;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #fef3c7;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #f59e0b;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #d97706;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #fcd34d;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #78350f;
+        }
+
+        .highlight-box {
+            background: #fffbeb;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.8;
+            border: 1px solid #fcd34d;
+            margin: 10px 0;
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #fffdf5;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #fffbeb;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #78350f;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .btn-primary {
+            background: #fde68a;
+            border: 1px solid #fcd34d;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #78350f;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #f59e0b;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🎃 26 宝葫芦的秘密
+                <small>四年级下册 · 第八单元 · 第26课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📌 课文概述</div>
+                    <div class="module-content">
+                        <p><span class="tag">作者</span> 张天翼，我国著名现代小说家、儿童文学作家。</p>
+                        <p><span class="tag">题材</span> 经典奇幻童话故事（长篇小说节选）。</p>
+                        <p><span class="tag">主要内容</span> 小学生王葆爱听奶奶讲关于“宝葫芦”的童话故事。他平时写作业、算算术、做手工时总怕麻烦，想走捷径。因此，他极其向往能像故事里的人那样，得到一个能“要什么有什么”的神奇宝葫芦，帮助自己不费吹灰之力解决所有难题。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">✨ 童话里的深刻寓意</div>
+                    <div class="module-content">
+                        <div class="highlight-box">
+                            世上没有不劳而获的宝葫芦，幸福和真正的快乐，必须靠自己的双手和汗水去创造。
+                        </div>
+                        <p><strong>【深层哲理】：</strong>在整部童话中，王葆后来虽然真的钓到了宝葫芦，但他非但没有得到幸福，反而惹了一肚子麻烦、出了无数洋相。宝葫芦的“隔空移物”不仅破坏了规矩，还剥夺了王葆通过自身拼搏获得成功的喜悦与踏实。不劳而获，其实是痛苦的枷锁。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 重点生词注解</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>规规矩矩：</strong>形容行为端端正正，合乎标准或常理。</p>
+                        <p>🔹 <strong>妖里妖气：</strong>古里古怪、带有妖精邪气神秘的样子，文中形容故事中妖精或神仙出场时的样子。</p>
+                        <p>🔹 <strong>幻想：</strong>对未来或虚幻事物的渴望和美好希冀。</p>
+                        <p>🔹 <strong>不劳而获：</strong>自己不进行劳动和付出，却占有或得到成果、财富。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度探究（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 王葆为什么会陷入对“宝葫芦”不切实际的幻想之中？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                ① <strong>主观惰性：</strong>王葆平时有些小懒惰，面对算术题和手工模型怕动脑筋、怕吃苦。<br/>
+                                ② <strong>童话的耳濡目染：</strong>从小听奶奶讲了很多奇妙的宝葫芦故事，产生了依赖神奇魔法来逃避生涩现实的心理。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 奶奶讲的故事中，得到宝葫芦的人都有谁？他们用它做了什么？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                故事中提到：<strong>张三</strong>钓到了宝葫芦，要什么有什么；<strong>李四</strong>也得到了宝葫芦，瞬间变成了富翁；还有<strong>赵六</strong>。这些人都通过宝葫芦过上了不费力气的神奇生活。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #d97706;">🎮 宝葫芦智慧探秘</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '《宝葫芦的秘密》是我国哪位著名儿童文学作家创作的长篇童话名作？',
+                options: ['A. 叶圣陶', 'B. 郑渊洁', 'C. 张天翼', 'D. 冰心'],
+                answer: 2,
+                explanation: '本书作者是现代著名作家张天翼，他创作了《宝葫芦的秘密》《大林和小林》等名作。'
+            },
+            {
+                question: '课文中的小学生主人公“王葆”，为什么如此强烈地幻想拥有一个宝葫芦？',
+                options: ['A. 他想拿它去消灭怪兽', 'B. 他写作业、做手工、算算术时嫌麻烦、怕吃苦，想依赖宝葫芦不用付出就得到一切', 'C. 他的葫芦玩具坏了，想换个新的', 'D. 奶奶强迫他必须找到一个葫芦'],
+                answer: 1,
+                explanation: '王葆的学习生活总有些怕麻烦的小毛病，他渴望宝葫芦来帮他走捷径，达成“不劳而获”。'
+            },
+            {
+                question: '奶奶讲的故事里，下列哪个人物没有获得过宝葫芦？',
+                options: ['A. 张三', 'B. 李四', 'C. 钱七', 'D. 赵六'],
+                answer: 2,
+                explanation: '奶奶的故事中讲到了张三、李四、赵六，没有提到“钱七”。'
+            },
+            {
+                question: '《宝葫芦的秘密》这部童话名作想告诉读者的深刻成长道理是？',
+                options: ['A. 世界上真的有神仙送宝葫芦', 'B. 我们要像王葆那样一直依赖魔法', 'C. 真正的快乐、自豪和成功必须依靠自己的辛勤劳动和真正努力去创造', 'D. 写作业可以请人代写'],
+                answer: 2,
+                explanation: '故事表明不劳而获只会带来无尽的虚伪与烦恼，唯有自身踏实奋斗才是成长的真正法宝。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">太棒了！你已经完全识破了王葆和宝葫芦的秘密，加油创造自己的快乐！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

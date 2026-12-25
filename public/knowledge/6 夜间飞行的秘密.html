@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🦇 夜间飞行的秘密 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #6b9c8a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f4d3d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #6b9c8a;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #6b9c8a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #6b9c8a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🦇 夜间飞行的秘密 <small>四年级上册 · 第二单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 夜间飞行的秘密</p>
+                        <p><span class="tag">年级</span> 四年级上册 第二单元</p>
+                        <p><span class="tag">作者</span> 本文是一篇科普说明文，根据相关资料编写。</p>
+                        <p><span class="tag">文体</span> 说明文 · 科普小品</p>
+                        <p><span class="tag">背景</span> 课文介绍了科学家通过实验揭开蝙蝠夜间飞行秘密的过程，以及这一发现对人类科技发展的影响——启发人们发明了雷达，体现了“仿生学”的科学思想。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“为学患无疑，疑则有进。——[宋]陆九渊”</p>
+                        <p><strong>✨ 阅读要素：</strong> 阅读时尝试从不同角度去思考，提出自己的问题。</p>
+                        <p><strong>✏️ 习作要素：</strong> 写一个人，注意把印象最深的地方写出来。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要学会问“为什么”“怎么样”，从不同角度想问题；写人的时候，要抓住这个人最特别的地方来写。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 课文通过三个实验，揭示了蝙蝠夜间飞行靠的不是眼睛，而是用嘴和耳朵配合发出超声波来探路的科学原理，并介绍了人类根据这一原理发明雷达的过程。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1-2段）</span> 提出问题：飞机夜间飞行靠什么？引出蝙蝠夜间飞行的本领。<br/>
+                            <span class="tag">第二部分（第3-6段）</span> 实验探究：科学家做了三次实验，证明蝙蝠夜间飞行靠的是嘴和耳朵。<br/>
+                            <span class="tag">第三部分（第7段）</span> 揭示原理：蝙蝠用超声波探路，超声波像波浪一样传播。<br/>
+                            <span class="tag">第四部分（第8段）</span> 科技应用：科学家模仿蝙蝠探路的方法，给飞机装上雷达。</p>
+                        <p><strong>中心思想：</strong> 通过介绍蝙蝠夜间飞行的秘密，说明了人类可以从大自然中获得灵感，发明创造新的技术，体现了科学与生活的紧密联系。</p>
+                        <p><strong>作者情感：</strong> 对科学探索的赞美，对自然奥秘的好奇与敬畏。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">蚊 wén <span class="pinyin">蚊子</span></span>
+                            <span class="word-item">科 kē <span class="pinyin">科学</span></span>
+                            <span class="word-item">横 héng <span class="pinyin">横七竖八</span></span>
+                            <span class="word-item">竖 shù <span class="pinyin">竖立</span></span>
+                            <span class="word-item">绳 shéng <span class="pinyin">绳子</span></span>
+                            <span class="word-item">系 jì <span class="pinyin">系着</span></span>
+                            <span class="word-item">蝇 yíng <span class="pinyin">苍蝇</span></span>
+                            <span class="word-item">证 zhèng <span class="pinyin">证明</span></span>
+                            <span class="word-item">研 yán <span class="pinyin">研究</span></span>
+                            <span class="word-item">究 jiū <span class="pinyin">究竟</span></span>
+                            <span class="word-item">驾 jià <span class="pinyin">驾驶</span></span>
+                            <span class="word-item">驶 shǐ <span class="pinyin">行驶</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">蝙蝠 <span class="pinyin">biān fú</span></span>
+                            <span class="word-item">横七竖八 <span class="pinyin">héng qī shù bā</span></span>
+                            <span class="word-item">超声波 <span class="pinyin">chāo shēng bō</span></span>
+                            <span class="word-item">障碍物 <span class="pinyin">zhàng ài wù</span></span>
+                            <span class="word-item">雷达 <span class="pinyin">léi dá</span></span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“蝙蝠是在夜里飞行的，还能捕捉飞蛾和蚊子；而且无论怎么飞，从来没见过它跟什么东西相撞，即使一根极细的电线，它也能灵巧地避开。” —— 用具体事例写出蝙蝠飞行本领高超。</div>
+                        <div class="sentence-box">“科学家经过反复研究，终于揭开了蝙蝠能在夜里飞行的秘密。” —— “终于”写出研究过程的艰难和成果的来之不易。</div>
+                        <div class="sentence-box">“它一边飞，一边从嘴里发出一种声音。这种声音叫作超声波，人的耳朵是听不见的，蝙蝠的耳朵却能听见。” —— 用简洁的语言解释科学原理。</div>
+                        <div class="sentence-box">“科学家模仿蝙蝠探路的方法，给飞机装上了雷达。” —— 点明仿生学的应用，连接科学与生活。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “超声波”“横七竖八”“敏锐”“障碍物”“雷达”—— 这些科技术语让课文充满科学感，也让我们感受到科技的奇妙。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 科学家做了几次实验？每次实验的条件和结果分别是什么？
+                            <div class="answer"><span class="label">参考答案：</span>做了三次实验。第一次：蒙住蝙蝠眼睛，结果蝙蝠飞得依然敏捷；第二次：塞住蝙蝠耳朵，结果蝙蝠像没头苍蝇一样乱撞；第三次：封住蝙蝠嘴巴，结果蝙蝠也无法躲避障碍物。证明蝙蝠靠的不是眼睛，而是嘴和耳朵。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> 为什么说蝙蝠的耳朵“就像雷达的天线”？
+                            <div class="answer"><span class="label">参考答案：</span>蝙蝠用耳朵接收自己发出的超声波遇到物体后反射回来的回声，就像雷达的天线接收反射回来的无线电波一样。它们的工作原理相似，所以这样说。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 课文用三次实验来层层推进，这样写有什么好处？
+                            <div class="answer"><span class="label">参考答案：</span>三次实验像剥洋葱一样，一步步排除干扰因素（眼睛→耳朵→嘴巴），最后找到真相。这样写让探究过程清晰明了，也让读者跟着科学家一起思考，更有参与感。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 如果人类没有发现蝙蝠飞行的秘密，我们的生活可能会有什么不同？
+                            <div class="answer"><span class="label">参考答案：</span>可能不会有雷达的发明，飞机在夜间或雾天飞行就会很危险，容易撞上障碍物。海上航行、气象探测等领域也会缺少重要的技术手段。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你还知道哪些人类从动物身上得到启发而发明的例子？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）人类模仿鸟类的翅膀发明了飞机；模仿鱼类的流线型身体发明了潜艇；模仿苍蝇的眼睛发明了复眼相机等。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 仿生学：仿生学是一门模仿生物结构和功能来发明创造的学科。人类从大自然中获得了无数灵感，如模仿荷叶的“自清洁”原理发明了防水材料等。</p>
+                        <p>📚 推荐阅读：《昆虫记》（法布尔）——了解更多昆虫的奇妙本领。</p>
+                        <p>🌿 蝙蝠小知识：蝙蝠是唯一能真正飞行的哺乳动物，全球有1400多种，它们在生态系统中扮演着重要角色，如传粉、捕食害虫等。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“蝙蝠”的“蝠”正确读音是？', options: ['A. fú', 'B. fǔ', 'C. fù'],
+                    answer: 0, explanation: '“蝠”读 fú，与“蝙”组成“蝙蝠”。' },
+                { id: 2, type: '基础·读音', question: '“障碍物”的“障”正确读音是？', options: ['A. zhàng', 'B. zhāng', 'C. zàng'],
+                    answer: 0, explanation: '“障”读 zhàng，指阻挡、遮挡。' },
+                { id: 3, type: '基础·读音', question: '“超声波”的“超”正确读音是？', options: ['A. chāo', 'B. cháo', 'C. cāo'],
+                    answer: 0, explanation: '“超”读 chāo，指超过。' },
+                { id: 4, type: '基础·读音', question: '“雷达”的“达”正确读音是？', options: ['A. dá', 'B. dā', 'C. dà'],
+                    answer: 0, explanation: '“达”读 dá，指达到。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“横七竖八”形容什么？', options: ['A. 非常整齐', 'B. 纵横杂乱', 'C. 数量很多'],
+                    answer: 1, explanation: '“横七竖八”形容乱七八糟、不整齐的样子。' },
+                { id: 6, type: '基础·词语', question: '“超声波”是指什么？', options: ['A. 声音很大', 'B. 频率高于人耳能听到的声音', 'C. 很长的声波'],
+                    answer: 1, explanation: '“超声波”是频率超过人耳听觉范围的声波。' },
+                { id: 7, type: '基础·词语', question: '“障碍物”是什么意思？', options: ['A. 帮助前进的东西', 'B. 阻挡前进的东西', 'C. 很小的东西'],
+                    answer: 1, explanation: '“障碍物”指阻挡前进的物体。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '课文开头提出的问题是？', options: ['A. 飞机为什么能飞？', 'B. 飞机在夜间飞行靠什么？',
+                        'C. 蝙蝠为什么能在夜间飞行？'
+                    ], answer: 1, explanation: '第1段：“飞机在夜间飞行靠什么？”' },
+                { id: 9, type: '理解·细节', question: '第一次实验中，科学家蒙住蝙蝠的什么？', options: ['A. 嘴', 'B. 耳朵', 'C. 眼睛'],
+                    answer: 2, explanation: '“在一间屋子里横七竖八地拉了许多绳子，然后把蝙蝠的眼睛蒙上。”' },
+                { id: 10, type: '理解·细节', question: '科学家通过实验证明蝙蝠夜间飞行靠的是什么？', options: ['A. 眼睛', 'B. 嘴和耳朵', 'C. 翅膀'],
+                    answer: 1, explanation: '实验证明蝙蝠靠嘴发出超声波，用耳朵接收回声来探路。' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '为什么第二次实验蝙蝠像没头苍蝇一样乱撞？', options: ['A. 因为它看不见', 'B. 因为它听不到回声',
+                        'C. 因为它飞得太快'
+                    ], answer: 1, explanation: '塞住耳朵后，蝙蝠无法接收到超声波的回声，所以无法避开障碍物。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“科学家经过反复研究，终于揭开了蝙蝠能在夜里飞行的秘密”中“终于”说明了什么？',
+                    options: ['A. 研究很简单', 'B. 研究过程很艰难', 'C. 研究很快就完成了'], answer: 1,
+                explanation: '“终于”说明研究经历了很多困难，成果来之不易。' },
+                { id: 13, type: '深度·表达', question: '课文把蝙蝠比作什么来介绍它的飞行原理？', options: ['A. 飞机', 'B. 雷达', 'C. 汽车'],
+                    answer: 1, explanation: '课文用蝙蝠探路和雷达工作的相似性来说明原理，让读者更容易理解。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '课文告诉我们什么科学道理？', options: ['A. 要爱护蝙蝠', 'B. 人类可以向大自然学习，发明创造',
+                        'C. 晚上不要出门'
+                    ], answer: 1, explanation: '课文通过蝙蝠和雷达的例子，说明人类可以从生物身上获得灵感。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '读完课文，你可以提出什么问题？', options: ['A. 超声波还能用在哪些地方？', 'B. 蝙蝠为什么能在夜间飞行？',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '从不同角度提问，可以问原理、应用、拓展等。' },
+                { id: 16, type: '语文要素', question: '学习本单元，我们练习“从不同角度思考”，以下哪个做法最能体现？', options: ['A. 只记住课文内容',
+                        'B. 提出自己的问题和想法', 'C. 只抄写句子'
+                    ], answer: 1, explanation: '从不同角度思考就是主动提问、发表自己的想法。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道哪些从动物身上得到启发而发明的东西？', options: ['A. 飞机（模仿鸟类）',
+                        'B. 潜水艇（模仿鱼类）', 'C. 以上都是'
+                    ], answer: 2, explanation: '飞机模仿鸟，潜水艇模仿鱼，都是仿生学的例子。' },
+                { id: 18, type: '拓展·生活', question: '如果你想了解更多的仿生学知识，你会怎么做？', options: ['A. 看科普书', 'B. 上网查资料',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '看书、上网都是获取知识的好方法。' },
+
+                // 补充更多
+                { id: 19, type: '理解·细节', question: '蝙蝠飞行时，从嘴里发出什么？', options: ['A. 叫声', 'B. 超声波', 'C. 光'],
+                    answer: 1, explanation: '“它一边飞，一边从嘴里发出一种声音。这种声音叫作超声波。”' },
+                { id: 20, type: '基础·词语', question: '“敏锐”形容什么？', options: ['A. 迟钝', 'B. 感觉灵敏', 'C. 粗心'],
+                    answer: 1, explanation: '“敏锐”指感觉灵敏，反应快。' },
+                { id: 21, type: '深度·表达', question: '课文最后说“给飞机装上了雷达”，这说明了什么？', options: ['A. 人类很聪明', 'B. 科学发现可以应用到生活中',
+                        'C. 蝙蝠没有用了'
+                    ], answer: 1, explanation: '说明科学研究的成果可以改善人类生活。' },
+                { id: 22, type: '语文要素', question: '读了课文，你还有什么问题想问？', options: ['A. 蝙蝠的超声波能传多远？',
+                        'B. 所有的蝙蝠都会用超声波吗？', 'C. 以上都可以'
+                    ], answer: 2, explanation: '鼓励学生提出更多自己好奇的问题。' },
+                { id: 23, type: '拓展·生活', question: '如果让你研究一种动物的本领，你会选哪种？', options: ['A. 海豚的声呐', 'B. 鹰的视力',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '海豚、鹰都有独特的本领，值得研究。' },
+                { id: 24, type: '基础·读音', question: '“系着”的“系”正确读音是？', options: ['A. jì', 'B. xì', 'C. jī'],
+                    answer: 0, explanation: '“系”读 jì，指打结、拴住。' },
+                { id: 25, type: '理解·细节', question: '科学家第三次实验把蝙蝠的什么封住了？', options: ['A. 眼睛', 'B. 耳朵', 'C. 嘴巴'],
+                    answer: 2, explanation: '第三次实验把蝙蝠的嘴封住，结果蝙蝠也撞上了绳子。' },
+                { id: 26, type: '深度·批判', question: '你觉得科学家为什么要做三次实验？', options: ['A. 因为第一次做错了', 'B. 为了一步一步排除干扰因素，找到真相',
+                        'C. 因为蝙蝠不配合'
+                    ], answer: 1, explanation: '三次实验层层推进，逐步排除眼睛、耳朵、嘴巴的作用，最终找到真相。' },
+                { id: 27, type: '语文要素', question: '从课文中你学到了什么科学方法？', options: ['A. 做实验', 'B. 提出问题、反复验证',
+                        'C. 只观察不思考'
+                    ], answer: 1, explanation: '课文展示了“提出问题→做实验→得出结论”的科学探究过程。' },
+                { id: 28, type: '拓展·生活', question: '雷达在生活中有哪些用处？', options: ['A. 导航', 'B. 气象探测', 'C. 以上都是'],
+                    answer: 2, explanation: '雷达在导航、气象、军事等领域都有广泛应用。' },
+                { id: 29, type: '基础·词语', question: '“研究”的反义词是？', options: ['A. 探索', 'B. 放弃', 'C. 学习'],
+                    answer: 1, explanation: '“研究”指深入探求，反义词是“放弃”。' },
+                { id: 30, type: '理解·推断', question: '蝙蝠的耳朵能听到超声波，人的耳朵为什么听不到？', options: ['A. 因为人的耳朵不够灵敏',
+                        'B. 因为超声波的频率太高，人耳听不到', 'C. 因为蝙蝠耳朵更大'
+                    ], answer: 1, explanation: '超声波的频率超过人耳的听觉范围，所以人听不到。' },
+                { id: 31, type: '深度·表达', question: '“即使一根极细的电线，它也能灵巧地避开”中“即使”说明了什么？', options: ['A. 电线很细',
+                        'B. 蝙蝠避开障碍物的本领非常高', 'C. 电线很危险'
+                    ], answer: 1, explanation: '“即使”表示假设，用极细的电线来突出蝙蝠避障能力之强。' },
+                { id: 32, type: '语文要素', question: '读了课文，你能提出一个关于“超声波”的问题吗？', options: ['A. 超声波对人体有害吗？',
+                        'B. 超声波还能用在哪些地方？', 'C. 以上都可以'
+                    ], answer: 2, explanation: '关于超声波的应用和安全都可以提出问题。' },
+                { id: 33, type: '拓展·生活', question: '你希望未来还能发明什么仿生技术？', options: ['A. 像鸟一样飞的汽车', 'B. 像鱼一样游的船',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '仿生技术的未来应用充满想象空间。' },
+                { id: 34, type: '理解·细节', question: '蝙蝠夜间飞行时，它的嘴和耳朵是怎样配合的？', options: ['A. 嘴发出超声波，耳朵接收回声',
+                        'B. 嘴发出叫声，耳朵听声音', 'C. 嘴和耳朵都用来听'
+                    ], answer: 0, explanation: '嘴发出超声波，耳朵接收从障碍物反射回来的回声。' },
+                { id: 35, type: '深度·批判', question: '课文用蝙蝠和雷达做比较，这样写有什么好处？', options: ['A. 让读者更容易理解原理',
+                        'B. 让课文更有趣', 'C. 以上都是'
+                    ], answer: 2, explanation: '比较说明既帮助理解原理，又增强了趣味性。' },
+                { id: 36, type: '语文要素', question: '读完课文，你想到可以用什么方法来验证一个科学问题？', options: ['A. 做实验', 'B. 查资料',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '验证科学问题可以实验、查资料等多种方法。' },
+                { id: 37, type: '基础·读音', question: '“荧光”的“荧”正确读音是？', options: ['A. yíng', 'B. yín', 'C. yìng'],
+                    answer: 0, explanation: '“荧”读 yíng，指微弱的光亮。' },
+                { id: 38, type: '理解·细节', question: '雷达的工作方式和蝙蝠有什么相似之处？', options: ['A. 都发出声波', 'B. 都发出无线电波并接收回声',
+                        'C. 都靠眼睛看'
+                    ], answer: 1, explanation: '雷达发出无线电波，蝙蝠发出超声波，都是发出“波”并接收回声来探测。' },
+                { id: 39, type: '深度·表达', question: '课文从“飞机夜间飞行”开始，到“给飞机装上了雷达”结束，这样写有什么好处？', options: [
+                        'A. 首尾呼应，结构完整', 'B. 突出说明文的科学性', 'C. 以上都是'
+                    ], answer: 2, explanation: '首尾呼应让结构完整，也突出了科学发现与生活的联系。' },
+                { id: 40, type: '拓展·生活', question: '学了这篇课文，你对大自然有什么新的看法？', options: ['A. 大自然是最好的老师', 'B. 动物身上有很多秘密',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '大自然充满智慧，人类可以从中学到很多。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

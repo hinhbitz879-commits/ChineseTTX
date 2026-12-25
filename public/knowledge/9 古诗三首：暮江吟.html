@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🌅 暮江吟 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #d4a06a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5d4a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #d4a06a;
+            font-size: 18px;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #d4a06a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #d4a06a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🌅 暮江吟 <small>四年级上册 · 第三单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 暮江吟</p>
+                        <p><span class="tag">年级</span> 四年级上册 第三单元</p>
+                        <p><span class="tag">作者</span> 白居易（772—846），唐代著名诗人，字乐天，号香山居士。代表诗作有《长恨歌》《卖炭翁》《琵琶行》等。</p>
+                        <p><span class="tag">文体</span> 七言绝句 · 写景诗</p>
+                        <p><span class="tag">背景</span> 这首诗写于唐元和年间（约822年），白居易时任杭州刺史。诗人游览江边，被暮色中的江景所打动，即兴写下了这首清新自然的小诗，表达了对大自然美景的喜爱之情。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“处处留心皆学问。” —— 本单元主题为“观察与发现”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 体会文章准确生动的表达，感受作者连续细致的观察。</p>
+                        <p><strong>✏️ 习作要素：</strong> 进行连续观察，学写观察日记。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读古诗的时候，要学习诗人是怎样仔细观察景物、把景物写得生动具体的；写作文的时候，要学会连续观察一样事物，把观察到的变化记录下来。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>古诗原文：</strong></p>
+                        <div style="background:#f5efe8; padding:16px; border-radius:16px; margin:8px 0; font-size:20px; line-height:2; text-align:center; font-family: 'Georgia', serif;">
+                            暮江吟<br/>
+                            [唐] 白居易<br/>
+                            一道残阳铺水中，<br/>
+                            半江瑟瑟半江红。<br/>
+                            可怜九月初三夜，<br/>
+                            露似真珠月似弓。
+                        </div>
+                        <p><strong>主要内容：</strong> 这首诗描写了暮色中江面的美丽景色——夕阳映照下江水一半碧绿一半通红，以及夜晚露珠如珍珠、新月如弯弓的迷人景象。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">前两句（写景）</span> 残阳映江：描写夕阳下江水的颜色之美。<br/>
+                            <span class="tag">后两句（写景+抒情）</span> 夜景之美：描写露珠和弯月，表达对秋夜景色的喜爱。</p>
+                        <p><strong>中心思想：</strong> 通过描写暮色中江面的美丽景色，表达了诗人对大自然的热爱和对生活细致观察的态度。</p>
+                        <p><strong>作者情感：</strong> 喜爱、陶醉、赞美。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">暮 mù <span class="pinyin">日暮</span></span>
+                            <span class="word-item">吟 yín <span class="pinyin">吟诵</span></span>
+                            <span class="word-item">瑟 sè <span class="pinyin">萧瑟</span></span>
+                            <span class="word-item">残 cán <span class="pinyin">残缺</span></span>
+                            <span class="word-item">铺 pū <span class="pinyin">铺展</span></span>
+                            <span class="word-item">怜 lián <span class="pinyin">可怜</span></span>
+                            <span class="word-item">珠 zhū <span class="pinyin">珍珠</span></span>
+                            <span class="word-item">弓 gōng <span class="pinyin">弓箭</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">残阳 <span class="pinyin">cán yáng</span> 将落的太阳</span>
+                            <span class="word-item">瑟瑟 <span class="pinyin">sè sè</span> 形容碧绿的颜色</span>
+                            <span class="word-item">可怜 <span class="pinyin">kě lián</span> 可爱、令人喜爱</span>
+                            <span class="word-item">真珠 <span class="pinyin">zhēn zhū</span> 珍珠</span>
+                            <span class="word-item">铺 <span class="pinyin">pū</span> 铺展、映照</span>
+                        </div>
+                        <p><strong>🌸 诗意赏析</strong></p>
+                        <div class="sentence-box">“一道残阳铺水中”—— 一个“铺”字写出夕阳柔和地斜照江面，就像铺开一块金色的绸缎。</div>
+                        <div class="sentence-box">“半江瑟瑟半江红”—— 写出江水被夕阳映照后一半碧绿一半通红，色彩对比鲜明。</div>
+                        <div class="sentence-box">“露似真珠月似弓”—— 比喻，把露珠比作珍珠，把弯月比作弓，形象生动。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “瑟瑟”“可怜”“真珠”“铺”—— 这些词语让诗句充满画面感和诗意。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> “半江瑟瑟半江红”描写了怎样的画面？为什么江水会一半碧绿一半通红？
+                            <div class="answer"><span class="label">参考答案：</span>夕阳斜照在江面上，没有被照到的部分呈现碧绿色（瑟瑟），被夕阳照到的部分呈现红色。一绿一红，色彩对比鲜明，画面非常美丽。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> “可怜九月初三夜”中的“可怜”是什么意思？为什么说“可怜”？
+                            <div class="answer"><span class="label">参考答案：</span>这里的“可怜”是“可爱、令人喜爱”的意思。因为九月初三夜晚的露珠像珍珠一样晶莹，月亮像弯弓一样优美，景色太迷人了，所以诗人觉得“可爱”。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> “露似真珠月似弓”用了什么修辞手法？这样写有什么好处？
+                            <div class="answer"><span class="label">参考答案：</span>用了比喻修辞。把露珠比作珍珠，把弯月比作弓，形象地写出了露珠的晶莹剔透和弯月的形状，让诗句更生动、更有画面感。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 诗人从黄昏一直观察到夜晚，你从诗中哪些地方看出他观察得很细致？
+                            <div class="answer"><span class="label">参考答案：</span>从“半江瑟瑟半江红”可以看出他观察到了夕阳映照下江水的颜色变化；从“露似真珠月似弓”可以看出他注意到了露珠和月亮的形状。这些都说明诗人观察得非常仔细。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你观察过日落或月夜吗？描述一下你看到的景色。
+                            <div class="answer"><span class="label">参考答案：</span>（示例）去年夏天我在海边看日落，太阳慢慢靠近海面，天空变成了橘红色，海面上金光闪闪，像铺了一层金粉。太阳落下去后，天空又变成了深蓝色，星星一颗一颗地亮起来，特别美。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 白居易与杭州：白居易曾在杭州做过刺史，为杭州做了很多好事，如修建西湖白堤。他写了很多描写杭州风景的诗，如《钱塘湖春行》。</p>
+                        <p>📚 推荐阅读：白居易《忆江南》——同样以江南美景为题材，感受诗人对江南的热爱。</p>
+                        <p>🌿 九月初三的月相：农历九月初三的月亮是弯弯的蛾眉月，像弯弓一样，所以诗人说“月似弓”。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“暮江吟”的“吟”正确读音是？', options: ['A. yín', 'B. yíng', 'C. yīn'],
+                    answer: 0, explanation: '“吟”读 yín，指吟诵、作诗。' },
+                { id: 2, type: '基础·读音', question: '“瑟瑟”的“瑟”正确读音是？', options: ['A. sè', 'B. sè', 'C. shè'],
+                    answer: 0, explanation: '“瑟”读 sè，形容碧绿的颜色。' },
+                { id: 3, type: '基础·读音', question: '“残阳”的“残”正确读音是？', options: ['A. cán', 'B. chán', 'C. càn'],
+                    answer: 0, explanation: '“残”读 cán，指将尽的、剩下的。' },
+                { id: 4, type: '基础·读音', question: '“铺水中”的“铺”正确读音是？', options: ['A. pū', 'B. pù', 'C. pǔ'],
+                    answer: 0, explanation: '“铺”读 pū，指铺展、映照。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“残阳”在诗中指什么？', options: ['A. 初升的太阳', 'B. 将落的太阳', 'C. 中午的太阳'],
+                    answer: 1, explanation: '“残阳”指即将落山的太阳。' },
+                { id: 6, type: '基础·词语', question: '“可怜”在诗中的意思是？', options: ['A. 值得怜悯', 'B. 可爱、令人喜爱', 'C. 可惜'],
+                    answer: 1, explanation: '这里“可怜”是可爱、令人喜爱的意思。' },
+                { id: 7, type: '基础·词语', question: '“真珠”在诗中指什么？', options: ['A. 真正的珍珠', 'B. 露珠', 'C. 宝石'],
+                    answer: 1, explanation: '“真珠”比喻露珠，写出露珠的晶莹剔透。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '“半江瑟瑟半江红”中“瑟瑟”形容什么？', options: ['A. 红色', 'B. 碧绿色', 'C. 金色'],
+                    answer: 1, explanation: '“瑟瑟”形容江水碧绿的颜色。' },
+                { id: 9, type: '理解·细节', question: '诗中描写的日期是？', options: ['A. 九月初三', 'B. 九月初九', 'C. 八月十五'],
+                    answer: 0, explanation: '“可怜九月初三夜”点明了日期。' },
+                { id: 10, type: '理解·细节', question: '诗中“月似弓”描写的是什么？', options: ['A. 圆月', 'B. 弯月', 'C. 新月'],
+                    answer: 1, explanation: '“弓”是弯的，所以描写的是弯月。' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '诗人为什么说九月初三的夜晚“可怜”？', options: ['A. 因为天气很冷', 'B. 因为景色太可爱了',
+                        'C. 因为诗人很孤独'
+                    ], answer: 1, explanation: '“可怜”是“可爱”的意思，诗人被美丽的夜景打动了。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“一道残阳铺水中”中“铺”字用得好在哪里？', options: ['A. 写出了夕阳的柔和', 'B. 写出了夕阳的猛烈',
+                        'C. 写出了夕阳的颜色'
+                    ], answer: 0, explanation: '“铺”字写出夕阳像绸缎一样柔和地铺在江面上，很有画面感。' },
+                { id: 13, type: '深度·表达', question: '“露似真珠月似弓”用了什么修辞手法？', options: ['A. 拟人', 'B. 比喻', 'C. 夸张'],
+                    answer: 1, explanation: '把露珠比作珍珠，把弯月比作弓，是比喻。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '这首诗表现了诗人怎样的情感？', options: ['A. 对自然美景的喜爱', 'B. 对秋天的悲伤',
+                        'C. 对家乡的思念'
+                    ], answer: 0, explanation: '诗中充满了对暮江美景的喜爱和陶醉。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '从诗中可以看出诗人观察细致，以下哪句最能体现？', options: ['A. “一道残阳铺水中”',
+                        'B. “半江瑟瑟半江红”', 'C. 以上都是'
+                    ], answer: 2, explanation: '两句都体现了诗人细致的观察力。' },
+                { id: 16, type: '语文要素', question: '学习本单元，我们要练习“连续观察”，诗人从黄昏观察到夜晚，你从哪里看出？', options: [
+                        'A. 前两句写黄昏，后两句写夜晚', 'B. 整首诗都写黄昏', 'C. 整首诗都写夜晚'
+                    ], answer: 0, explanation: '前两句“残阳”是黄昏，后两句“九月初三夜”是夜晚。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道白居易的哪些诗？', options: ['A. 《忆江南》', 'B. 《钱塘湖春行》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '《忆江南》《钱塘湖春行》都是白居易的名作。' },
+                { id: 18, type: '拓展·生活', question: '如果你在江边看日落，你会观察到什么？', options: ['A. 太阳的颜色变化', 'B. 江水的颜色变化',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '日落时太阳和江水的颜色都在变化。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“可怜”在诗中的近义词是？', options: ['A. 可爱', 'B. 可惜', 'C. 可悲'],
+                    answer: 0, explanation: '诗中的“可怜”是“可爱”的意思。' },
+                { id: 20, type: '理解·细节', question: '“半江瑟瑟半江红”中，江水一半是什么颜色？', options: ['A. 红色', 'B. 碧绿色', 'C. 金色'],
+                    answer: 1, explanation: '“瑟瑟”指碧绿色。' },
+                { id: 21, type: '深度·表达', question: '“露似真珠月似弓”写出了夜晚的什么特点？', options: ['A. 晶莹和弯曲', 'B. 明亮和圆润',
+                        'C. 朦胧和模糊'
+                    ], answer: 0, explanation: '露珠晶莹像珍珠，月亮弯曲像弓。' },
+                { id: 22, type: '语文要素', question: '从诗中你学到了什么观察方法？', options: ['A. 要观察颜色的变化', 'B. 要观察不同时间的变化',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '诗人既观察了颜色，又观察了不同时间的景色。' },
+                { id: 23, type: '拓展·生活', question: '你见过“露珠”吗？它是什么样子的？', options: ['A. 圆圆的、亮晶晶的', 'B. 扁扁的',
+                        'C. 灰蒙蒙的'
+                    ], answer: 0, explanation: '露珠是圆圆的、晶莹剔透的。' },
+                { id: 24, type: '基础·读音', question: '“暮江吟”的“暮”正确读音是？', options: ['A. mù', 'B. mò', 'C. mū'],
+                    answer: 0, explanation: '“暮”读 mù，指傍晚。' },
+                { id: 25, type: '理解·细节', question: '诗中“月似弓”的“弓”指的是什么？', options: ['A. 弓箭', 'B. 弯月', 'C. 彩虹'],
+                    answer: 1, explanation: '“弓”指弯月，因为形状像弓。' },
+                { id: 26, type: '深度·批判', question: '你觉得“半江瑟瑟半江红”和“一道残阳铺水中”哪句更美？为什么？', options: ['A. 前句，颜色对比鲜明',
+                        'B. 后句，“铺”字很形象', 'C. 都很美'
+                    ], answer: 2, explanation: '两句都很美，前句写色彩，后句写光影，各有特色。' },
+                { id: 27, type: '语文要素', question: '诗人观察了哪些景物？', options: ['A. 残阳、江水、露珠、月亮', 'B. 只有江水',
+                        'C. 只有月亮'
+                    ], answer: 0, explanation: '诗人观察了残阳、江水、露珠、月亮等多种景物。' },
+                { id: 28, type: '拓展·生活', question: '你观察过月亮的变化吗？它有什么规律？', options: ['A. 从弯到圆再到弯', 'B. 一直不变',
+                        'C. 没有规律'
+                    ], answer: 0, explanation: '月亮每月从弯月到满月再到弯月，有规律地变化。' },
+                { id: 29, type: '基础·词语', question: '“残阳”的反义词是？', options: ['A. 朝阳', 'B. 夕阳', 'C. 阳光'],
+                    answer: 0, explanation: '“残阳”是将落的太阳，反义词是“朝阳”。' },
+                { id: 30, type: '理解·推断', question: '诗人为什么用“铺”而不用“照”？', options: ['A. “铺”更柔和，写出夕阳的温柔',
+                        'B. “照”更合适', 'C. 没有区别'
+                    ], answer: 0, explanation: '“铺”字写出了夕阳斜照江面的柔和感。' },
+                { id: 31, type: '深度·表达', question: '“半江瑟瑟半江红”中“半”字重复使用，有什么效果？', options: ['A. 强调江水的颜色分明',
+                        'B. 写出江水的形状', 'C. 没有效果'
+                    ], answer: 0, explanation: '两个“半”字突出了江水被夕阳分割成两种颜色的画面。' },
+                { id: 32, type: '语文要素', question: '学了这首诗，你觉得观察大自然有什么好处？', options: ['A. 可以发现美', 'B. 可以学到知识',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '观察大自然既能发现美，又能学到知识。' },
+                { id: 33, type: '拓展·生活', question: '你还读过哪些写景的古诗？', options: ['A. 《望庐山瀑布》', 'B. 《静夜思》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '《望庐山瀑布》写瀑布，《静夜思》写月光，都是写景诗。' },
+                { id: 34, type: '理解·细节', question: '“露似真珠月似弓”中，“真珠”和“弓”分别是什么颜色？', options: ['A. 白色和银白色',
+                        'B. 金色和红色', 'C. 黑色和蓝色'
+                    ], answer: 0, explanation: '珍珠是白色的，月亮是银白色的。' },
+                { id: 35, type: '深度·批判', question: '诗人把露珠比作珍珠，把月亮比作弓，你觉得这些比喻恰当吗？', options: ['A. 恰当，因为形状和颜色都像',
+                        'B. 不恰当，不像', 'C. 不确定'
+                    ], answer: 0, explanation: '露珠圆润晶莹像珍珠，弯月形状像弓，比喻很贴切。' },
+                { id: 36, type: '语文要素', question: '如果你要观察一处景物，你会怎么做？', options: ['A. 仔细看、认真记', 'B. 观察不同时间的变化',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '观察景物要仔细，还要注意不同时间的变化。' },
+                { id: 37, type: '基础·读音', question: '“可怜”的“怜”正确读音是？', options: ['A. lián', 'B. lín', 'C. liǎn'],
+                    answer: 0, explanation: '“怜”读 lián，指怜爱、喜爱。' },
+                { id: 38, type: '理解·细节', question: '“一道残阳铺水中”描写的是什么时间？', options: ['A. 早晨', 'B. 傍晚', 'C. 中午'],
+                    answer: 1, explanation: '“残阳”指将落的太阳，是傍晚时分。' },
+                { id: 39, type: '深度·表达', question: '这首诗前两句和后两句描写的景物有什么不同？', options: ['A. 前两句写黄昏，后两句写夜晚',
+                        'B. 前两句写夜晚，后两句写黄昏', 'C. 都是写黄昏'
+                    ], answer: 0, explanation: '前两句“残阳”是黄昏，后两句“九月初三夜”是夜晚。' },
+                { id: 40, type: '拓展·生活', question: '如果你要写一首关于秋天的小诗，你会写什么？', options: ['A. 落叶和秋风', 'B. 月亮和露珠',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '秋天有很多美丽的景物可以写，如落叶、秋风、月亮、露珠等。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

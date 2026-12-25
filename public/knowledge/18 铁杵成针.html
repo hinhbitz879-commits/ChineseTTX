@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🏮 文言文二则：铁杵成针 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fdfaf2;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 15%, rgba(217, 119, 6, 0.15) 0%, transparent 35%),
+                radial-gradient(circle at 90% 85%, rgba(13, 148, 136, 0.1) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(120, 53, 4, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            border: 1px solid #f5ebe0;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #d97706;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #78350f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #fef3c7;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #fde68a;
+            color: #d97706;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #faf6f0;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #f1e4d3;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #d97706;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #78350f;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #ebd6bf;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #451a03;
+        }
+
+        .poem-sample {
+            background: #fffbeb;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 2;
+            border: 1px solid #fef3c7;
+            margin: 10px 0;
+            color: #78350f;
+            font-family: Georgia, serif;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #0d9488;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #fafaf9;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #f0fdfa;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #115e59;
+            border-left: 3px solid #0d9488;
+        }
+
+        .btn-primary {
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #78350f;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #d97706;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🏮 文言文二则：铁杵成针
+                <small>四年级下册 · 第六单元 · 第18课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">课题</span> 铁杵成针</p>
+                        <p><span class="tag">出处</span> 宋代祝穆《方舆胜览》</p>
+                        <p><span class="tag">主人公</span> 李白（字太白），唐代最伟大的浪漫主义诗人，世称“诗仙”。</p>
+                        <p><span class="tag">核心大意</span> 讲述了李白少年时期在象耳山读书时，因为缺乏毅力，学业还没完成便放弃下山。他在溪边碰见一位正在磨铁棒的老妇人，得知她要把铁棒磨成绣花针。李白深受老婆婆顽强恒心的感动，恍然大悟，随即重回山中，发愤图强，终于完成了学业。这个经典典故也是“只要功夫深，铁杵磨成针”的出处。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">📖 课文原文 & 译文</div>
+                    <div class="module-content">
+                        <div class="poem-sample">
+                            <strong>《铁杵成针》</strong><br/>
+                            磨针溪，在象耳山下。<br/>
+                            世传李太白读书山中，未成，弃去。<br/>
+                            过是溪，逢老媪方磨铁杵。问之，曰：“欲作针。”<br/>
+                            太白感其意，还卒业。
+                        </div>
+                        <p style="margin-top: 10px; border-top: 1px dashed #ebd6bf; padding-top: 8px;">
+                            <strong>【译文】：</strong><br/>
+                            磨针溪，在象耳山脚下。<br/>
+                            世世代代相传李太白在山中读书的时候，学业还没有完成，就放弃学业离开了。<br/>
+                            路过这条小溪时，碰见一位老婆婆正在磨铁棒。李白问她做什么，老婆婆说：“想要把它磨成一根针。”<br/>
+                            李太白被老婆婆的这种毅力和心意所感动，就返回山中完成了学业。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 重点生字词注释</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>媪 (ǎo)：</strong> 老年妇女，老婆婆。</p>
+                        <p>🔹 <strong>方：</strong> 正在。</p>
+                        <p>🔹 <strong>杵 (chǔ)：</strong> 铁棒，铁杵。舂米或捶衣物用的棒状工具。</p>
+                        <p>🔹 <strong>感其意：</strong> 被她的意志（或意图、心意）所感动。</p>
+                        <p>🔹 <strong>还 (huán)：</strong> 回去，返回。</p>
+                        <p>🔹 <strong>卒业 (zú yè)：</strong> 完成学业。卒：完毕，结束。</p>
+                        <p>🔹 <strong>是 (shì)：</strong> 代词，这，指磨针溪。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度理解（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ “铁杵成针”这个故事给我们什么样的人生启示？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                启示我们：做事只要有恒心、有毅力，不怕困难，坚持不懈地努力，就一定能把看似不可能的事情办成。正如俗话所说：“只要功夫深，铁杵磨成针。”
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 文中的李太白在经历这件事情后发生了怎样的转变？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                李太白由最初的“未成，弃去”（半途而废、缺乏毅力）转变为“感其意，还卒业”（深受触动、重拾恒心、返回山中完成学业），这说明榜样的力量和及时的反思对人的成长非常重要。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #d97706;">🎮 文言文智慧闯关</span>
+                    <span id="questionCounter">1 / 5</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '“逢老媪方磨铁杵”中的“方”字在文中是什么意思？',
+                options: ['A. 方法', 'B. 正在', 'C. 方向', 'D. 地方'],
+                answer: 1,
+                explanation: '“方”在文言文中在这里是“正在”的意思。'
+            },
+            {
+                question: '“太白感其意”中的“感”字在文中的正确理解是？',
+                options: ['A. 感谢', 'B. 感觉', 'C. 被……所感动', 'D. 伤感'],
+                answer: 2,
+                explanation: '“感”在文中指被老妇人这种坚忍不拔的磨针意志所感动。'
+            },
+            {
+                question: '“还卒业”中的“卒”字的意思是？',
+                options: ['A. 完毕，结束', 'B. 突然', 'C. 士兵', 'D. 死亡'],
+                answer: 0,
+                explanation: '“卒”在文言中有很多释义，在这里是“完毕、结束”的意思。“卒业”即完成学业。'
+            },
+            {
+                question: '下列关于“铁杵成针”说法不正确的一项是？',
+                options: ['A. 故事的主人公是唐代大诗人李白', 'B. 故事告诉我们“只要功夫深，铁杵磨成针”的道理', 'C. 故事发生在象耳山下的磨针溪边', 'D. 李白最后没有理老婆婆，继续下山去玩了'],
+                answer: 3,
+                explanation: '李白深受感动并返回山中完成了学业（原文：“太白感其意，还卒业”）。'
+            },
+            {
+                question: '“世传李太白读书山中，未成，弃去。”中的“未成”是指？',
+                options: ['A. 没有长大成人', 'B. 事情没有办妥', 'C. 学业没有完成', 'D. 身体感到不适'],
+                answer: 2,
+                explanation: '“未成”在文中指学业还没有完成。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">太棒了！你已经完成了《铁杵成针》的文言文智慧大通关！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

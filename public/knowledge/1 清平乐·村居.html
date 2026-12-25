@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🏡 清平乐·村居 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fafaf5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #e2e8f0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #7c2d12;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #fff7ed;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #ffedd5;
+            color: #c2410c;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #fafaf9;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #f1f1ee;
+        }
+
+        .module {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-left: 5px solid #ea580c;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #7c2d12;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        .poem-box {
+            background: #fff7ed;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 2;
+            border: 1px solid #ffedd5;
+            margin: 10px 0;
+            color: #7c2d12;
+        }
+
+        .poem-title {
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #f97316;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #fff7ed;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #7c2d12;
+            border-left: 3px solid #f97316;
+        }
+
+        .btn-primary {
+            background: #ffedd5;
+            border: 1px solid #fed7aa;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #7c2d12;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #ea580c;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🏡 清平乐·村居
+                <small>四年级下册 · 第一单元</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📁 词人档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">作者</span> 辛弃疾（南宋著名的爱国词人、豪放派词宗），代表作极多。这首《清平乐·村居》是他闲居江西上饶时所写，展现了江南秀美的田园山水和淳朴的农家风情。</p>
+                        <p><span class="tag">词牌</span> 清平乐（yuè）是词牌名，村居是这首词的题目。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">📖 词作全文</div>
+                    <div class="module-content">
+                        <div class="poem-box">
+                            <div class="poem-title">清平乐·村居</div>
+                            [宋] 辛弃疾<br/>
+                            茅檐低小，溪上青青草。<br/>
+                            醉里吴音相媚好，白发谁家翁媪？<br/>
+                            大儿锄豆溪东，中儿正织鸡笼。<br/>
+                            最喜小儿亡赖，溪头卧剥莲蓬。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度理解（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ “翁媪”是指什么？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                “翁”指老头，“媪”指老太婆，“翁媪”合在一起指老年夫妇。在这首词里，他们带着醉意操着吴地方言亲热地聊天。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ “最喜小儿亡赖，溪头卧剥莲蓬”中，“亡赖”是什么意思？“卧”写出了什么？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                “亡赖”同“无赖”，这里是顽皮、淘气的意思，是一个充满爱意的爱称。“卧”是指趴着、躺着。这个姿势写出了小孩子无拘无束、天真活泼的可爱性格。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #ea580c;">🎮 互动答题闯关</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '这首词中的“清平乐”是？',
+                options: ['A. 词的题目', 'B. 词牌名', 'C. 诗人的名字', 'D. 音乐的名字'],
+                answer: 1,
+                explanation: '“清平乐”是词牌名，“村居”才是题目。'
+            },
+            {
+                question: '词中的“最喜小儿亡赖”，这里的“亡赖”意思是？',
+                options: ['A. 没有赖账', 'B. 赖皮不讲理', 'C. 顽皮、淘气', 'D. 失去依靠'],
+                answer: 2,
+                explanation: '“亡赖”同“无赖”，在词中是顽皮、可爱的意思。'
+            },
+            {
+                question: '大儿子和二儿子分别在做什么？',
+                options: ['A. 剥莲蓬、织鸡笼', 'B. 锄豆、剥莲蓬', 'C. 锄豆、织鸡笼', 'D. 剥莲蓬、喂猪'],
+                answer: 2,
+                explanation: '“大儿锄豆溪东，中儿正织鸡笼。” 说明大儿在锄草，中儿在编织鸡笼。'
+            },
+            {
+                question: '“白发谁家翁媪”中的“媪”指的是？',
+                options: ['A. 老妇人', 'B. 老头子', 'C. 小姑娘', 'D. 读书人'],
+                answer: 0,
+                explanation: '“翁”指老翁，“媪”指老妇人。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+        let userAnswers = [];
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">恭喜你完成了《清平乐·村居》的闯关挑战！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

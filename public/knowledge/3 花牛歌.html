@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🐄 花牛歌 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f0ea;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c4b08a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5d4a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #c4b08a;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #c4b08a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #c4b08a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🐄 花牛歌 <small>四年级上册 · 第一单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 花牛歌</p>
+                        <p><span class="tag">年级</span> 四年级上册 第一单元</p>
+                        <p><span class="tag">作者</span> 徐志摩（1897—1931），现代诗人、散文家。新月派代表诗人，代表作有《再别康桥》《翡冷翠的一夜》等。</p>
+                        <p><span class="tag">文体</span> 现代诗 · 童趣写景</p>
+                        <p><span class="tag">背景</span> 这首诗是徐志摩在乡村生活中观察到的场景。诗人用轻快、活泼的笔调，描写了一头花牛在草地上自由自在活动的画面，展现了田园生活的宁静与美好，充满了童真童趣。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“江流天地外，山色有无中。 —— 王维”</p>
+                        <p><strong>✨ 阅读要素：</strong> 边读边想象画面，感受自然之美。</p>
+                        <p><strong>✏️ 习作要素：</strong> 推荐一个好地方，写清楚推荐理由。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读这首诗的时候，要在脑子里“放电影”，看到花牛在草地上玩耍的样子；学完这一课，你也能用生动的语言描写你看到的小动物。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 诗歌通过四个小节，分别描写了花牛在草地上“坐”“眠”“走”“做梦”的不同姿态，展现了一幅悠闲、自在、充满童趣的田园画卷。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一节</span> 花牛在草地上坐着，压扁了蒲公英。<br/>
+                            <span class="tag">第二节</span> 花牛在草地上睡觉，太阳落山了。<br/>
+                            <span class="tag">第三节</span> 花牛在草地上走动，踩出了小脚印。<br/>
+                            <span class="tag">第四节</span> 花牛在草地上做梦，梦见青草和阳光。</p>
+                        <p><strong>中心思想：</strong> 通过描写花牛在草地上的各种姿态，表达了诗人对田园生活的喜爱和对自由、宁静的向往。</p>
+                        <p><strong>作者情感：</strong> 喜爱、欣赏、轻松、愉悦。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">眠 mián <span class="pinyin">安眠</span></span>
+                            <span class="word-item">压 yā <span class="pinyin">压力</span></span>
+                            <span class="word-item">扁 biǎn <span class="pinyin">扁担</span></span>
+                            <span class="word-item">踩 cǎi <span class="pinyin">踩水</span></span>
+                            <span class="word-item">印 yìn <span class="pinyin">印记</span></span>
+                            <span class="word-item">梦 mèng <span class="pinyin">梦想</span></span>
+                            <span class="word-item">阳 yáng <span class="pinyin">太阳</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">花牛 <span class="pinyin">huā niú</span></span>
+                            <span class="word-item">蒲公英 <span class="pinyin">pú gōng yīng</span></span>
+                            <span class="word-item">压扁 <span class="pinyin">yā biǎn</span></span>
+                            <span class="word-item">踩出 <span class="pinyin">cǎi chū</span></span>
+                            <span class="word-item">做梦 <span class="pinyin">zuò mèng</span></span>
+                        </div>
+                        <p><strong>🌸 优美诗句</strong></p>
+                        <div class="sentence-box">“花牛在草地里坐，压扁了一穗剪秋萝。” —— 写出花牛笨拙可爱的样子。</div>
+                        <div class="sentence-box">“花牛在草地里眠，白云霸占了半个天。” —— 动静结合，写出午后的悠闲。</div>
+                        <div class="sentence-box">“花牛在草地里走，小尾巴甩得滴溜溜。” —— 动态描写，写出花牛的活泼。</div>
+                        <div class="sentence-box">“花牛在草地里做梦，太阳偷渡了西山的青峰。” —— 拟人，写出时间的流逝。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “压扁”“霸占”“滴溜溜”“偷渡”—— 这些词语充满童趣和想象力，把花牛和自然景物写得活灵活现。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 诗歌写了花牛在草地上的哪几种姿态？你最喜欢哪一种？为什么？
+                            <div class="answer"><span class="label">参考答案：</span>写了花牛“坐”“眠”“走”“做梦”四种姿态。示例：我最喜欢“走”的姿态，因为“小尾巴甩得滴溜溜”写出了花牛活泼可爱的样子，特别生动有趣。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> “白云霸占了半个天”中的“霸占”是什么意思？这样写有什么好处？
+                            <div class="answer"><span class="label">参考答案：</span>“霸占”本意是蛮横地占有，这里把白云当作人来写，写出了白云很多、布满天空的样子。这样写让诗句更有趣，也衬托出花牛在草地上悠闲睡觉时，天空的广阔和宁静。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> “太阳偷渡了西山的青峰”中“偷渡”用得很好，好在哪里？
+                            <div class="answer"><span class="label">参考答案：</span>“偷渡”通常指偷偷地过河，这里用来写太阳悄悄落山，把太阳当作人一样写，用了拟人手法。写出了时间在不知不觉中流逝，花牛做梦时太阳已经悄悄下山了，很有画面感和诗意。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 你觉得诗中的花牛生活得怎么样？从哪里可以看出来？
+                            <div class="answer"><span class="label">参考答案：</span>花牛生活得非常自由、快乐、悠闲。从“坐”“眠”“走”“做梦”这些动作可以看出它想干什么就干什么，没有束缚。草地上有蒲公英、剪秋萝，还有白云和阳光，环境也很美，所以花牛生活得很幸福。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你观察过小动物活动吗？选择一种，用一两句话说一说它有趣的样子。
+                            <div class="answer"><span class="label">参考答案：</span>（示例）我观察过小猫，它最喜欢在阳光下打滚，四脚朝天，用爪子去抓自己的尾巴，转来转去，好像在和自己玩捉迷藏，特别可爱。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 徐志摩的田园诗：徐志摩不仅写爱情诗，也写了很多描写自然和田园生活的诗歌，如《乡村里的音籁》《天目山中笔记》等，都充满了对自然的热爱。</p>
+                        <p>📚 推荐阅读：徐志摩《再别康桥》——感受诗人笔下另一种宁静与柔美。</p>
+                        <p>🌿 关于牛的文化：牛在中国传统文化中象征着勤劳、朴实，是农耕文明的重要伙伴。很多古诗中也有写牛的名句，如“牧童骑黄牛，歌声振林樾”。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（35道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“花牛”的“牛”正确读音是？', options: ['A. niú', 'B. liú', 'C. nú'],
+                    answer: 0, explanation: '“牛”读 niú。' },
+                { id: 2, type: '基础·读音', question: '“压扁”的“扁”正确读音是？', options: ['A. biǎn', 'B. pián', 'C. biān'],
+                    answer: 0, explanation: '“扁”读 biǎn，指物体平而薄。' },
+                { id: 3, type: '基础·读音', question: '“踩出”的“踩”正确读音是？', options: ['A. cǎi', 'B. chǎi', 'C. cài'],
+                    answer: 0, explanation: '“踩”读 cǎi，指脚用力踏。' },
+                { id: 4, type: '基础·读音', question: '“做梦”的“梦”正确读音是？', options: ['A. mèng', 'B. mòng', 'C. mēng'],
+                    answer: 0, explanation: '“梦”读 mèng。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“蒲公英”是什么？', options: ['A. 一种花', 'B. 一种动物', 'C. 一种水果'],
+                    answer: 0, explanation: '蒲公英是一种常见的野花，种子像小伞。' },
+                { id: 6, type: '基础·词语', question: '“霸占”在诗中的意思是？', options: ['A. 占有', 'B. 霸占', 'C. 占领'],
+                    answer: 0, explanation: '“霸占”在诗中指白云很多，几乎占满了天空。' },
+                { id: 7, type: '基础·词语', question: '“滴溜溜”形容什么？', options: ['A. 旋转很快的样子', 'B. 很慢的样子', 'C. 很直的样子'],
+                    answer: 0, explanation: '“滴溜溜”形容旋转或转动的样子，诗中写花牛的尾巴甩得很快。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '诗歌第一节，花牛在草地里做什么？', options: ['A. 睡觉', 'B. 坐', 'C. 走'],
+                    answer: 1, explanation: '“花牛在草地里坐，压扁了一穗剪秋萝。”' },
+                { id: 9, type: '理解·细节', question: '诗歌第二节，“霸占了半个天”的是谁？', options: ['A. 花牛', 'B. 白云', 'C. 太阳'],
+                    answer: 1, explanation: '“白云霸占了半个天。”' },
+                { id: 10, type: '理解·细节', question: '诗歌第三节，花牛的小尾巴怎么样？', options: ['A. 垂着不动', 'B. 甩得滴溜溜',
+                        'C. 卷起来了'
+                    ], answer: 1, explanation: '“小尾巴甩得滴溜溜。”' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '诗歌中花牛“压扁了一穗剪秋萝”，说明什么？', options: ['A. 花牛很重', 'B. 花牛很轻',
+                        'C. 剪秋萝很小'
+                    ], answer: 0, explanation: '花牛能压扁花朵，说明它身体很重。' },
+                { id: 12, type: '理解·推断', question: '“太阳偷渡了西山的青峰”说明什么？', options: ['A. 太阳落山了', 'B. 太阳升起了',
+                        'C. 太阳被云遮住了'
+                    ], answer: 0, explanation: '“偷渡”写出了太阳悄悄落山，时间在不知不觉中流逝。' },
+
+                // 深度·表达
+                { id: 13, type: '深度·表达', question: '“白云霸占了半个天”用了什么修辞手法？', options: ['A. 比喻', 'B. 拟人', 'C. 夸张'],
+                    answer: 1, explanation: '“霸占”本是人做的事，这里用来写白云，是拟人。' },
+                { id: 14, type: '深度·表达', question: '“太阳偷渡了西山的青峰”中“偷渡”用了什么修辞？', options: ['A. 比喻', 'B. 拟人',
+                        'C. 夸张'
+                    ], answer: 1, explanation: '“偷渡”把太阳当作人写，是拟人手法。' },
+                { id: 15, type: '深度·表达', question: '诗歌四个小节的结构有什么特点？', options: ['A. 每节都写花牛的不同动作',
+                        'B. 每节都写不同的景物', 'C. 每节都写花牛和人的互动'
+                    ], answer: 0, explanation: '四节分别写花牛的“坐”“眠”“走”“做梦”，结构整齐，层次清晰。' },
+
+                // 深度·批判
+                { id: 16, type: '深度·批判', question: '你觉得诗中的花牛快乐吗？从哪里可以看出来？', options: ['A. 快乐，它自由自在地活动',
+                        'B. 不快乐，它没有朋友', 'C. 不知道'
+                    ], answer: 0, explanation: '花牛在草地上坐、睡、走、做梦，想做什么就做什么，环境也很美，所以它很快乐。' },
+
+                // 语文要素
+                { id: 17, type: '语文要素', question: '读到“花牛在草地里坐，压扁了一穗剪秋萝”时，你想象到了怎样的画面？', options: [
+                        'A. 花牛站着吃草', 'B. 花牛笨重地坐下来，压倒了小花', 'C. 花牛在奔跑'
+                    ], answer: 1, explanation: '“坐”和“压扁”让人想象到花牛坐下去时，把身边的小花压倒了，画面生动有趣。' },
+                { id: 18, type: '语文要素', question: '学习本诗，我们练习“边读边想象画面”，以下哪个描述最能体现这一点？', options: [
+                        'A. 记住每一句诗', 'B. 在脑中浮现花牛活动的画面', 'C. 抄写诗句'
+                    ], answer: 1, explanation: '“想象画面”就是要把诗句转化为具体的图像，如花牛坐、走、做梦的样子。' },
+
+                // 拓展·生活
+                { id: 19, type: '拓展·生活', question: '如果你在草地上看到一头花牛，你会怎么做？', options: ['A. 远远地看着它',
+                        'B. 跑过去摸它', 'C. 大声喊叫'
+                    ], answer: 0, explanation: '在野外看到动物应保持距离，远远观察，不打扰它们。' },
+                { id: 20, type: '拓展·生活', question: '你还知道哪些写动物的童诗？', options: ['A. 《鹅鹅鹅》', 'B. 《小池》',
+                        'C. 《静夜思》'
+                    ], answer: 0, explanation: '《鹅鹅鹅》是写白鹅的童诗，也是描写动物的。' },
+
+                // 补充更多
+                { id: 21, type: '基础·读音', question: '“剪秋萝”的“剪”正确读音是？', options: ['A. jiǎn', 'B. jiān', 'C. jiàn'],
+                    answer: 0, explanation: '“剪”读 jiǎn，是一种植物。' },
+                { id: 22, type: '理解·细节', question: '诗歌最后一节，花牛在做什么？', options: ['A. 吃草', 'B. 做梦', 'C. 奔跑'],
+                    answer: 1, explanation: '“花牛在草地里做梦”。' },
+                { id: 23, type: '深度·表达', question: '“小尾巴甩得滴溜溜”写出了花牛的什么特点？', options: ['A. 活泼好动', 'B. 安静温柔',
+                        'C. 懒惰'
+                    ], answer: 0, explanation: '“甩得滴溜溜”写出了花牛尾巴不停摆动的活泼样子。' },
+                { id: 24, type: '语文要素', question: '读到“太阳偷渡了西山的青峰”时，你仿佛看到了什么？', options: ['A. 太阳慢慢落山',
+                        'B. 太阳升起来', 'C. 太阳被云遮住了'
+                    ], answer: 0, explanation: '“偷渡”写出了太阳悄悄落山的情景。' },
+                { id: 25, type: '拓展·生活', question: '你最喜欢什么小动物？为什么？', options: ['A. 小猫，因为很可爱', 'B. 小狗，因为很忠诚',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '每种小动物都有它的可爱之处，喜欢哪个都可以。' },
+                { id: 26, type: '基础·词语', question: '“压扁”的近义词是？', options: ['A. 压碎', 'B. 压平', 'C. 压坏'],
+                    answer: 1, explanation: '“压扁”指压得扁平，近义词是“压平”。' },
+                { id: 27, type: '理解·细节', question: '诗歌中花牛在草地上“眠”的时候，天气怎么样？', options: ['A. 下雨', 'B. 白云满天',
+                        'C. 刮风'
+                    ], answer: 1, explanation: '“白云霸占了半个天”说明是晴天，白云很多。' },
+                { id: 28, type: '深度·批判', question: '你觉得诗歌中“太阳偷渡了西山的青峰”表达了诗人怎样的心情？', options: ['A. 对时间流逝的感慨',
+                        'B. 对太阳的厌恶', 'C. 对青峰的喜爱'
+                    ], answer: 0, explanation: '“偷渡”写出了时间不知不觉地流逝，表达了诗人对时光的感慨。' },
+                { id: 29, type: '语文要素', question: '读到“花牛在草地里走，小尾巴甩得滴溜溜”时，你仿佛听到了什么？', options: [
+                        'A. 花牛走路的声音', 'B. 风吹草地的声音', 'C. 花牛甩尾巴的声音'
+                    ], answer: 2, explanation: '“滴溜溜”让人联想到尾巴快速甩动的声音或样子。' },
+                { id: 30, type: '拓展·生活', question: '如果让你描写一种动物，你会抓住它的什么特点来写？', options: ['A. 外形、动作、声音',
+                        'B. 只写颜色', 'C. 只写大小'
+                    ], answer: 0, explanation: '描写动物可以从外形、动作、声音等多方面入手，让形象更生动。' },
+                { id: 31, type: '基础·读音', question: '“霸占”的“占”正确读音是？', options: ['A. zhàn', 'B. zhān', 'C. zàn'],
+                    answer: 0, explanation: '“占”读 zhàn，指占据。' },
+                { id: 32, type: '理解·细节', question: '诗中“剪秋萝”是什么？', options: ['A. 一种花', 'B. 一种草', 'C. 一种树'],
+                    answer: 0, explanation: '剪秋萝是一种秋天开花的植物。' },
+                { id: 33, type: '深度·表达', question: '诗歌每节都以“花牛在草地里”开头，这样写有什么好处？', options: ['A. 显得重复啰嗦',
+                        'B. 强调了花牛的活动地点，结构整齐', 'C. 没有好处'
+                    ], answer: 1, explanation: '每节开头相同，像一首歌的副歌，强调了花牛在草地上的各种活动，结构清晰。' },
+                { id: 34, type: '语文要素', question: '边读边想象，读到“花牛在草地里做梦”时，你觉得花牛会梦见什么？', options: [
+                        'A. 青草和阳光', 'B. 别的花牛', 'C. 以上都有可能'
+                    ], answer: 2, explanation: '花牛可能会梦见任何美好的东西，这正是想象的乐趣。' },
+                { id: 35, type: '拓展·生活', question: '如果让你给这首诗歌配一幅画，你会画些什么？', options: ['A. 花牛和草地',
+                        'B. 白云和太阳', 'C. 以上都会画'
+                    ], answer: 2, explanation: '诗中描写了花牛、草地、白云、太阳等，都可以画进画里。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        // 每种题型至少2道
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                // 补足到12道
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

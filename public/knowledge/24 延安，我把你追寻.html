@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🏔️ 延安，我把你追寻 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c9a87a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5d4a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #c9a87a;
+            font-size: 18px;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #c9a87a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🏔️ 延安，我把你追寻 <small>四年级上册 · 第七单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 延安，我把你追寻</p>
+                        <p><span class="tag">年级</span> 四年级上册 第七单元</p>
+                        <p><span class="tag">作者</span> 祁念曾，中国当代诗人、作家。</p>
+                        <p><span class="tag">文体</span> 现代诗</p>
+                        <p><span class="tag">背景</span> 延安是中国革命的圣地，在抗日战争和解放战争时期是中共中央所在地，孕育了伟大的“延安精神”。这首诗表达了诗人对延安精神的追寻和赞美，号召人们继承和发扬延安精神。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“天下兴亡，匹夫有责。” —— 本单元主题为“家国情怀”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 关注主要人物和事件，学习把握文章的主要内容。</p>
+                        <p><strong>✏️ 习作要素：</strong> 写信，表达自己的情感。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要抓住主要人物和事情来理解文章大意；写作文的时候，要学会用书信来表达自己的感情。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>诗歌原文：</strong></p>
+                        <div style="background:#f5efe8; padding:16px; border-radius:16px; margin:8px 0; font-size:18px; line-height:2; text-align:center; font-family: 'Georgia', serif;">
+                            延安，我把你追寻<br/>
+                            像翩翩归来的燕子，<br/>
+                            在追寻昔日的春光；<br/>
+                            像茁壮成长的小树，<br/>
+                            在追寻雨露和太阳。<br/>
+                            追寻你，延河叮咚的流水，<br/>
+                            追寻你，枣园梨花的清香，<br/>
+                            追寻你，南泥湾开荒的镢头，<br/>
+                            追寻你，杨家岭讲话的会场。<br/>
+                            一排排高楼大厦像雨后春笋，<br/>
+                            一件件家用电器满目琳琅；<br/>
+                            我们永远告别了破旧的茅屋，<br/>
+                            却忘不了延安窑洞温热的土炕。<br/>
+                            航天飞机探索宇宙的奥秘，<br/>
+                            电子计算机奏出美妙的交响；<br/>
+                            我们毫不犹豫丢掉了老牛破车，<br/>
+                            却不能丢宝塔山顶天立地的脊梁。<br/>
+                            延安，你的精神灿烂辉煌！<br/>
+                            如果一旦失去了你啊，<br/>
+                            那就仿佛没有了灵魂，<br/>
+                            怎能向美好的未来展翅飞翔？<br/>
+                            啊！延安，我把你追寻，<br/>
+                            追寻信念，追寻金色的理想；<br/>
+                            追寻温暖，追寻明媚的春光；<br/>
+                            追寻光明，追寻火红的太阳！
+                        </div>
+                        <p><strong>主要内容：</strong> 诗人用深情的笔触，追寻延安的昔日景象和革命传统，表达了对延安精神的赞美和继承延安精神的决心。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一层（第1-2节）</span> 追寻延安：用比喻表达对延安的向往和追寻。<br/>
+                            <span class="tag">第二层（第3-4节）</span> 时代变化：物质生活改善了，但延安精神不能丢。<br/>
+                            <span class="tag">第三层（第5-6节）</span> 精神价值：延安精神是灵魂，必须继承和发扬。</p>
+                        <p><strong>中心思想：</strong> 通过追寻延安的意象，歌颂了延安精神的伟大，号召人们在物质生活改善的同时，不要忘记艰苦奋斗、自力更生的延安精神。</p>
+                        <p><strong>作者情感：</strong> 崇敬、怀念、对延安精神的赞美和传承的决心。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">延 yán <span class="pinyin">延长</span></span>
+                            <span class="word-item">安 ān <span class="pinyin">安定</span></span>
+                            <span class="word-item">昔 xī <span class="pinyin">昔年</span></span>
+                            <span class="word-item">茁 zhuó <span class="pinyin">茁壮</span></span>
+                            <span class="word-item">枣 zǎo <span class="pinyin">枣子</span></span>
+                            <span class="word-item">垦 kěn <span class="pinyin">开垦</span></span>
+                            <span class="word-item">镢 jué <span class="pinyin">镢头</span></span>
+                            <span class="word-item">笋 sǔn <span class="pinyin">竹笋</span></span>
+                            <span class="word-item">煌 huáng <span class="pinyin">辉煌</span></span>
+                            <span class="word-item">魄 pò <span class="pinyin">气魄</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">延安 <span class="pinyin">yán ān</span> 中国革命圣地</span>
+                            <span class="word-item">昔日 <span class="pinyin">xī rì</span> 往日、从前</span>
+                            <span class="word-item">茁壮 <span class="pinyin">zhuó zhuàng</span> 强壮、健壮</span>
+                            <span class="word-item">辉煌 <span class="pinyin">huī huáng</span> 光辉灿烂</span>
+                            <span class="word-item">气魄 <span class="pinyin">qì pò</span> 气概、气势</span>
+                        </div>
+                        <p><strong>🌸 诗意赏析</strong></p>
+                        <div class="sentence-box">“像翩翩归来的燕子，在追寻昔日的春光。” —— 比喻，写出对延安的向往和追寻。</div>
+                        <div class="sentence-box">“一排排高楼大厦像雨后春笋，一件件家用电器满目琳琅。” —— 写出新时代的变化。</div>
+                        <div class="sentence-box">“却不能丢宝塔山顶天立地的脊梁。” —— 比喻延安精神像宝塔山一样挺拔。</div>
+                        <div class="sentence-box">“追寻信念，追寻金色的理想；追寻温暖，追寻明媚的春光；追寻光明，追寻火红的太阳！” —— 排比，表达追寻延安精神的决心。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “翩翩归来”“雨后春笋”“满目琳琅”“顶天立地”“灿烂辉煌”—— 这些词语形象生动，充满诗意和力量。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 诗人在“追寻”什么？为什么说“延安精神”不能丢？
+                            <div class="answer"><span class="label">参考答案：</span>诗人追寻的是延安精神——艰苦奋斗、自力更生、全心全意为人民服务的精神。虽然生活条件改善了，但这种精神是我们民族的宝贵财富，不能丢掉，因为它是我们前进的动力和灵魂。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> “航天飞机探索宇宙的奥秘，电子计算机奏出美妙的交响”与“延安窑洞温热的土炕”形成了什么对比？这样写有什么作用？
+                            <div class="answer"><span class="label">参考答案：</span>形成了现代科技与革命传统的对比。这样写既肯定了今天的进步，又提醒我们不要忘记过去艰苦奋斗的精神，突出了延安精神的永恒价值。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 诗歌用了哪些修辞手法来抒发情感？
+                            <div class="answer"><span class="label">参考答案：</span>用了比喻（如“像翩翩归来的燕子”）、排比（如“追寻你……”）、反复（“追寻”）等修辞手法，增强了诗歌的节奏感和抒情性，让情感表达更强烈。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 在物质丰富的今天，我们还需要“延安精神”吗？为什么？
+                            <div class="answer"><span class="label">参考答案：</span>需要。延安精神的核心是艰苦奋斗、自力更生，这些品质在任何时代都不会过时。在物质丰富的今天，我们更需要这种精神来克服困难、追求进步，把祖国建设得更好。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 在你的生活中，有没有体现“艰苦奋斗”精神的例子？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）我的奶奶小时候家里很穷，但她靠自己的努力学会了缝纫，用一台旧缝纫机养活了全家。她常说：“只要肯吃苦，日子总会好起来。”我觉得这就是延安精神的体现。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 延安精神：延安精神是中国共产党在延安时期形成的伟大精神，核心是坚定正确的政治方向、解放思想实事求是的思想路线、全心全意为人民服务的根本宗旨、自力更生艰苦奋斗的创业精神。</p>
+                        <p>📚 推荐阅读：《延安精神》——了解延安精神的深刻内涵。</p>
+                        <p>🌿 革命圣地延安：延安位于陕西省，是中国革命的圣地。毛泽东等老一辈革命家曾在这里生活战斗了13年，留下了丰富的革命遗产。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“延安”的“延”正确读音是？', options: ['A. yán', 'B. yàn', 'C. yǎng'],
+                    answer: 0, explanation: '“延”读 yán，指延续。' },
+                { id: 2, type: '基础·读音', question: '“昔日”的“昔”正确读音是？', options: ['A. xī', 'B. xí', 'C. xǐ'],
+                    answer: 0, explanation: '“昔”读 xī，指从前、往日。' },
+                { id: 3, type: '基础·读音', question: '“茁壮”的“茁”正确读音是？', options: ['A. zhuó', 'B. zhú', 'C. zhuō'],
+                    answer: 0, explanation: '“茁”读 zhuó，指植物生长旺盛。' },
+                { id: 4, type: '基础·读音', question: '“辉煌”的“煌”正确读音是？', options: ['A. huáng', 'B. huǎng', 'C. huāng'],
+                    answer: 0, explanation: '“煌”读 huáng，指光明、明亮。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“昔日”在诗中的意思是？', options: ['A. 往日、从前', 'B. 今天', 'C. 未来'],
+                    answer: 0, explanation: '“昔日”指往日、从前。' },
+                { id: 6, type: '基础·词语', question: '“茁壮”在诗中的意思是？', options: ['A. 强壮、健壮', 'B. 弱小', 'C. 懒惰'],
+                    answer: 0, explanation: '“茁壮”指植物或人成长得健康强壮。' },
+                { id: 7, type: '基础·词语', question: '“辉煌”在诗中的意思是？', options: ['A. 光辉灿烂', 'B. 暗淡', 'C. 普通'],
+                    answer: 0, explanation: '“辉煌”指光辉灿烂。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '诗中把追寻延安比作什么？', options: ['A. 归来的燕子', 'B. 飞翔的鸟儿', 'C. 游动的鱼'],
+                    answer: 0, explanation: '“像翩翩归来的燕子，在追寻昔日的春光。”' },
+                { id: 9, type: '理解·细节', question: '诗中提到延安的哪些地方？', options: ['A. 延河、枣园、南泥湾、杨家岭', 'B. 宝塔山、延河',
+                        'C. 只有枣园'
+                    ], answer: 0, explanation: '诗中提到了延河、枣园、南泥湾、杨家岭。' },
+                { id: 10, type: '理解·细节', question: '诗中说“不能丢”的是什么？', options: ['A. 延安窑洞的土炕', 'B. 宝塔山顶天立地的脊梁', 'C. 老牛破车'],
+                    answer: 1, explanation: '“却不能丢宝塔山顶天立地的脊梁。”' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '诗人为什么说不能丢“宝塔山顶天立地的脊梁”？', options: ['A. 因为宝塔山很高', 'B. 因为宝塔山象征延安精神',
+                        'C. 因为宝塔山很漂亮'
+                    ], answer: 1, explanation: '宝塔山是延安的象征，“顶天立地的脊梁”比喻延安精神。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“一排排高楼大厦像雨后春笋”用了什么修辞？', options: ['A. 比喻', 'B. 拟人', 'C. 夸张'],
+                    answer: 0, explanation: '把高楼大厦比作雨后春笋，是比喻。' },
+                { id: 13, type: '深度·表达', question: '诗中多次使用“追寻”一词，有什么作用？', options: ['A. 表达对延安的向往', 'B. 增强诗歌的节奏感',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '“追寻”既表达向往，也增强了节奏感。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '这首诗告诉我们什么道理？', options: ['A. 要记住历史', 'B. 要继承延安精神', 'C. 以上都是'],
+                    answer: 2, explanation: '诗歌告诉我们要记住历史，继承延安精神。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '本单元学习的阅读方法是？', options: ['A. 关注主要人物和事件', 'B. 快速阅读', 'C. 精读句子'],
+                    answer: 0, explanation: '本单元要关注主要人物和事件来把握内容。' },
+                { id: 16, type: '语文要素', question: '学习把握文章主要内容，以下哪个做法最能体现？', options: ['A. 只记住标题', 'B. 关注主要人物和事件',
+                        'C. 只读开头'
+                    ], answer: 1, explanation: '关注主要人物和事件是把握主要内容的关键。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道哪些革命圣地？', options: ['A. 井冈山', 'B. 西柏坡', 'C. 以上都是'],
+                    answer: 2, explanation: '井冈山、西柏坡都是革命圣地。' },
+                { id: 18, type: '拓展·生活', question: '你认为“延安精神”在今天还有意义吗？', options: ['A. 有意义', 'B. 没有意义', 'C. 不确定'],
+                    answer: 0, explanation: '延安精神在今天仍然有重要意义。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“气魄”的近义词是？', options: ['A. 气势', 'B. 胆小', 'C. 懦弱'],
+                    answer: 0, explanation: '“气魄”指气概，近义词是“气势”。' },
+                { id: 20, type: '理解·细节', question: '诗中“我们永远告别了破旧的茅屋”说明什么？', options: ['A. 生活变好了', 'B. 生活变差了',
+                        'C. 没有变化'
+                    ], answer: 0, explanation: '说明人民生活水平提高了。' },
+                { id: 21, type: '深度·表达', question: '“航天飞机探索宇宙的奥秘”和“电子计算机奏出美妙的交响”象征什么？', options: ['A. 科技的发展',
+                        'B. 时代的进步', 'C. 以上都是'
+                    ], answer: 2, explanation: '象征着科技的发展和时代的进步。' },
+                { id: 22, type: '语文要素', question: '这首诗的主要“人物”是什么？', options: ['A. 诗人', 'B. 延安', 'C. 延安精神'],
+                    answer: 2, explanation: '诗歌主要歌颂的是延安精神。' },
+                { id: 23, type: '拓展·生活', question: '你从“延安精神”中得到了什么启发？', options: ['A. 要艰苦奋斗', 'B. 要自力更生', 'C. 以上都是'],
+                    answer: 2, explanation: '延安精神包含了艰苦奋斗和自力更生。' },
+                { id: 24, type: '基础·读音', question: '“延安”的“安”正确读音是？', options: ['A. ān', 'B. àn', 'C. ēn'],
+                    answer: 0, explanation: '“安”读 ān，指安定。' },
+                { id: 25, type: '理解·细节', question: '诗中“枣园梨花的清香”和“南泥湾开荒的镢头”分别代表什么？', options: ['A. 和平与战争',
+                        'B. 革命生活的美好与艰苦奋斗', 'C. 快乐与悲伤'
+                    ], answer: 1, explanation: '梨花象征美好，镢头象征艰苦奋斗。' },
+                { id: 26, type: '深度·批判', question: '你认为我们应该怎样继承延安精神？', options: ['A. 学习和传承', 'B. 在生活中践行', 'C. 以上都是'],
+                    answer: 2, explanation: '既要学习传承，也要在生活中践行。' },
+                { id: 27, type: '语文要素', question: '这首诗的主要“事件”是什么？', options: ['A. 诗人追寻延安', 'B. 延安的历史', 'C. 延安的变化'],
+                    answer: 0, explanation: '主要事件是诗人追寻延安。' },
+                { id: 28, type: '拓展·生活', question: '你从“追寻”中体会到了什么？', options: ['A. 对理想的追求', 'B. 对信念的坚守', 'C. 以上都是'],
+                    answer: 2, explanation: '“追寻”体现了对理想和信念的追求。' },
+                { id: 29, type: '基础·词语', question: '“辉煌”的反义词是？', options: ['A. 暗淡', 'B. 灿烂', 'C. 光明'],
+                    answer: 0, explanation: '“辉煌”指光彩夺目，反义词是“暗淡”。' },
+                { id: 30, type: '理解·推断', question: '诗人为什么“追寻”延安？', options: ['A. 因为延安很美丽', 'B. 因为延安精神值得传承', 'C. 因为延安是家乡'],
+                    answer: 1, explanation: '诗人追寻的是延安精神。' },
+                { id: 31, type: '深度·表达', question: '“追寻信念，追寻金色的理想”中的“金色的理想”象征什么？', options: ['A. 美好的未来', 'B. 金色的阳光',
+                        'C. 财富'
+                    ], answer: 0, explanation: '“金色的理想”象征美好的未来。' },
+                { id: 32, type: '语文要素', question: '要把握这首诗的主要内容，我们可以关注什么？', options: ['A. 诗人追寻的是什么', 'B. 延安精神是什么',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '关注追寻的对象和精神内涵。' },
+                { id: 33, type: '拓展·生活', question: '你还知道哪些关于“精神传承”的故事？', options: ['A. 长征精神', 'B. 雷锋精神',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '长征精神和雷锋精神都是需要传承的。' },
+                { id: 34, type: '理解·细节', question: '诗中“宝塔山”象征着什么？', options: ['A. 延安的风景', 'B. 延安精神', 'C. 延安的历史'],
+                    answer: 1, explanation: '宝塔山是延安的象征，代表延安精神。' },
+                { id: 35, type: '深度·批判', question: '你觉得延安精神和今天的时代精神有什么联系？', options: ['A. 延安精神是今天精神的基础',
+                        'B. 延安精神已经过时了', 'C. 没有联系'
+                    ], answer: 0, explanation: '延安精神是今天许多优秀精神的基础。' },
+                { id: 36, type: '语文要素', question: '把握诗歌内容时，我们可以抓住什么？', options: ['A. 关键词语', 'B. 主要意象', 'C. 以上都是'],
+                    answer: 2, explanation: '可以抓住关键词语和主要意象。' },
+                { id: 37, type: '基础·读音', question: '“魄力”的“魄”正确读音是？', options: ['A. pò', 'B. pó', 'C. pō'],
+                    answer: 0, explanation: '“魄”读 pò，指气魄。' },
+                { id: 38, type: '理解·细节', question: '诗歌最后一段用了一连串的“追寻”表达了什么？', options: ['A. 坚定的决心', 'B. 对未来的期待',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '表达了坚定的决心和对未来的期待。' },
+                { id: 39, type: '深度·表达', question: '“如果一旦失去了你啊，那就仿佛没有了灵魂”中的“灵魂”比喻什么？', options: ['A. 生命',
+                        'B. 精神的支柱', 'C. 身体的器官'
+                    ], answer: 1, explanation: '“灵魂”比喻延安精神是精神支柱。' },
+                { id: 40, type: '拓展·生活', question: '如果让你写一篇关于“传承”的作文，你会怎么写？', options: ['A. 写一种精神的传承',
+                        'B. 写一个传承精神的故事', 'C. 以上都可以'
+                    ], answer: 2, explanation: '关于“传承”可以写精神，也可以写故事。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

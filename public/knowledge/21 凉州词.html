@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🍷 凉州词 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c9a87a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5d4a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #c9a87a;
+            font-size: 18px;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #c9a87a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🍷 凉州词 <small>四年级上册 · 第七单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 凉州词</p>
+                        <p><span class="tag">年级</span> 四年级上册 第七单元</p>
+                        <p><span class="tag">作者</span> 王翰（687—726），唐代著名边塞诗人，生卒年不详，其诗以边塞诗著称，风格豪放悲壮。</p>
+                        <p><span class="tag">文体</span> 七言绝句 · 边塞诗</p>
+                        <p><span class="tag">背景</span> 凉州词是唐代流行的曲调名，诗人们常用它来写边塞生活。这首诗描写了将士们在边塞饮酒作乐的场景，既有豪迈的气概，又暗含着战争的残酷和将士们悲壮的心境。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“天下兴亡，匹夫有责。” —— 本单元主题为“家国情怀”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 关注主要人物和事件，学习把握文章的主要内容。</p>
+                        <p><strong>✏️ 习作要素：</strong> 写信，表达自己的情感。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要抓住主要人物和事情来理解文章大意；写作文的时候，要学会用书信来表达自己的感情。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>古诗原文：</strong></p>
+                        <div style="background:#f5efe8; padding:16px; border-radius:16px; margin:8px 0; font-size:20px; line-height:2; text-align:center; font-family: 'Georgia', serif;">
+                            凉州词<br/>
+                            [唐] 王翰<br/>
+                            葡萄美酒夜光杯，<br/>
+                            欲饮琵琶马上催。<br/>
+                            醉卧沙场君莫笑，<br/>
+                            古来征战几人回？
+                        </div>
+                        <p><strong>主要内容：</strong> 诗人描写了边塞将士们畅饮美酒的场景，正当他们要喝酒时，琵琶声响起催促他们出征。诗人感叹：即使醉倒在战场上也不要笑，自古以来出征的人有几个能活着回来？</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">前两句（写景叙事）</span> 描写边塞宴饮的场景：美酒、酒杯、琵琶声催促出征。<br/>
+                            <span class="tag">后两句（抒情议论）</span> 表达将士们悲壮的心情：醉卧沙场不足为笑，因为出征者很少能生还。</p>
+                        <p><strong>中心思想：</strong> 通过描写边塞将士宴饮的场景和出征前的悲壮心情，表现了将士们视死如归的豪迈气概，同时也反映了战争残酷、人生无常的深沉感慨。</p>
+                        <p><strong>作者情感：</strong> 豪迈中带有悲壮，既有对将士英勇的赞美，也有对战争残酷的无奈。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">词 cí <span class="pinyin">词语</span></span>
+                            <span class="word-item">葡 pú <span class="pinyin">葡萄</span></span>
+                            <span class="word-item">萄 táo <span class="pinyin">葡萄</span></span>
+                            <span class="word-item">美 měi <span class="pinyin">美丽</span></span>
+                            <span class="word-item">酒 jiǔ <span class="pinyin">酒杯</span></span>
+                            <span class="word-item">杯 bēi <span class="pinyin">水杯</span></span>
+                            <span class="word-item">饮 yǐn <span class="pinyin">饮料</span></span>
+                            <span class="word-item">琵 pá <span class="pinyin">琵琶</span></span>
+                            <span class="word-item">琶 pá <span class="pinyin">琵琶</span></span>
+                            <span class="word-item">催 cuī <span class="pinyin">催促</span></span>
+                            <span class="word-item">卧 wò <span class="pinyin">卧倒</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">夜光杯 <span class="pinyin">yè guāng bēi</span> 用美玉制成的酒杯</span>
+                            <span class="word-item">琵琶 <span class="pinyin">pí pá</span> 一种乐器</span>
+                            <span class="word-item">沙场 <span class="pinyin">shā chǎng</span> 战场</span>
+                            <span class="word-item">征战 <span class="pinyin">zhēng zhàn</span> 出征作战</span>
+                            <span class="word-item">催 <span class="pinyin">cuī</span> 催促</span>
+                        </div>
+                        <p><strong>🌸 诗意赏析</strong></p>
+                        <div class="sentence-box">“葡萄美酒夜光杯”—— 写出边塞将士们饮用的美酒和精美的酒杯，画面华丽。</div>
+                        <div class="sentence-box">“欲饮琵琶马上催”—— 正要饮酒时，琵琶声响起，催促将士们出征，写出战争的紧迫。</div>
+                        <div class="sentence-box">“醉卧沙场君莫笑”—— 即使醉倒在战场上也不要笑话我，写出将士们视死如归的豪迈。</div>
+                        <div class="sentence-box">“古来征战几人回？”—— 自古以来出征的人有几个能回来？写出战争的残酷和悲壮。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “葡萄美酒”“夜光杯”“琵琶”“沙场”“古来征战”—— 这些词语既有边塞的豪迈，又有历史的悲凉。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 诗中描写了哪些事物？营造了怎样的氛围？
+                            <div class="answer"><span class="label">参考答案：</span>描写了葡萄美酒、夜光杯、琵琶、沙场等事物。前两句营造了豪迈、欢快的宴饮氛围，后两句转向悲壮、沉重的战争氛围，形成鲜明对比。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> “欲饮琵琶马上催”中的“催”字有什么作用？
+                            <div class="answer"><span class="label">参考答案：</span>“催”字写出了战争的紧迫——将士们还没来得及喝完酒，就被催促出征。这个字让宴饮的欢乐与出征的紧张形成了对比，突出了边塞生活的特殊性。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> “醉卧沙场君莫笑”表达了将士们怎样的心态？
+                            <div class="answer"><span class="label">参考答案：</span>表达了将士们视死如归的豪迈心态。他们知道出征可能回不来，所以宁愿醉倒在战场上，也不愿表现出恐惧。这是一种悲壮中的豪迈。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> “古来征战几人回？”这句话引发了怎样的思考？你从中体会到了什么？
+                            <div class="answer"><span class="label">参考答案：</span>这句话让人思考战争的残酷和生命的无常。我们体会到将士们为了保家卫国，不惜付出生命的代价，他们的英勇和牺牲精神令人敬佩，同时也让人感叹和平的珍贵。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 我们今天能过上和平的生活，离不开先辈们的付出。你想对他们说些什么？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）我想对先辈们说：谢谢你们的英勇和牺牲！因为你们用鲜血和生命换来了今天的和平与幸福。我们一定好好学习，把祖国建设得更强大，不辜负你们的期望。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 王翰与边塞诗：王翰是唐代著名的边塞诗人，他的诗作虽然留存不多，但《凉州词》以其豪放悲壮的风格成为千古名篇。</p>
+                        <p>📚 推荐阅读：王翰《凉州词二首·其二》——感受更多边塞诗的魅力。</p>
+                        <p>🌿 “葡萄美酒”的文化：葡萄在汉代从西域传入中国，唐代时葡萄酒已成为人们喜爱的饮品，边塞诗中常以美酒来表现将士们的豪迈情怀。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“凉州词”的“词”正确读音是？', options: ['A. cí', 'B. cǐ', 'C. chí'],
+                    answer: 0, explanation: '“词”读 cí，指一种诗歌体裁。' },
+                { id: 2, type: '基础·读音', question: '“琵琶”的“琶”正确读音是？', options: ['A. pá', 'B. pā', 'C. bā'],
+                    answer: 0, explanation: '“琶”读 pá，与“琵”组成“琵琶”。' },
+                { id: 3, type: '基础·读音', question: '“催促”的“催”正确读音是？', options: ['A. cuī', 'B. chuī', 'C. cuì'],
+                    answer: 0, explanation: '“催”读 cuī，指叫人赶快行动。' },
+                { id: 4, type: '基础·读音', question: '“沙场”的“场”正确读音是？', options: ['A. chǎng', 'B. cháng', 'C. chàng'],
+                    answer: 0, explanation: '“场”读 chǎng，指场所、地方。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“夜光杯”在诗中指什么？', options: ['A. 普通的杯子', 'B. 用美玉制成的酒杯', 'C. 会发光的杯子'],
+                    answer: 1, explanation: '“夜光杯”指用美玉制成的精致酒杯。' },
+                { id: 6, type: '基础·词语', question: '“沙场”在诗中的意思是？', options: ['A. 沙漠', 'B. 战场', 'C. 游乐场'],
+                    answer: 1, explanation: '“沙场”指战场。' },
+                { id: 7, type: '基础·词语', question: '“征战”在诗中的意思是？', options: ['A. 出征作战', 'B. 旅游', 'C. 打猎'],
+                    answer: 0, explanation: '“征战”指出征作战。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '诗中提到了什么乐器？', options: ['A. 古筝', 'B. 琵琶', 'C. 二胡'],
+                    answer: 1, explanation: '“欲饮琵琶马上催”提到了琵琶。' },
+                { id: 9, type: '理解·细节', question: '“醉卧沙场君莫笑”中的“君”指的是谁？', options: ['A. 皇帝', 'B. 读者或朋友', 'C. 敌人'],
+                    answer: 1, explanation: '“君”是对读者的称呼，相当于“你”。' },
+                { id: 10, type: '理解·细节', question: '“古来征战几人回？”表达了什么？', options: ['A. 战争的残酷', 'B. 将士的英勇', 'C. 以上都是'],
+                    answer: 2, explanation: '既写了战争的残酷，也写了将士的英勇。' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '将士们为什么要“醉卧沙场”？', options: ['A. 因为酒太好喝了', 'B. 因为知道出征可能回不来，想用醉来面对',
+                        'C. 因为沙场太舒服了'
+                    ], answer: 1, explanation: '将士们用酒来壮胆，用醉来面对可能的牺牲。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“葡萄美酒夜光杯”用了什么描写手法？', options: ['A. 视觉描写', 'B. 听觉描写', 'C. 嗅觉描写'],
+                    answer: 0, explanation: '这句从视觉上描写了美酒和酒杯，画面华丽。' },
+                { id: 13, type: '深度·表达', question: '“欲饮琵琶马上催”中“催”字的作用是什么？', options: ['A. 写出战争的紧迫', 'B. 写出音乐的美妙',
+                        'C. 写出将士的快乐'
+                    ], answer: 0, explanation: '“催”字写出了出征的紧迫，与饮酒的欢快形成对比。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '这首诗表现了将士们怎样的精神？', options: ['A. 视死如归的豪迈', 'B. 贪图享乐', 'C. 胆小怕事'],
+                    answer: 0, explanation: '将士们明知出征可能回不来，仍豪迈饮酒，视死如归。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '本单元学习的阅读方法是？', options: ['A. 关注主要人物和事件', 'B. 快速阅读', 'C. 精读句子'],
+                    answer: 0, explanation: '本单元要关注主要人物和事件来把握内容。' },
+                { id: 16, type: '语文要素', question: '学习把握文章主要内容，以下哪个做法最能体现？', options: ['A. 只记住标题', 'B. 关注主要人物和事件',
+                        'C. 只读开头'
+                    ], answer: 1, explanation: '关注主要人物和事件是把握主要内容的关键。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道哪些边塞诗？', options: ['A. 王昌龄《出塞》', 'B. 王之涣《凉州词》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '王昌龄和王之涣都写过著名的边塞诗。' },
+                { id: 18, type: '拓展·生活', question: '你觉得和平的生活和边塞将士的生活有什么不同？', options: ['A. 和平生活安稳，边塞生活危险',
+                        'B. 和平生活幸福，边塞生活艰苦', 'C. 以上都是'
+                    ], answer: 2, explanation: '和平与边塞的生活有着巨大的不同。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“夜光杯”中的“夜光”说明了什么？', options: ['A. 杯子会发光', 'B. 杯子很珍贵',
+                        'C. 杯子是夜光的'
+                    ], answer: 1, explanation: '“夜光”形容杯子精美珍贵。' },
+                { id: 20, type: '理解·细节', question: '“欲饮琵琶马上催”中“欲饮”说明什么？', options: ['A. 将士们不想喝酒', 'B. 将士们正要喝酒',
+                        'C. 将士们已经喝醉了'
+                    ], answer: 1, explanation: '“欲饮”是正要喝的意思。' },
+                { id: 21, type: '深度·表达', question: '“醉卧沙场君莫笑”中的“莫笑”表达了什么？', options: ['A. 将士们怕被人笑话', 'B. 将士们坦然面对生死',
+                        'C. 将士们很骄傲'
+                    ], answer: 1, explanation: '“莫笑”表达了将士们对生死的坦然。' },
+                { id: 22, type: '语文要素', question: '这首诗的主要人物是谁？', options: ['A. 王翰', 'B. 边关将士', 'C. 琵琶演奏者'],
+                    answer: 1, explanation: '诗中的主要人物是边关的将士们。' },
+                { id: 23, type: '拓展·生活', question: '你从“古来征战几人回”中感受到了什么？', options: ['A. 战争的残酷', 'B. 将士的英勇', 'C. 以上都是'],
+                    answer: 2, explanation: '这句话让人感受到战争的残酷和将士的英勇。' },
+                { id: 24, type: '基础·读音', question: '“卧倒”的“卧”正确读音是？', options: ['A. wò', 'B. wō', 'C. wǒ'],
+                    answer: 0, explanation: '“卧”读 wò，指躺下。' },
+                { id: 25, type: '理解·细节', question: '诗中将士们喝的是什么酒？', options: ['A. 白酒', 'B. 葡萄酒', 'C. 米酒'],
+                    answer: 1, explanation: '“葡萄美酒”指葡萄酒。' },
+                { id: 26, type: '深度·批判', question: '你觉得“醉卧沙场”是勇敢还是逃避？为什么？', options: ['A. 勇敢，用醉来面对生死', 'B. 逃避，喝酒逃避现实',
+                        'C. 不知道'
+                    ], answer: 0, explanation: '将士们明知生死未卜，仍豪迈饮酒，是勇敢的表现。' },
+                { id: 27, type: '语文要素', question: '这首诗的主要事件是什么？', options: ['A. 边关将士宴饮', 'B. 将士出征', 'C. 以上都是'],
+                    answer: 2, explanation: '诗中写了宴饮和即将出征两件事。' },
+                { id: 28, type: '拓展·生活', question: '你从这首诗中体会到了什么？', options: ['A. 边塞生活的豪迈', 'B. 战争的悲壮', 'C. 以上都是'],
+                    answer: 2, explanation: '这首诗既有豪迈又有悲壮。' },
+                { id: 29, type: '基础·词语', question: '“催促”的近义词是？', options: ['A. 督促', 'B. 放任', 'C. 等待'],
+                    answer: 0, explanation: '“催促”指叫人赶快行动，近义词是“督促”。' },
+                { id: 30, type: '理解·推断', question: '“古来征战几人回？”中的“几人”说明了什么？', options: ['A. 回来的人很少', 'B. 回来的人很多',
+                        'C. 不知道'
+                    ], answer: 0, explanation: '“几人”说明能回来的人很少。' },
+                { id: 31, type: '深度·表达', question: '“葡萄美酒夜光杯”中“美酒”和“夜光杯”的描写有什么作用？', options: ['A. 写出边塞生活的奢华',
+                        'B. 与后面的悲壮形成对比', 'C. 以上都是'
+                    ], answer: 2, explanation: '前面写得越美，后面的悲壮就越突出。' },
+                { id: 32, type: '语文要素', question: '要把握这首诗的主要内容，我们可以关注什么？', options: ['A. 边塞的景象', 'B. 将士的命运和心情',
+                        'C. 作者是谁'
+                    ], answer: 1, explanation: '关注将士的命运和心情。' },
+                { id: 33, type: '拓展·生活', question: '你还知道哪些描写战争的诗？', options: ['A. 《从军行》', 'B. 《出塞》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '《从军行》《出塞》都是描写战争的边塞诗。' },
+                { id: 34, type: '理解·细节', question: '“欲饮琵琶马上催”中“马上”是什么意思？', options: ['A. 立刻', 'B. 在马背上', 'C. 马上面'],
+                    answer: 1, explanation: '“马上”指在马背上。' },
+                { id: 35, type: '深度·批判', question: '你觉得“醉卧沙场君莫笑”和“古来征战几人回”之间有什么关系？', options: ['A. 没有关系',
+                        'B. 前者写态度，后者写原因', 'C. 都是写战争'
+                    ], answer: 1, explanation: '前者写将士们的态度，后者写这种态度的原因。' },
+                { id: 36, type: '语文要素', question: '把握诗歌内容时，我们可以抓住什么？', options: ['A. 关键词语', 'B. 主要人物和事件', 'C. 以上都是'],
+                    answer: 2, explanation: '可以抓住关键词语和主要人物事件。' },
+                { id: 37, type: '基础·读音', question: '“琵琶”的“琵”正确读音是？', options: ['A. pí', 'B. bí', 'C. pǐ'],
+                    answer: 0, explanation: '“琵”读 pí，与“琶”组成“琵琶”。' },
+                { id: 38, type: '理解·细节', question: '“醉卧沙场君莫笑”中的“沙场”指的是什么？', options: ['A. 沙地', 'B. 战场', 'C. 沙漠'],
+                    answer: 1, explanation: '“沙场”指战场。' },
+                { id: 39, type: '深度·表达', question: '“古来征战几人回？”中的“几”是什么语气？', options: ['A. 疑问', 'B. 感叹', 'C. 陈述'],
+                    answer: 0, explanation: '“几”在这里是疑问语气，表达对战争残酷的感叹。' },
+                { id: 40, type: '拓展·生活', question: '如果让你写一篇关于“和平”的作文，你会怎么写？', options: ['A. 写战争的伤害和和平的美好',
+                        'B. 写自己的感受', 'C. 以上都可以'
+                    ], answer: 2, explanation: '关于“和平”可以写战争和和平的对比。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

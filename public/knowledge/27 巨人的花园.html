@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🏰 27 巨人的花园 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fdf2f8;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            border: 1px solid #fbcfe8;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #db2777;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #be185d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #fdf2f8;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #f9a8d4;
+            color: #db2777;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #fffcfd;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #fbcfe8;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #db2777;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #be185d;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #fbcfe8;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #831843;
+        }
+
+        .highlight-box {
+            background: #fdf2f8;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.8;
+            border: 1px solid #f9a8d4;
+            margin: 10px 0;
+            color: #be185d;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #db2777;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #fffcfd;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #fdf2f8;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #831843;
+            border-left: 3px solid #db2777;
+        }
+
+        .btn-primary {
+            background: #fbcfe8;
+            border: 1px solid #f9a8d4;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #831843;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #db2777;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🏰 27 巨人的花园
+                <small>四年级下册 · 第八单元 · 第27课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📌 课文概述</div>
+                    <div class="module-content">
+                        <p><span class="tag">作者</span> 奥斯卡·王尔德，19世纪英国著名的戏剧家、诗人、童话家。</p>
+                        <p><span class="tag">题材</span> 经典奇幻童话故事。</p>
+                        <p><span class="tag">主要内容</span> 巨人的花园原本非常漂亮，孩子们经常去玩。当巨人旅行回来后，因为自私而赶走了孩子们，并在花园周围修筑高墙。结果，他的花园里就再也没有春天了，常年都是冰雪。直到一天，孩子们偷偷从墙洞钻进来，花园立刻桃花盛开，巨人也深受感动，推倒围墙，学会了分享，重新收获了快乐和幸福。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">✨ 童话里的深刻寓意</div>
+                    <div class="module-content">
+                        <div class="highlight-box">
+                            把爱分享给别人，自己才能得到真正的快乐和温暖！
+                        </div>
+                        <p><strong>【深层哲理】：</strong>花园里的春天和冬天的对比，是巨人冷酷自私和慷慨博爱的外在体现。高墙阻挡的不仅是孩子，也是春天和生机。只有推倒心灵的围墙，迎入阳光和爱，生命之花才能永不凋谢。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 重点生词注解</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>洋溢：</strong> 充满、饱含（例如：欢声笑语）。</p>
+                        <p>🔹 <strong>喧闹：</strong> 声音大而杂乱，非常热闹。</p>
+                        <p>🔹 <strong>冷酷：</strong> 冷淡苛刻，没有同情心和人情味。</p>
+                        <p>🔹 <strong>凋谢：</strong> 草木花叶脱落、枯萎。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度探究（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 为什么巨人的花园里会一直过着寒冬，没有春天？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                因为巨人非常自私、冷酷。他旅行回来，粗暴地赶走了在花园里快乐嬉戏的孩子们，并在花园周围筑起了高高的围墙。没有了孩子们，代表温暖、快乐和生机的春天（鲜花、小鸟）也拒绝进入他的花园。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 那个神秘的小男孩对巨人起到了什么关键的启迪作用？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                那个小男孩因为个子小，没法爬上被冰雪覆盖的桃树，只能在树下哭泣。巨人看到后动了恻隐之心，帮他抱上了树梢。小男孩伸出双臂搂住巨人的脖子，亲吻了巨人。这一吻彻底融化了巨人冰冷的心，让他醒悟到自己的自私，推倒了围墙。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #db2777;">🎮 巨人花园智慧探索</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '《巨人的花园》是哪位著名的世界童话大师的经典作品？',
+                options: ['A. 安徒生', 'B. 奥斯卡·王尔德', 'C. 格林兄弟', 'D. 新美南吉'],
+                answer: 1,
+                explanation: '《巨人的花园》由19世纪英国杰出的戏剧家和童话家奥斯卡·王尔德创作。'
+            },
+            {
+                question: '巨人是在什么情况下，突然醒悟到是由于自己的冷酷导致花园里没有春天的？',
+                options: ['A. 他看到树上结满了巨大的苹果', 'B. 他被大风刮倒了', 'C. 他从窗子往外看，发现孩子们从墙洞里爬了进来，他们所到之处桃花盛开、绿草如茵', 'D. 旅行的朋友告诉了他'],
+                answer: 2,
+                explanation: '巨人从窗外看到孩子们带来了春意，明白孩子们才是春天的真正主宰。'
+            },
+            {
+                question: '故事的开始，巨人旅行回来为了阻挡孩子们，在花园周围建造了什么？',
+                options: ['A. 宽敞的护城河', 'B. 高高的围墙，并挂上“禁止入内”的告示牌', 'C. 密布的尖锐铁丝网', 'D. 漂亮的花房玻璃隔断'],
+                answer: 1,
+                explanation: '巨人因为极度自私，在花园周围修筑了高墙，挂上了告示牌，以此来独占花园。'
+            },
+            {
+                question: '在明白了爱的意义之后，巨人最终做出了什么决定？',
+                options: ['A. 把花园卖给别人', 'B. 拆毁高墙，把花园永远对孩子们开放', 'C. 搬到别的城市生活', 'D. 把墙筑得更高，只放一两个孩子进来'],
+                answer: 1,
+                explanation: '巨人推倒了围墙，宣告花园现在是大家的了。此后他经常同孩子们一起在花园里尽情玩耍。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">太棒了！你已成功在巨人花园中找到了春天的秘密，把幸福分享给所有人吧！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

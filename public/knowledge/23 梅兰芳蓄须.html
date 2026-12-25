@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🎭 梅兰芳蓄须 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c9a87a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5d4a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #c9a87a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🎭 梅兰芳蓄须 <small>四年级上册 · 第七单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 梅兰芳蓄须</p>
+                        <p><span class="tag">年级</span> 四年级上册 第七单元</p>
+                        <p><span class="tag">作者</span> 本文是根据历史资料编写的。</p>
+                        <p><span class="tag">文体</span> 叙事散文 · 人物故事</p>
+                        <p><span class="tag">背景</span> 课文讲述了著名京剧表演艺术家梅兰芳在抗日战争时期，为了不为日本人演出，蓄须明志、拒绝登台的爱国故事。梅兰芳以高超的艺术和坚定的气节，成为中国人引以为傲的文化符号。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“天下兴亡，匹夫有责。” —— 本单元主题为“家国情怀”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 关注主要人物和事件，学习把握文章的主要内容。</p>
+                        <p><strong>✏️ 习作要素：</strong> 写信，表达自己的情感。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要抓住主要人物和事情来理解文章大意；写作文的时候，要学会用书信来表达自己的感情。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 课文讲述了抗日战争时期，梅兰芳为了拒绝给日本人演出，蓄须明志、不再登台，并想方设法躲避日本人的纠缠，展现了梅兰芳高尚的民族气节和爱国精神。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1段）</span> 起因：日本占领上海，梅兰芳拒绝为日本人演出。<br/>
+                            <span class="tag">第二部分（第2-4段）</span> 经过：梅兰芳蓄须明志，想方设法躲避日本人。<br/>
+                            <span class="tag">第三部分（第5-6段）</span> 结果：梅兰芳坚持不为日本人演出，直到抗战胜利。</p>
+                        <p><strong>中心思想：</strong> 通过梅兰芳蓄须明志、拒绝为侵略者演出的故事，表现了梅兰芳高尚的民族气节和强烈的爱国精神，告诉我们无论在什么时候，都要有骨气、有气节。</p>
+                        <p><strong>作者情感：</strong> 敬佩、赞美、对梅兰芳气节的崇敬。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">蓄 xù <span class="pinyin">积蓄</span></span>
+                            <span class="word-item">须 xū <span class="pinyin">必须</span></span>
+                            <span class="word-item">迫 pò <span class="pinyin">迫害</span></span>
+                            <span class="word-item">纠 jiū <span class="pinyin">纠正</span></span>
+                            <span class="word-item">缠 chán <span class="pinyin">缠住</span></span>
+                            <span class="word-item">拒 jù <span class="pinyin">拒绝</span></span>
+                            <span class="word-item">签 qiān <span class="pinyin">签名</span></span>
+                            <span class="word-item">订 dìng <span class="pinyin">订正</span></span>
+                            <span class="word-item">宁 nìng <span class="pinyin">宁愿</span></span>
+                            <span class="word-item">亡 wáng <span class="pinyin">死亡</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">蓄须 <span class="pinyin">xù xū</span> 留胡须</span>
+                            <span class="word-item">逼迫 <span class="pinyin">bī pò</span> 用压力迫使</span>
+                            <span class="word-item">纠缠 <span class="pinyin">jiū chán</span> 搅扰、麻烦</span>
+                            <span class="word-item">宁可 <span class="pinyin">nìng kě</span> 宁愿、情愿</span>
+                            <span class="word-item">气节 <span class="pinyin">qì jié</span> 坚持正义的品质</span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“梅兰芳蓄须明志，表示对日本帝国主义的抗议，不给侵略者演戏。” —— 点明梅兰芳蓄须的原因和意义。</div>
+                        <div class="sentence-box">“他宁可卖房度日，也决不在日本侵略者的刺刀下登台演出。” —— 写出梅兰芳的坚定气节。</div>
+                        <div class="sentence-box">“梅兰芳回到上海，继续他的艺术生涯。” —— 写出抗战胜利后的新开始。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “蓄须明志”“气节”“宁可”“纠缠”“逼迫”—— 这些词语生动地写出了梅兰芳的爱国精神和坚定态度。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 梅兰芳为什么要蓄须？他蓄须意味着什么？
+                            <div class="answer"><span class="label">参考答案：</span>梅兰芳蓄须是为了拒绝给日本人演出。京剧演员通常不留胡须，蓄须意味着他暂时告别舞台，不能再演戏。他用这种方式表达对日本侵略者的抗议和对祖国的忠诚。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> 梅兰芳为了拒绝演出，用了哪些方法？从中可以看出他怎样的品质？
+                            <div class="answer"><span class="label">参考答案：</span>①蓄须明志，不再登台；②假装生病，躲避日本人；③避居香港，远离日本势力范围。这些方法体现了他坚定的爱国信念和不屈的民族气节。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 课文是怎样写出梅兰芳的爱国精神的？
+                            <div class="answer"><span class="label">参考答案：</span>通过具体事例来写：①蓄须明志；②宁可卖房也不演出；③多次躲避日本人的逼迫。这些事例让读者真切感受到梅兰芳的坚定气节。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 梅兰芳为了拒绝演出，放弃了自己热爱的艺术，你觉得这样做值得吗？为什么？
+                            <div class="answer"><span class="label">参考答案：</span>值得。因为艺术可以再发展，但气节一旦失去就无法挽回。梅兰芳用暂时的放弃，维护了民族尊严和个人气节，这种精神比一场演出更珍贵。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 在生活中，你遇到过需要“坚守原则”的情况吗？你是怎样做的？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）有一次考试，旁边的同学想抄我的答案，我虽然犹豫了一下，但还是坚持了自己的原则，没有给他看。我觉得做人要诚实守信，不能因为朋友关系就违背原则。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 梅兰芳的艺术成就：梅兰芳（1894—1961），中国京剧表演艺术大师，梅派艺术创始人。他一生致力于京剧艺术的创新和发展，将京剧推向世界，被誉为“京剧大师”。</p>
+                        <p>📚 推荐阅读：《梅兰芳传》——了解梅兰芳的艺术人生和爱国故事。</p>
+                        <p>🌿 “蓄须明志”的精神：蓄须明志是中国古代文人表达志向的一种方式。梅兰芳用这种方式，表达了自己不向侵略者低头的决心，体现了中国文人的气节。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“蓄须”的“蓄”正确读音是？', options: ['A. xù', 'B. chù', 'C. xǔ'],
+                    answer: 0, explanation: '“蓄”读 xù，指积蓄、保留。' },
+                { id: 2, type: '基础·读音', question: '“逼迫”的“迫”正确读音是？', options: ['A. pò', 'B. pǎi', 'C. bò'],
+                    answer: 0, explanation: '“迫”读 pò，指用压力迫使。' },
+                { id: 3, type: '基础·读音', question: '“纠缠”的“纠”正确读音是？', options: ['A. jiū', 'B. jiǔ', 'C. qiū'],
+                    answer: 0, explanation: '“纠”读 jiū，指缠绕、搅扰。' },
+                { id: 4, type: '基础·读音', question: '“宁可”的“宁”正确读音是？', options: ['A. nìng', 'B. níng', 'C. nǐng'],
+                    answer: 0, explanation: '“宁”读 nìng，指宁愿。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“蓄须”在文中的意思是？', options: ['A. 留胡须', 'B. 剃胡须', 'C. 剪胡须'],
+                    answer: 0, explanation: '“蓄须”指留胡须。' },
+                { id: 6, type: '基础·词语', question: '“逼迫”在文中的意思是？', options: ['A. 用压力迫使', 'B. 请求', 'C. 欢迎'],
+                    answer: 0, explanation: '“逼迫”指用压力迫使对方做某事。' },
+                { id: 7, type: '基础·词语', question: '“气节”在文中的意思是？', options: ['A. 坚持正义的品质', 'B. 放弃原则', 'C. 胆小怕事'],
+                    answer: 0, explanation: '“气节”指坚持正义、不屈不挠的品质。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '梅兰芳是从事什么艺术的？', options: ['A. 电影', 'B. 京剧', 'C. 话剧'],
+                    answer: 1, explanation: '梅兰芳是京剧表演艺术家。' },
+                { id: 9, type: '理解·细节', question: '梅兰芳蓄须是为了什么？', options: ['A. 为了好看', 'B. 为了拒绝给日本人演出', 'C. 为了演出新角色'],
+                    answer: 1, explanation: '“梅兰芳蓄须明志，不给侵略者演戏。”' },
+                { id: 10, type: '理解·细节', question: '梅兰芳拒绝日本人后，过着怎样的生活？', options: ['A. 生活富裕', 'B. 卖房度日', 'C. 生活无忧'],
+                    answer: 1, explanation: '“他宁可卖房度日，也决不在日本侵略者的刺刀下登台演出。”' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '梅兰芳为什么宁可卖房也不演出？', options: ['A. 因为他没有钱', 'B. 因为他要维护民族气节',
+                        'C. 因为他不想唱戏'
+                    ], answer: 1, explanation: '梅兰芳宁肯过苦日子也要维护民族气节。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“梅兰芳蓄须明志”中“明志”是什么意思？', options: ['A. 表明志向', 'B. 明白志向',
+                        'C. 隐藏志向'
+                    ], answer: 0, explanation: '“明志”指表明自己的志向和决心。' },
+                { id: 13, type: '深度·表达', question: '课文通过哪些事例来表现梅兰芳的爱国精神？', options: ['A. 蓄须、卖房、躲避', 'B. 演戏、赚钱',
+                        'C. 旅游、休息'
+                    ], answer: 0, explanation: '课文通过蓄须、卖房、躲避等事例来表现。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '课文告诉我们什么道理？', options: ['A. 要爱国', 'B. 要有民族气节', 'C. 以上都是'],
+                    answer: 2, explanation: '课文告诉我们要爱国，要有民族气节。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '本单元学习的阅读方法是？', options: ['A. 关注主要人物和事件', 'B. 快速阅读', 'C. 精读句子'],
+                    answer: 0, explanation: '本单元要关注主要人物和事件来把握内容。' },
+                { id: 16, type: '语文要素', question: '学习把握文章主要内容，以下哪个做法最能体现？', options: ['A. 只记住标题', 'B. 关注主要人物和事件',
+                        'C. 只读开头'
+                    ], answer: 1, explanation: '关注主要人物和事件是把握主要内容的关键。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道哪些有气节的历史人物？', options: ['A. 文天祥', 'B. 屈原', 'C. 以上都是'],
+                    answer: 2, explanation: '文天祥、屈原都是具有崇高气节的人物。' },
+                { id: 18, type: '拓展·生活', question: '你觉得“气节”对一个人来说重要吗？', options: ['A. 重要，是做人的根本', 'B. 不重要', 'C. 无所谓'],
+                    answer: 0, explanation: '气节是做人的根本，非常重要。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“拒绝”的近义词是？', options: ['A. 谢绝', 'B. 接受', 'C. 同意'],
+                    answer: 0, explanation: '“拒绝”指不接受，近义词是“谢绝”。' },
+                { id: 20, type: '理解·细节', question: '梅兰芳为了躲避日本人，去了哪里？', options: ['A. 上海', 'B. 香港', 'C. 北京'],
+                    answer: 1, explanation: '“他只好在香港住了下来。”' },
+                { id: 21, type: '深度·表达', question: '“他宁可卖房度日”中的“宁可”表达了什么？', options: ['A. 选择', 'B. 无奈', 'C. 后悔'],
+                    answer: 0, explanation: '“宁可”表达了梅兰芳的坚决选择。' },
+                { id: 22, type: '语文要素', question: '这篇文章的主要人物是谁？', options: ['A. 梅兰芳', 'B. 日本人', 'C. 观众'],
+                    answer: 0, explanation: '主要人物是梅兰芳。' },
+                { id: 23, type: '拓展·生活', question: '你从梅兰芳身上学到了什么？', options: ['A. 要爱国', 'B. 要有骨气', 'C. 以上都是'],
+                    answer: 2, explanation: '梅兰芳既有爱国精神又有骨气。' },
+                { id: 24, type: '基础·读音', question: '“签约”的“签”正确读音是？', options: ['A. qiān', 'B. qián', 'C. qiǎn'],
+                    answer: 0, explanation: '“签”读 qiān，指签字。' },
+                { id: 25, type: '理解·细节', question: '梅兰芳蓄须后，还能登台演出吗？', options: ['A. 能', 'B. 不能', 'C. 偶尔能'],
+                    answer: 1, explanation: '蓄须后不能登台演出了。' },
+                { id: 26, type: '深度·批判', question: '你觉得梅兰芳放弃演戏是损失吗？为什么？', options: ['A. 是损失，他失去了艺术生涯', 'B. 不是损失，他赢得了气节',
+                        'C. 不知道'
+                    ], answer: 1, explanation: '虽然暂时放弃了艺术，但赢得了更宝贵的气节。' },
+                { id: 27, type: '语文要素', question: '这篇文章的主要事件是什么？', options: ['A. 梅兰芳蓄须', 'B. 梅兰芳拒绝演出', 'C. 以上都是'],
+                    answer: 2, explanation: '课文写了蓄须和拒绝演出两件事。' },
+                { id: 28, type: '拓展·生活', question: '你从“蓄须明志”中体会到了什么？', options: ['A. 用行动表达决心', 'B. 坚守原则', 'C. 以上都是'],
+                    answer: 2, explanation: '“蓄须明志”是用行动表达决心的方式。' },
+                { id: 29, type: '基础·词语', question: '“逃亡”的反义词是？', options: ['A. 逃跑', 'B. 安居', 'C. 流浪'],
+                    answer: 1, explanation: '“逃亡”指逃跑，反义词是“安居”。' },
+                { id: 30, type: '理解·推断', question: '梅兰芳为什么能成为受尊敬的艺术大师？', options: ['A. 因为他艺术高超', 'B. 因为他有气节', 'C. 以上都是'],
+                    answer: 2, explanation: '艺术与气节共同成就了他。' },
+                { id: 31, type: '深度·表达', question: '“梅兰芳蓄须明志”中的“蓄须”和“明志”之间有什么关系？', options: ['A. 没有关系',
+                        'B. 用蓄须的方式表达明志的决心', 'C. 相反的关系'
+                    ], answer: 1, explanation: '蓄须是表达明志的方式。' },
+                { id: 32, type: '语文要素', question: '要把握这篇文章的主要内容，我们可以关注什么？', options: ['A. 梅兰芳的爱国行为', 'B. 梅兰芳的艺术成就',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '关注爱国行为和艺术成就。' },
+                { id: 33, type: '拓展·生活', question: '你还知道哪些体现“气节”的故事？', options: ['A. 苏武牧羊', 'B. 文天祥宁死不屈',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '苏武牧羊和文天祥都体现了高尚的气节。' },
+                { id: 34, type: '理解·细节', question: '抗战胜利后，梅兰芳做了什么？', options: ['A. 继续隐居', 'B. 重返舞台', 'C. 出国'],
+                    answer: 1, explanation: '“梅兰芳回到上海，继续他的艺术生涯。”' },
+                { id: 35, type: '深度·批判', question: '你觉得“气节”和“生命”哪个更重要？结合课文说说。', options: ['A. 气节更重要，梅兰芳用行动证明了',
+                        'B. 生命更重要', 'C. 都重要'
+                    ], answer: 0, explanation: '梅兰芳宁可受苦也不失气节，说明气节比生命更值得守护。' },
+                { id: 36, type: '语文要素', question: '把握文章内容时，我们可以抓住什么？', options: ['A. 关键词语', 'B. 主要人物和事件', 'C. 以上都是'],
+                    answer: 2, explanation: '可以抓住关键词语和主要人物事件。' },
+                { id: 37, type: '基础·读音', question: '“订约”的“订”正确读音是？', options: ['A. dìng', 'B. dīng', 'C. dǐng'],
+                    answer: 0, explanation: '“订”读 dìng，指约定。' },
+                { id: 38, type: '理解·细节', question: '日本人为什么要逼迫梅兰芳演出？', options: ['A. 因为喜欢看京剧', 'B. 为了利用梅兰芳的名声', 'C. 为了娱乐'],
+                    answer: 1, explanation: '日本人想利用梅兰芳的名声来粉饰太平。' },
+                { id: 39, type: '深度·表达', question: '“他宁可卖房度日”中的“卖房度日”说明了什么？', options: ['A. 生活困难', 'B. 生活富裕',
+                        'C. 生活无忧'
+                    ], answer: 0, explanation: '说明了梅兰芳生活很困难，但他仍然坚守气节。' },
+                { id: 40, type: '拓展·生活', question: '如果让你写一篇关于“气节”的作文，你会怎么写？', options: ['A. 写一个有气节的历史人物',
+                        'B. 写自己对气节的理解', 'C. 以上都可以'
+                    ], answer: 2, explanation: '关于“气节”可以写历史人物，也可以写自己的理解。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

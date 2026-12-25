@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🎨 我的“自画像” · 习作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #faf5ff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(109, 40, 217, 0.04), 0 8px 16px rgba(0, 0, 0, 0.02);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #f3e8ff;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #4c1d95;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7c3aed;
+        }
+
+        .header .badge {
+            background: #f3e8ff;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #6b21a8;
+            font-weight: 600;
+            border: 1px solid #ddd6fe;
+        }
+
+        .card {
+            background: #fafaf9;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #a78bfa;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4c1d95;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #eedffc;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #4b5563;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f3e8ff;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #c084fc;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #7c3aed;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #f3e8ff;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #6b21a8;
+            border: 2px solid #ddd6fe;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #ddd6fe;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #ddd6fe;
+            font-weight: 600;
+            color: #5b21b6;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #fdf4ff;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #701a75;
+            border: 1px solid #f5d0fe;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #f3e8ff;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #6b21a8;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #4b5563;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #7c3aed;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #faf5ff;
+            border-radius: 10px;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #c084fc;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #4c1d95;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #374151;
+            text-indent: 2em;
+        }
+
+        .fanwen .body p {
+            margin-bottom: 12px;
+        }
+
+        .fanwen .comment {
+            background: #faf5ff;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #5b21b6;
+            border-left: 4px solid #ddd6fe;
+        }
+
+        .fanwen .comment strong {
+            color: #4c1d95;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🎨 我的“自画像”
+                <small>四年级 · 第七单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：习作要求 -->
+        <div class="card" style="border-left-color: #a855f7;">
+            <div class="card-title" style="color: #6b21a8; border-bottom-color: #e9d5ff;">
+                <span class="emoji">📝</span> 习作要求
+            </div>
+            <div class="card-content">
+                <p>假如班里要来一位新班主任，他不认识你。为了让新班主任能快速了解你、记住你，请给自己画一幅<strong>“自画像”</strong>（用文字介绍自己）：</p>
+                <ul class="checklist" style="margin-top: 10px;">
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>画出外形特征：</strong>介绍你的眼睛、个头、发型或爱穿的衣服，抓出你最独特的长相。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>写出性格标签：</strong>你是开朗好动、文静内向，还是幽默风趣、乐于助人？用事例支撑。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>倾诉兴趣爱好：</strong>你最喜欢做什么？看书、画画、打羽毛球，还是拼乐高？写出你热爱时的状态。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>正视优缺点：</strong>既要写自己出彩的特长，也真诚地写写小缺点或渴望进步的地方。</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块2：思维导图 -->
+        <div class="card" style="border-left-color: #ec4899;">
+            <div class="card-title" style="color: #9d174d; border-bottom-color: #fbcfe8;">
+                <span class="emoji">🗺️</span> 写作思维导图
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">我的“自画像”</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node" style="border-color: #fbcfe8;">👁️ 外在面貌</div>
+                            <div class="sub">
+                                <span class="leaf">高矮胖瘦</span>
+                                <span class="leaf">神态面容</span>
+                                <span class="leaf">独特胎记/眼镜</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node" style="border-color: #f5d0fe;">🎭 内在脾气</div>
+                            <div class="sub">
+                                <span class="leaf">开朗阳光/幽默</span>
+                                <span class="leaf">倔强/执着</span>
+                                <span class="leaf">细心/马虎</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node" style="border-color: #e9d5ff;">🚀 独特爱好</div>
+                            <div class="sub">
+                                <span class="leaf">书虫时光</span>
+                                <span class="leaf">操场健将</span>
+                                <span class="leaf">小小琴童</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：三大绝招 -->
+        <div class="card" style="border-left-color: #8b5cf6;">
+            <div class="card-title" style="color: #5b21b6; border-bottom-color: #ddd6fe;">
+                <span class="emoji">💡</span> 绘好“自画像”的三大绝招
+            </div>
+            <div class="card-content">
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">🪞</span>
+                        <div class="label">绝招一：拒绝千人一面</div>
+                        <div class="desc">不要光写“水灵灵的眼睛、高高的鼻子”，要抓住跟别人不一样的地方。</div>
+                        <div class="ex">“一开心，嘴边就露出两个小酒窝”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">📖</span>
+                        <div class="label">绝招二：用具体事例说话</div>
+                        <div class="desc">不能光罗列形容词，要通过一两件日常生活中的小事，展示你的爱好和性格。</div>
+                        <div class="ex">“为了拼好乐高，我在书桌前静坐了三小时”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">⚖️</span>
+                        <div class="label">绝招三：真实写出优缺点</div>
+                        <div class="desc">自画像不仅要画出美丽的阳光，也要画出偶尔遮挡的乌云，这样的你才最真实可爱。</div>
+                        <div class="ex">“我是一只书虫，也是个粗心大意的小马虎”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：优秀范文 -->
+        <div class="card" style="border-left-color: #a855f7;">
+            <div class="card-title" style="color: #4c1d95; border-bottom-color: #e9d5ff;">
+                <span class="emoji">🌟</span> 优秀范文赏析
+            </div>
+            <div class="card-content">
+                
+                <!-- 范文1 -->
+                <div class="fanwen">
+                    <div class="title">🏃 范文一：阳光下的“假小子”</div>
+                    <div class="body">
+                        <p>亲爱的老师、同学们，在你们面前的，是一个性格有些大大咧咧、整天充满活力的女孩。因为我喜欢剪短发，穿运动服，跑起步来比许多男孩子还要快，所以大家都亲切地叫我“假小子”。</p>
+                        <p>我今年十岁了。镜子里的我，皮肤被太阳晒得稍微有些黑。一头利落的齐耳短发下，嵌着一双单眼皮的眼睛。虽然不算大，但只要一笑，眼睛就会弯成月牙儿。我的鼻子平平的，嘴唇红红的，一说起话来就像机关枪一样停不下来。我最大的身体特点就是高，在班里总是雷打不动地坐在倒数第二排。</p>
+                        <p>我这人最大的特点，就是“动若脱兔”。我酷爱体育运动，尤其是跑步。每当体育课的哨声响起，我整个人就像上了发条一样。有一次学校开运动会，女子四百米决赛，起跑线上，我深吸一口气，双腿紧绷。发令枪一响，我如离弦的箭般冲了出去，耳边的风呼呼作响，最终我第一个冲过了终点线，为班级赢得了一枚宝贵的金牌！虽然累得气喘吁吁，但我的心里充满了自豪。</p>
+                        <p>不过，“假小子”也有粗心大意的时候。写数学题时，我常常因为漏掉一个小数点或把“+”看成“-”而与满分擦肩而过。这就是我，一个热爱运动、阳光开朗，却有点小马虎的“假小子”。你愿意和我做朋友吗？</p>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>作者通过“短发、运动服、弯弯的月牙眼”生动描绘了一个爱跑步、性格外向的“假小子”形象。运用了“上了发条”、“离弦的箭”等生动比喻，事例集中描写了四百米决赛，将性格和优缺点展示得淋漓尽致。
+                    </div>
+                </div>
+
+                <!-- 范文2 -->
+                <div class="fanwen" style="margin-top: 24px;">
+                    <div class="title">📚 范文二：安静的“小书虫”</div>
+                    <div class="body">
+                        <p>如果要在我们班找一个最文静、最爱看书的人，那一定非我莫属。我是一只名副其实的“小书虫”。</p>
+                        <p>我个子不高，胖瘦适中。因为经常看书，我的鼻梁上架着一副蓝色的近视眼镜，这让我看起来多了一分“书生气”。我的脸圆圆的，留着一头乌黑的长发，平时喜欢扎一个简单的马尾辫。由于性格比较内向，我不怎么爱在大庭广众之下大声说话，和大家交流时总是带着温和的微笑。</p>
+                        <p>我最心爱的一件事，就是钻进书海里畅游。每当拿到一本新书，我就像是饿猫扑在鲜鱼上一样，完全沉浸在故事的世界里。记得上个周末，妈妈在厨房做午饭，嘱咐我看着高压锅的阀门。我答应得好好的，转头就抱起一本《哈利·波特》坐在沙发上看了起来。书中的魔法世界太精彩了，我完全忘记了时间。直到厨房传来刺鼻的焦味，妈妈大喊“水烧干啦！”，我才猛地惊醒。虽然免不了挨一顿唠叨，但我对书的热爱依然不减分毫。</p>
+                        <p>除了看书，我还非常乐于助人。当同学们遇到不懂的难题时，我总是非常耐心地给他们解答。这就是我——一个安静、有些近视、视书如命，又乐于助人的“小书虫”。希望在接下来的日子里，我们能共同进步！</p>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>作者巧妙地将自己的外貌（蓝色眼镜、马尾辫）与内在性格“文静、内向”相契合。看书入迷到把锅烧干的生动小事例极其真实有趣，极具生活质感，立起了一个立体、鲜明、讨人喜欢的自画像。
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

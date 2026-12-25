@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🐾 小小“动物园” · 写作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f0ea;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.92);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3d3a35;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+        }
+
+        .header .badge {
+            background: #f6e9d0;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #5d4a2e;
+            font-weight: 600;
+            border: 1px solid #e0d0b8;
+        }
+
+        .card {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c9b8a8;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #dacfc4;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2f2a26;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #f0f7f0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1f4d3d;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f0ea;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d3a;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        .tag-animal {
+            display: inline-block;
+            background: #f5efe8;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 16px;
+            color: #5d4a3a;
+            margin-right: 4px;
+        }
+
+        .writing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 6px;
+            font-size: 16px;
+        }
+
+        .writing-table th {
+            background: #e8f0ea;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #1f4d3d;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .writing-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8ddd2;
+            vertical-align: top;
+        }
+
+        .writing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .writing-table .step {
+            font-weight: 700;
+            color: #2d5a4a;
+            width: 80px;
+        }
+
+        .writing-table .example {
+            color: #5d4a3a;
+            font-style: italic;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .mini-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mini-card .desc {
+            color: #4a403a;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .mini-card .ex {
+            color: #7d6a5a;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe5;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #c9b8a8;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #4a8a6a;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #f6e9d0;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #5d4a2e;
+            border: 2px solid #e0d0b8;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #d0c0b0;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #d0c8b8;
+            font-weight: 600;
+            color: #5a4a3a;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #f5efe8;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5d4a3a;
+            border: 1px solid #e0d5c8;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #c9b09a;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #5a4a3a;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #2f2a26;
+        }
+
+        .fanwen .comment {
+            background: #f5f0ea;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #5d4a3a;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .fanwen .comment strong {
+            color: #5a4a3a;
+        }
+
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .animal-card {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .animal-card .emoji-big {
+            font-size: 28px;
+        }
+
+        .animal-card .animal-name {
+            font-weight: 600;
+            color: #2d5a4a;
+        }
+
+        .animal-card .reason {
+            font-size: 14px;
+            color: #7d6a5a;
+            margin-top: 2px;
+        }
+
+        .tip-icon {
+            display: inline-block;
+            background: #fff8e1;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #7a6a3a;
+            border: 1px solid #f0e0c0;
+            margin-right: 4px;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #5d4a3a;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #7d6a5a;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .writing-table td {
+                padding: 8px 10px;
+                font-size: 15px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🐾 小小“动物园”
+                <small>四年级 · 第二单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：观察家人像什么动物 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🧐</span> 第一步：想一想，你的家人像什么动物？
+            </div>
+            <div class="card-content">
+                <p><strong>观察家人的特点，找出他们和动物的相似之处：</strong></p>
+                <div class="grid-3">
+                    <div class="mini-card">
+                        <div class="label">👀 外貌</div>
+                        <div class="desc">体型、五官、神态、穿着</div>
+                        <div class="ex">“爸爸胖胖的，肚子圆滚滚的”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">💖 性格</div>
+                        <div class="desc">脾气、习惯、爱好、做事方式</div>
+                        <div class="ex">“妈妈总是唠唠叨叨的”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🏃 动作</div>
+                        <div class="desc">走路的样子、做事的习惯</div>
+                        <div class="ex">“奶奶走路慢慢的”</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:12px;"><strong>🐾 你的家人像什么动物？</strong> 想一想，填一填：</p>
+                <div class="animal-grid">
+                    <div class="animal-card">
+                        <div class="emoji-big">🐻</div>
+                        <div class="animal-name">爸爸像熊</div>
+                        <div class="reason">胖胖的，力气大，有时很温柔</div>
+                    </div>
+                    <div class="animal-card">
+                        <div class="emoji-big">🐝</div>
+                        <div class="animal-name">妈妈像蜜蜂</div>
+                        <div class="reason">整天忙忙碌碌，爱唠叨</div>
+                    </div>
+                    <div class="animal-card">
+                        <div class="emoji-big">🐢</div>
+                        <div class="animal-name">爷爷像乌龟</div>
+                        <div class="reason">做事慢慢吞吞，很有耐心</div>
+                    </div>
+                    <div class="animal-card">
+                        <div class="emoji-big">🐑</div>
+                        <div class="animal-name">奶奶像绵羊</div>
+                        <div class="reason">性格温和，头发卷卷的</div>
+                    </div>
+                    <div class="animal-card">
+                        <div class="emoji-big">🐒</div>
+                        <div class="animal-name">哥哥像猴子</div>
+                        <div class="reason">调皮捣蛋，上蹿下跳</div>
+                    </div>
+                    <div class="animal-card">
+                        <div class="emoji-big">🐰</div>
+                        <div class="animal-name">妹妹像兔子</div>
+                        <div class="reason">可爱、活泼，爱吃胡萝卜</div>
+                    </div>
+                </div>
+                <p style="background:#f5f0ea; padding:10px 16px; border-radius:14px; margin-top:8px;">
+                    💡 <strong>小提示：</strong>不需要每个家人都写，可以选 <span class="highlight">2-3个</span> 最有特点的家人来写。
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块2：写作支架 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🏗️</span> 第二步：把“动物园”写有趣
+            </div>
+            <div class="card-content">
+                <p style="background:#f0f7f0; padding:8px 16px; border-radius:14px; margin-bottom:12px;">
+                    📖 <strong>语文要素：</strong>写一个人，注意把 <span class="highlight">印象最深的地方</span> 写出来。
+                </p>
+                <p>怎么才能把家人写得像动物呢？你可以按下面的 <strong>“三步法”</strong> 来写：</p>
+
+                <table class="writing-table">
+                    <thead>
+                        <tr>
+                            <th style="width:80px;">步骤</th>
+                            <th style="width:120px;">写什么</th>
+                            <th>怎么写</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag">第1步</span></td>
+                            <td><strong>开门见山<br/>点明主题</strong></td>
+                            <td>用一句话告诉读者，你的家像个“动物园”。<br/>
+                                <span class="example">“我家是个小小的‘动物园’，里面有……”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第2步</span></td>
+                            <td><strong>写出家人<br/>像什么动物</strong></td>
+                            <td>写出 <strong>外貌、性格、动作</strong> 中像动物的地方。<br/>
+                                <span class="example">“爸爸胖胖的，走起路来一摇一摆，像一只大熊。”<br/>“妈妈像蜜蜂一样，从早忙到晚。”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第3步</span></td>
+                            <td><strong>写出“动物园”<br/>里的趣事</strong></td>
+                            <td>写一件家人之间发生的 <strong>有趣的事</strong>，让“动物园”活起来。<br/>
+                                <span class="example">“有一天，‘熊爸爸’和‘蜜蜂妈妈’……”</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 模块3：思维导图 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🧠</span> 第三步：可以这样写（思维导图）
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">🐾 小小“动物园”</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node">📌 开头</div>
+                            <div class="sub">
+                                <span class="leaf">直接介绍</span>
+                                <span class="leaf">问句开头</span>
+                                <span class="leaf">比喻开头</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">📝 中间</div>
+                            <div class="sub">
+                                <span class="leaf">🐻 爸爸像……</span>
+                                <span class="leaf">🐝 妈妈像……</span>
+                                <span class="leaf">🐒 我像……</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">🔚 结尾</div>
+                            <div class="sub">
+                                <span class="leaf">总结式</span>
+                                <span class="leaf">感受式</span>
+                                <span class="leaf">呼应式</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：写作锦囊 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🎨</span> 第四步：让文章更生动
+            </div>
+            <div class="card-content">
+                <p><strong>🌟 把家人写得像动物的三个“法宝”</strong></p>
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">👀</span>
+                        <div class="label">外貌像</div>
+                        <div class="desc">写出外形、穿着、神态像动物的地方</div>
+                        <div class="ex">“爷爷的头发白白的，卷卷的，像一只老绵羊。”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🏃</span>
+                        <div class="label">动作像</div>
+                        <div class="desc">写出走路、做事的样子像动物</div>
+                        <div class="ex">“妈妈像蜜蜂一样，从早忙到晚，一刻也不停。”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">💖</span>
+                        <div class="label">性格像</div>
+                        <div class="desc">写出脾气、习惯像动物</div>
+                        <div class="ex">“爸爸平时像大熊一样温和，可发起火来像狮子！”</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>🌟 用上好词好句</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📖 好词积累</div>
+                        <div class="desc">
+                            <span class="tag">动作</span> 慢吞吞、急匆匆、蹦蹦跳跳、摇摇摆摆、风风火火<br/>
+                            <span class="tag">性格</span> 温和、暴躁、调皮、机灵、憨厚、唠叨、勤劳<br/>
+                            <span class="tag">声音</span> 洪亮、清脆、温柔、沙哑、叽叽喳喳
+                        </div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">✨ 好句示例</div>
+                        <div class="ex">“爸爸像一头大熊，肚子圆滚滚的，走起路来‘咚咚’响。”</div>
+                        <div class="ex">“妈妈像一只勤劳的小蜜蜂，整天嗡嗡嗡地忙个不停。”</div>
+                        <div class="ex">“弟弟像一只小猴子，一放学就上蹿下跳，没有一刻安静。”</div>
+                        <div class="ex">“奶奶像一只老绵羊，说话总是慢悠悠的，很温柔。”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：好开头和好结尾 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🚀</span> 第五步：好开头和好结尾
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div>
+                        <p><strong>📌 好开头（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>直接介绍</td><td>“我家是一个小小的‘动物园’，里面有‘大熊’爸爸、‘蜜蜂’妈妈和‘猴子’弟弟。”</td></tr>
+                                <tr><td>问句开头</td><td>“你见过不用买门票的动物园吗？我家就是！”</td></tr>
+                                <tr><td>比喻开头</td><td>“如果说家是一个动物园，那我爸爸一定是一头大熊。”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p><strong>📌 好结尾（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>总结式</td><td>“这就是我家的‘动物园’，虽然不大，但充满了爱和欢笑。”</td></tr>
+                                <tr><td>感受式</td><td>“生活在这个‘动物园’里，我觉得特别幸福。”</td></tr>
+                                <tr><td>呼应式</td><td>“我爱我家的‘动物园’，更爱‘动物园’里的每个‘动物’！”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块6：写作清单 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">✅</span> 第六步：写完对照检查
+            </div>
+            <div class="card-content">
+                <ul class="checklist">
+                    <li><span class="box">☐</span> 开头点明了“家像动物园”这个主题</li>
+                    <li><span class="box">☐</span> 写出了至少2个家人的特点</li>
+                    <li><span class="box">☐</span> 每个家人都写清楚像什么动物、为什么像</li>
+                    <li><span class="box">☐</span> 用上了外貌、动作或性格中的至少两种描写</li>
+                    <li><span class="box">☐</span> 写了一件“动物园”里发生的趣事</li>
+                    <li><span class="box">☐</span> 结尾写出了自己的感受</li>
+                    <li><span class="box">☐</span> 语句通顺，没有错别字</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块7：范文引路 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📖</span> 第七步：范文引路
+            </div>
+            <div class="card-content">
+                <div class="fanwen">
+                    <div class="title">🐾 小小“动物园”</div>
+                    <div class="body">
+                        <p>我家是一个小小的“动物园”，里面有“大熊”爸爸、“蜜蜂”妈妈和“猴子”我。</p>
+                        <p>爸爸像一头大熊。他个子高高的，肚子圆滚滚的，走起路来一摇一摆。他每天下班回家，第一件事就是躺在沙发上，像大熊冬眠一样呼呼大睡。不过，当我遇到困难时，他又会像大熊一样保护我，给我安全感。</p>
+                        <p>妈妈像一只勤劳的小蜜蜂。她每天早上六点就起床，做早饭、收拾房间、送我上学，然后赶去上班。晚上回家还要检查我的作业、洗衣服、准备第二天的饭菜。她总是嗡嗡嗡地忙个不停，可从来没有喊过累。</p>
+                        <p>至于我，大家都说我像一只小猴子。我特别调皮，喜欢在家里跳来跳去，从沙发跳到床上，从床上跳到地上。我还喜欢吃香蕉，每次看到香蕉就两眼放光。</p>
+                        <p>生活在这个“动物园”里，虽然有时会有点吵，但我感到特别幸福。我爱我家的“动物园”！</p>
+                    </div>
+                    <div class="comment">
+                        <strong>📝 点评：</strong> 这篇文章把爸爸比作大熊、妈妈比作蜜蜂、“我”比作猴子，从外貌、动作、性格等方面写出了家人的特点，还写了“动物园”里的趣事，语言生动有趣。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块8：教学建议 -->
+        <div class="card" style="border-left-color:#c9b09a;">
+            <div class="card-title">
+                <span class="emoji">🧑‍🏫</span> 教师教学建议
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">💬 先聊后写</div>
+                        <div class="desc">让学生先在小组里说说自己的家人像什么动物，互相启发。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🎨 画一画</div>
+                        <div class="desc">让学生画一幅“家庭动物园”的画，把家人画成动物，降低写作难度，激发兴趣。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🎯 抓住特点</div>
+                        <div class="desc">引导学生抓住家人最突出的特点来写，不要面面俱到。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">😄 趣味优先</div>
+                        <div class="desc">这个题目的重点是有趣，鼓励学生用幽默、生动的语言来写。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div style="text-align:center; margin-top:16px; padding-top:16px; border-top:2px solid #e6ddd0; color:#8a7a6e; font-size:15px;">
+            📚 部编版四年级上册 · 第二单元习作 · 深度预习
+        </div>
+    </div>
+</body>
+</html>

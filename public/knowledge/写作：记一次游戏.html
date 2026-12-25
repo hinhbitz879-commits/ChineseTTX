@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🎮 记一次游戏 · 写作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f5f0ea;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 218, 185, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 215, 0.18) 0%, transparent 50%);
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 252, 248, 0.92);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 50px rgba(180, 140, 110, 0.10), 0 8px 20px rgba(0, 0, 0, 0.03);
+            padding: 28px 28px 32px;
+            border: 2px solid rgba(255, 235, 215, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app::before {
+            content: "🎮🏃‍♂️🏃‍♀️🎯🏆";
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            font-size: 28px;
+            opacity: 0.05;
+            letter-spacing: 12px;
+            pointer-events: none;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #f0d5c0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #4d3a2a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #8a7a6e;
+            margin-left: 6px;
+        }
+
+        .header .badge {
+            background: #f6e9d0;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #5d4a2e;
+            font-weight: 600;
+            border: 2px solid #e0d0b8;
+        }
+
+        .card {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c9b8a8;
+            box-shadow: 0 2px 12px rgba(160, 140, 120, 0.05);
+            position: relative;
+            transition: transform 0.15s;
+        }
+
+        .card:hover {
+            transform: translateY(-1px);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #dacfc4;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2f2a26;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #f0f7f0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1f4d3d;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f0ece5;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5a4a3a;
+            border: 1px solid #e0d5c8;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        .tag-game {
+            display: inline-block;
+            background: #f5f0ea;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5a4a3a;
+            border: 1px solid #e0d5c8;
+            margin: 4px 6px 4px 0;
+        }
+
+        .writing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 6px;
+            font-size: 16px;
+        }
+
+        .writing-table th {
+            background: #f0ece5;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #5a4a3a;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .writing-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8ddd2;
+            vertical-align: top;
+        }
+
+        .writing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .writing-table .step {
+            font-weight: 700;
+            color: #5a4a3a;
+            width: 80px;
+        }
+
+        .writing-table .example {
+            color: #7d6a5a;
+            font-style: italic;
+            font-size: 15px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .mini-card .label {
+            font-weight: 700;
+            color: #5a4a3a;
+            font-size: 16px;
+        }
+
+        .mini-card .desc {
+            color: #4a403a;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .mini-card .ex {
+            color: #7d6a5a;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #f8f3ec;
+            border-radius: 10px;
+        }
+
+        .mini-card .ex .emoji-tag {
+            font-size: 16px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe5;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #c9b8a8;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #5a4a3a;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #f6e9d0;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #5d4a2e;
+            border: 2px solid #e0d0b8;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #d0c0b0;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #d0c8b8;
+            font-weight: 600;
+            color: #5a4a3a;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #f5efe8;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5d4a3a;
+            border: 1px solid #e0d5c8;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #c9b09a;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #5a4a3a;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #2f2a26;
+        }
+
+        .fanwen .comment {
+            background: #f5f0ea;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #5d4a3a;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .fanwen .comment strong {
+            color: #5a4a3a;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #5a4a3a;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #5d4a3a;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #7d6a5a;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 14px;
+            border: 1px solid #e8ddd2;
+            text-align: center;
+        }
+
+        .material-card .emoji-big {
+            font-size: 28px;
+        }
+
+        .material-card .name {
+            font-weight: 600;
+            color: #5a4a3a;
+            font-size: 15px;
+        }
+
+        .material-card .info {
+            font-size: 13px;
+            color: #8a7a6e;
+            margin-top: 2px;
+        }
+
+        .tip-icon {
+            display: inline-block;
+            background: #fff8e1;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #7a6a3a;
+            border: 1px solid #f0e0c0;
+            margin-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .writing-table td {
+                padding: 8px 10px;
+                font-size: 15px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+            .app::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🎮 记一次游戏
+                <small>四年级 · 第六单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：选一个游戏 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🎯</span> 第一步：选一次“印象最深”的游戏
+            </div>
+            <div class="card-content">
+                <p><strong>想一想，哪次游戏让你最难忘？</strong></p>
+                <div class="material-grid">
+                    <div class="material-card">
+                        <div class="emoji-big">🏃</div>
+                        <div class="name">课间游戏</div>
+                        <div class="info">跳绳、踢毽子、捉迷藏、老鹰捉小鸡</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">⚽</div>
+                        <div class="name">体育游戏</div>
+                        <div class="info">拔河、接力赛、篮球赛、足球赛</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">🏠</div>
+                        <div class="name">家庭游戏</div>
+                        <div class="info">下棋、猜谜语、家庭运动会</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">🎨</div>
+                        <div class="name">创意游戏</div>
+                        <div class="info">编故事接龙、角色扮演、搭积木</div>
+                    </div>
+                    <div class="material-card">
+                        <div class="emoji-big">🪀</div>
+                        <div class="name">传统游戏</div>
+                        <div class="info">丢沙包、跳房子、滚铁环、打陀螺</div>
+                    </div>
+                </div>
+                <p style="background:#f5f0ea; padding:10px 16px; border-radius:14px; margin-top:8px;">
+                    💡 <strong>小提示：</strong>选一次 <span class="highlight">“亲身参与”</span> 的游戏，这样你才能写得真实、有感情！选 <span class="highlight">“过程有趣”</span> 的游戏，写出来的作文才吸引人。
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块2：写作支架 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🏗️</span> 第二步：把游戏过程写清楚
+            </div>
+            <div class="card-content">
+                <p style="background:#f0f7f0; padding:8px 16px; border-radius:14px; margin-bottom:12px;">
+                    📖 <strong>语文要素：</strong>记一次游戏，<span class="highlight">把游戏过程写清楚</span>。
+                </p>
+                <p>按下面的 <strong>“三步法”</strong> 来写：</p>
+
+                <table class="writing-table">
+                    <thead>
+                        <tr>
+                            <th style="width:80px;">步骤</th>
+                            <th style="width:100px;">写什么</th>
+                            <th>怎么写</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag">第1步</span></td>
+                            <td><strong>游戏前</strong></td>
+                            <td>什么时间？在哪里？和谁一起玩？怎么开始的？<br/>
+                                <span class="example">“星期天的下午，我和小伙伴们在操场上玩‘老鹰捉小鸡’。”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第2步</span></td>
+                            <td><strong>游戏中</strong><br/><span style="font-size:13px; color:#8a7a6e;">（重点详写）</span></td>
+                            <td>游戏怎么玩的？你做了什么？别人做了什么？发生了什么有趣的事？<br/>
+                                <span class="example">“我当‘老鹰’，张开了双臂，左扑右闪……”</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第3步</span></td>
+                            <td><strong>游戏后</strong></td>
+                            <td>游戏结果如何？你赢了还是输了？心情怎么样？<br/>
+                                <span class="example">“虽然我们输了，但大家都笑得很开心。”</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size:15px; color:#5d4a3a; margin-top:6px;">
+                    ✅ <strong>记住：</strong>按 <span class="highlight">“游戏前→游戏中→游戏后”</span> 的顺序写，其中 <span class="highlight">“游戏中”</span> 要写得最详细！
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块3：思维导图 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🧠</span> 第三步：可以这样写（思维导图）
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">🎮 记一次游戏</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node">📌 开头</div>
+                            <div class="sub">
+                                <span class="leaf">直接入题</span>
+                                <span class="leaf">问句开头</span>
+                                <span class="leaf">声音开头</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">📝 正文</div>
+                            <div class="sub">
+                                <span class="leaf">🎬 游戏前（略）</span>
+                                <span class="leaf">🎯 游戏中（详）</span>
+                                <span class="leaf">🏁 游戏后（略）</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">🔚 结尾</div>
+                            <div class="sub">
+                                <span class="leaf">感受式</span>
+                                <span class="leaf">总结式</span>
+                                <span class="leaf">回味式</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：写作锦囊 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🎨</span> 第四步：把游戏写生动
+            </div>
+            <div class="card-content">
+                <p><strong>🌟 把“游戏中”写具体的三个法宝</strong></p>
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">🏃</span>
+                        <div class="label">写动作</div>
+                        <div class="desc">写出人物的动作、表情</div>
+                        <div class="ex">“我像箭一样冲了出去，一把抓住了跑得最慢的‘小鸡’。”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">💬</span>
+                        <div class="label">写语言</div>
+                        <div class="desc">写出人物说的话</div>
+                        <div class="ex">“大家喊：‘加油！加油！’”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">💖</span>
+                        <div class="label">写心理</div>
+                        <div class="desc">写出当时的心情、想法</div>
+                        <div class="ex">“我心里想：一定要抓住他！”</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>🌟 “点面结合”写游戏</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card" style="border-left:4px solid #c9b09a;">
+                        <div class="label">📊 “面”的描写</div>
+                        <div class="desc">写整体的场面、气氛</div>
+                        <div class="ex">“操场上到处是欢声笑语，同学们跑着、跳着……”</div>
+                    </div>
+                    <div class="mini-card" style="border-left:4px solid #8ab3a0;">
+                        <div class="label">🎯 “点”的描写</div>
+                        <div class="desc">写具体的某个人、某个细节</div>
+                        <div class="ex">“只见小明像一只灵活的兔子，左躲右闪……”</div>
+                    </div>
+                </div>
+
+                <p style="margin-top:16px;"><strong>🌟 用上好词好句</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📖 好词积累</div>
+                        <div class="desc">
+                            <span class="tag">动作</span> 飞快、敏捷、灵活、迅速、冲、跑、跳、躲、闪、抓、扑、追<br/>
+                            <span class="tag">心情</span> 紧张、兴奋、激动、开心、焦急、得意、不服气<br/>
+                            <span class="tag">声音</span> 呐喊声、欢呼声、笑声、脚步声、加油声
+                        </div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">✨ 好句示例</div>
+                        <div class="ex">“我的心像装了一只小兔子，怦怦地跳个不停。”</div>
+                        <div class="ex">“大家都屏住呼吸，眼睛紧紧地盯着那个球。”</div>
+                        <div class="ex">“操场上的欢呼声一浪高过一浪。”</div>
+                        <div class="ex">“虽然我输了，但我很开心，因为过程太好玩了！”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：好开头和好结尾 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🚀</span> 第五步：好开头和好结尾
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div>
+                        <p><strong>📌 好开头（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>直接入题</td><td>“在我的记忆中，有一次游戏让我特别难忘，那就是……”</td></tr>
+                                <tr><td>问句开头</td><td>“你知道我最喜欢的游戏是什么吗？那就是……”</td></tr>
+                                <tr><td>声音开头</td><td>“‘加油！加油！’操场上传来一阵阵呐喊声……”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p><strong>📌 好结尾（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>感受式</td><td>“这次游戏让我明白了一个道理：团结就是力量。”</td></tr>
+                                <tr><td>总结式</td><td>“这真是一次难忘的游戏，它给我带来了无穷的快乐。”</td></tr>
+                                <tr><td>回味式</td><td>“虽然游戏已经结束了，但那欢乐的场面还浮现在我的眼前。”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块6：写作清单 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">✅</span> 第六步：写完对照检查
+            </div>
+            <div class="card-content">
+                <ul class="checklist">
+                    <li><span class="box">☐</span> 选了一次亲身经历的游戏</li>
+                    <li><span class="box">☐</span> 写清楚了游戏的时间、地点、人物</li>
+                    <li><span class="box">☐</span> 按“游戏前→游戏中→游戏后”的顺序写</li>
+                    <li><span class="box">☐</span> “游戏中”的部分写得最详细</li>
+                    <li><span class="box">☐</span> 用上了动作描写、语言描写和心理描写</li>
+                    <li><span class="box">☐</span> 写出了游戏中的乐趣和自己的感受</li>
+                    <li><span class="box">☐</span> 语句通顺，没有错别字</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块7：范文引路 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📖</span> 第七步：范文引路
+            </div>
+            <div class="card-content">
+                <div class="fanwen">
+                    <div class="title">💪 记一次拔河比赛</div>
+                    <div class="body">
+                        <p>“加油！加油！”操场上传来一阵阵震耳欲聋的呐喊声。原来，我们四年级正在举行拔河比赛。</p>
+                        <p>比赛前，老师把我们分成两队，每队十个人。我们队有小胖、小明、小红……个个都信心十足。老师在地上画了一条白线，把一条粗粗的麻绳放在白线上，麻绳中间系着一条红布条。</p>
+                        <p>“预备——开始！”随着裁判一声令下，比赛开始了。我紧紧地抓住麻绳，脚用力蹬着地，身体使劲往后仰。大家都喊着口号：“一二、一二！”红布条一会儿移到我们这边，一会儿又移到了对方那边，就像一只顽皮的小蝴蝶。</p>
+                        <p>我的手心都出汗了，绳子勒得手好疼，但我咬着牙不松手。这时，对方突然猛地一拉，我们的队伍往前滑了一步，红布条眼看就要过线了。“不行！不能输！”我心里想。我们一起用力，喊着：“三二、三二！”终于又把红布条拉了回来。</p>
+                        <p>最后，在我们齐心协力下，红布条慢慢移过了我们这边的白线。“我们赢了！我们赢了！”大家欢呼雀跃，拥抱在一起。</p>
+                        <p>这次拔河比赛让我明白了一个道理：团结就是力量。一个人的力量是有限的，但大家团结在一起，就能战胜一切困难！</p>
+                    </div>
+                    <div class="comment">
+                        <strong>📝 点评：</strong> 这篇文章按“比赛前→比赛中→比赛后”的顺序，把拔河比赛的过程写得清清楚楚。文中用上了动作描写（“紧紧抓住”“用力蹬”）、语言描写（“加油！”）、心理描写（“我心里想”），让读者仿佛身临其境。结尾写出了感悟，点明了主题。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块8：教学建议 -->
+        <div class="card" style="border-left-color:#c9b09a;">
+            <div class="card-title">
+                <span class="emoji">🧑‍🏫</span> 教师教学建议
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">🎮 先玩后写</div>
+                        <div class="desc">建议先组织学生玩一次游戏，有了真实的体验后再动笔，学生更有话可写。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">📊 画流程图</div>
+                        <div class="desc">让学生画一画游戏的“流程图”，标出关键环节，帮助理清思路。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🔍 重点突破“过程”</div>
+                        <div class="desc">鼓励学生用“放大镜”把最精彩的时刻写详细，写出动作、语言、心理。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">📚 和课文结合</div>
+                        <div class="desc">本单元课文《牛和鹅》《一只窝囊的大老虎》《陀螺》都涉及游戏或活动，可以引导学生借鉴写法。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div style="text-align:center; margin-top:16px; padding-top:16px; border-top:2px solid #e6ddd0; color:#8a7a6e; font-size:15px;">
+            📚 部编版四年级上册 · 第六单元习作 · 深度预习
+        </div>
+    </div>
+</body>
+</html>

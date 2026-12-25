@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🔬 写观察日记 · 写作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.92);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 28px 28px 32px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3d3a35;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+        }
+
+        .header .badge {
+            background: #d6e6df;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #1e3b31;
+            font-weight: 600;
+            border: 1px solid #c2d6cb;
+        }
+
+        .card {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #8ab3a0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d5a4a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #dacfc4;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #2f2a26;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .card-content .highlight {
+            background: #f0f7f0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1f4d3d;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e8f0ea;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d3a;
+            margin-right: 6px;
+            font-weight: 500;
+        }
+
+        .writing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 6px;
+            font-size: 16px;
+        }
+
+        .writing-table th {
+            background: #e8f0ea;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #1f4d3d;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .writing-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8ddd2;
+            vertical-align: top;
+        }
+
+        .writing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .writing-table .step {
+            font-weight: 700;
+            color: #2d5a4a;
+            width: 80px;
+        }
+
+        .writing-table .example {
+            color: #5d4a3a;
+            font-style: italic;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .mini-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .mini-card .label {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mini-card .desc {
+            color: #4a403a;
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .mini-card .ex {
+            color: #7d6a5a;
+            font-size: 14px;
+            font-style: italic;
+            margin-top: 6px;
+            padding: 6px 10px;
+            background: #f5f0ea;
+            border-radius: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe5;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #8ab3a0;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #4a8a6a;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #d6e6df;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3b31;
+            border: 2px solid #b8d0c0;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #b8d0c0;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #c9d8d0;
+            font-weight: 600;
+            color: #2d5a4a;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #f5efe8;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5d4a3a;
+            border: 1px solid #e0d5c8;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border-left: 4px solid #8ab3a0;
+            margin: 10px 0;
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #2d5a4a;
+            margin-bottom: 6px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #2f2a26;
+        }
+
+        .fanwen .body .diary-day {
+            font-weight: 600;
+            color: #2d5a4a;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .fanwen .comment {
+            background: #f5f0ea;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 10px;
+            font-size: 15px;
+            color: #5d4a3a;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .fanwen .comment strong {
+            color: #2d5a4a;
+        }
+
+        .tip-icon {
+            display: inline-block;
+            background: #fff8e1;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #7a6a3a;
+            border: 1px solid #f0e0c0;
+            margin-right: 4px;
+        }
+
+        .diary-format {
+            background: #f5efe8;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin: 10px 0;
+            border: 2px dashed #c9d8d0;
+            font-family: 'Georgia', serif;
+        }
+
+        .diary-format .date {
+            font-weight: 700;
+            color: #2d5a4a;
+            font-size: 18px;
+        }
+
+        .diary-format .content {
+            color: #3d3a35;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .writing-table td {
+                padding: 8px 10px;
+                font-size: 15px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                🔬 写观察日记
+                <small>四年级 · 第三单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：选一个观察对象 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🌱</span> 第一步：选一个观察对象
+            </div>
+            <div class="card-content">
+                <p><strong>观察什么？选一个“会变化”的东西！</strong></p>
+                <div class="grid-3">
+                    <div class="mini-card">
+                        <div class="label">🌿 植物</div>
+                        <div class="desc">豆芽、蒜苗、绿萝、多肉、花朵开放</div>
+                        <div class="ex">生长过程、颜色变化、形态变化</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🐾 动物</div>
+                        <div class="desc">蜗牛、金鱼、蚂蚁、蚕宝宝、小猫小狗</div>
+                        <div class="ex">活动规律、进食习惯、成长变化</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🌤️ 自然现象</div>
+                        <div class="desc">日出、日落、下雨、彩虹、月亮变化</div>
+                        <div class="ex">变化过程、时间规律</div>
+                    </div>
+                </div>
+                <p style="background:#f5f0ea; padding:10px 16px; border-radius:14px; margin-top:8px;">
+                    💡 <strong>小提示：</strong>选一个 <span class="highlight">“会变化”</span> 的东西，这样你才能观察到变化的过程！
+                </p>
+            </div>
+        </div>
+
+        <!-- 模块2：观察方法 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🔍</span> 第二步：学会连续观察
+            </div>
+            <div class="card-content">
+                <p><strong>怎么观察？——用上“五感”+“持续跟踪”</strong></p>
+                <div class="grid-4">
+                    <div class="mini-card">
+                        <div class="label">👀 看</div>
+                        <div class="desc">颜色、形状、大小变化</div>
+                        <div class="ex">“绿豆变大了，皮裂开了一条缝”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">👃 闻</div>
+                        <div class="desc">气味变化</div>
+                        <div class="ex">“豆芽有一股淡淡的清香”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">✋ 摸</div>
+                        <div class="desc">触感变化</div>
+                        <div class="ex">“绿豆变得软软的，像个小胖子”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">👂 听</div>
+                        <div class="desc">声音变化</div>
+                        <div class="ex">“雨点打在窗户上，噼里啪啦响”</div>
+                    </div>
+                </div>
+                <div style="background:#f0f7f0; padding:12px 18px; border-radius:14px; margin-top:10px;">
+                    <strong>📌 记住：</strong>观察不是看一次就结束，而是要 <span class="highlight">“连续观察”</span>——每天在同一时间观察，记录下变化，坚持 5-7 天最好！
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：写作格式 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📝</span> 第三步：观察日记的格式
+            </div>
+            <div class="card-content">
+                <p style="background:#f0f7f0; padding:8px 16px; border-radius:14px; margin-bottom:12px;">
+                    📖 <strong>语文要素：</strong>进行连续观察，学写观察日记。
+                </p>
+                <p>观察日记有 <strong>“日记格式”</strong> + <strong>“观察内容”</strong> 两部分：</p>
+
+                <div class="grid-2">
+                    <div>
+                        <p><strong>📋 日记格式</strong></p>
+                        <div class="diary-format">
+                            <div class="date">10月15日 星期二 晴</div>
+                            <div class="content">（写下你的观察内容……）</div>
+                        </div>
+                        <p style="font-size:15px; color:#5d4a3a; margin-top:4px;">✔ 日期 + 星期 + 天气</p>
+                    </div>
+                    <div>
+                        <p><strong>📝 观察内容</strong></p>
+                        <div style="background:white; border-radius:14px; padding:14px 16px; border:1px solid #e8ddd2;">
+                            <p style="font-size:15px; color:#2d5a4a; font-weight:600;">写出“变化三步曲”：</p>
+                            <p style="font-size:15px;">① <strong>以前什么样？</strong> → ② <strong>现在什么样？</strong> → ③ <strong>有什么变化？</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="margin-top:12px;"><strong>📌 两种写法，任选一种：</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📄 一篇完整日记</div>
+                        <div class="desc">把整个观察过程写成一篇文章</div>
+                        <div class="ex">“从10月10日到10月16日，我观察了绿豆发芽的全过程……”</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">📚 多篇连续日记</div>
+                        <div class="desc">分几天记录，每天一篇小日记</div>
+                        <div class="ex">“10月10日：第一天……<br/>10月12日：第三天……”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：思维导图 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🧠</span> 第四步：可以这样写（思维导图）
+            </div>
+            <div class="card-content">
+                <div class="mindmap">
+                    <div class="root">🔬 观察日记</div>
+                    <div class="line"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <div class="node">📌 开头</div>
+                            <div class="sub">
+                                <span class="leaf">直接入题</span>
+                                <span class="leaf">设问开头</span>
+                                <span class="leaf">悬念开头</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">📝 正文</div>
+                            <div class="sub">
+                                <span class="leaf">🌱 第一天</span>
+                                <span class="leaf">🌿 第三天</span>
+                                <span class="leaf">🌳 第五天</span>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <div class="node">🔚 结尾</div>
+                            <div class="sub">
+                                <span class="leaf">总结发现</span>
+                                <span class="leaf">表达感受</span>
+                                <span class="leaf">收获感悟</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：写作锦囊 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🎨</span> 第五步：让观察日记更生动
+            </div>
+            <div class="card-content">
+                <p><strong>🌟 用上“变化三步曲”</strong></p>
+                <table class="writing-table">
+                    <thead>
+                        <tr>
+                            <th style="width:120px;">阶段</th>
+                            <th style="width:100px;">写什么</th>
+                            <th>示例（豆芽观察）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag">第1阶段</span></td>
+                            <td><strong>开始前</strong></td>
+                            <td><span class="example">“绿豆小小的、硬硬的，像一颗颗绿宝石。”</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第2阶段</span></td>
+                            <td><strong>变化中</strong></td>
+                            <td><span class="example">“绿豆变大了，皮裂开了，冒出了白白的小芽。”</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag">第3阶段</span></td>
+                            <td><strong>变化后</strong></td>
+                            <td><span class="example">“豆芽长到5厘米了，像一个个小精灵。”</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top:16px;"><strong>🌟 用上好词好句</strong></p>
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">📖 好词积累</div>
+                        <div class="desc">
+                            <span class="tag">植物</span> 发芽、生根、破土、舒展、绽放、嫩绿、茂盛<br/>
+                            <span class="tag">动物</span> 爬行、觅食、蜕皮、进食、活跃、悠闲<br/>
+                            <span class="tag">变化</span> 逐渐、慢慢、一天天、转眼间、不知不觉
+                        </div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">✨ 好句示例</div>
+                        <div class="ex">“绿豆像喝饱了水的小胖子，肚子圆鼓鼓的。”</div>
+                        <div class="ex">“小芽冒出来了，白白的、嫩嫩的，像一个个小逗号。”</div>
+                        <div class="ex">“我惊奇地发现，豆芽竟然一夜之间长高了两厘米！”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块6：好开头和好结尾 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">🚀</span> 第六步：好开头和好结尾
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div>
+                        <p><strong>📌 好开头（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>直接入题</td><td>“今天，老师让我们做一个小实验——观察绿豆发芽。”</td></tr>
+                                <tr><td>设问开头</td><td>“你知道一颗小小的绿豆是怎么变成豆芽的吗？让我来告诉你。”</td></tr>
+                                <tr><td>悬念开头</td><td>“10月10日，我把几颗绿豆放进了水里，它们会有什么变化呢？”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p><strong>📌 好结尾（3种方法）</strong></p>
+                        <table class="writing-table" style="font-size:15px;">
+                            <thead>
+                                <tr><th style="width:90px;">方法</th><th>示例</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>总结发现</td><td>“通过这次观察，我发现一颗小小的种子竟然有这么大的力量！”</td></tr>
+                                <tr><td>表达感受</td><td>“看着豆芽一天天长大，我感到无比惊喜和快乐。”</td></tr>
+                                <tr><td>收获感悟</td><td>“这次观察让我明白了，生命真是太神奇了！”</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块7：范文引路 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">📖</span> 第七步：范文引路
+            </div>
+            <div class="card-content">
+                <div class="fanwen">
+                    <div class="title">🌱 绿豆发芽观察日记</div>
+                    <div class="body">
+                        <span class="diary-day">📅 10月10日 星期四 晴</span>
+                        <p>今天，老师布置了一项有趣的作业——观察绿豆发芽。我找了几颗圆滚滚的绿豆，放在一个小碗里，倒上清水。绿豆像一颗颗绿色的小宝石，沉在水底，安安静静地躺着。我期待着它们的变化。</p>
+
+                        <span class="diary-day">📅 10月12日 星期六 晴</span>
+                        <p>两天过去了，我迫不及待地跑去看我的绿豆。哇！绿豆变大了，像喝饱了水的小胖子，肚子圆鼓鼓的。有几颗绿豆的皮已经裂开了一条缝，露出了白色的小芽尖，像刚睡醒的小宝宝探出了头。我轻轻地摸了摸，绿豆变得软软的了。</p>
+
+                        <span class="diary-day">📅 10月14日 星期一 晴</span>
+                        <p>今天真是神奇的一天！绿豆的芽长长了，有的已经有两厘米了。白白嫩嫩的芽茎像一个个小逗号，有的弯着腰，有的直挺挺地站着。更让我惊喜的是，有两颗绿豆的皮已经完全脱落了，露出了淡黄色的豆瓣。太神奇了！</p>
+
+                        <span class="diary-day">📅 10月16日 星期三 多云</span>
+                        <p>豆芽越长越高，最长的一根已经有五厘米了！它们的茎笔直笔直的，像一个个站得笔直的小士兵。豆瓣中间长出了两片嫩黄的小叶子，像张开的小手。看着这些小生命一天天长大，我心里充满了成就感。</p>
+
+                        <p style="margin-top:10px; font-weight:600; color:#2d5a4a;">📝 观察感悟：</p>
+                        <p>通过这次观察，我发现一颗小小的种子竟然有这么大的力量！从一颗硬邦邦的绿豆，变成一根鲜嫩翠绿的豆芽，生命真是太神奇了！做任何事情都像豆芽生长一样，需要耐心和时间，不能着急。</p>
+                    </div>
+                    <div class="comment">
+                        <strong>📝 点评：</strong> 这篇日记按时间顺序记录了绿豆发芽的全过程，用上了“五感”描写（看、摸），语言生动有趣，结尾写出了观察后的收获和感悟。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块8：写作清单 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="emoji">✅</span> 第八步：写完对照检查
+            </div>
+            <div class="card-content">
+                <ul class="checklist">
+                    <li><span class="box">☐</span> 有正确的日记格式（日期、星期、天气）</li>
+                    <li><span class="box">☐</span> 写出了观察对象最初的样子</li>
+                    <li><span class="box">☐</span> 记录了连续观察到的变化过程（至少3个时间点）</li>
+                    <li><span class="box">☐</span> 用上了“五感”中的至少两种描写</li>
+                    <li><span class="box">☐</span> 写出了自己在观察中的心情和发现</li>
+                    <li><span class="box">☐</span> 结尾写出了观察后的感受或收获</li>
+                    <li><span class="box">☐</span> 语句通顺，没有错别字</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块9：教学建议 -->
+        <div class="card" style="border-left-color:#c9a87a;">
+            <div class="card-title">
+                <span class="emoji">🧑‍🏫</span> 教师教学建议
+            </div>
+            <div class="card-content">
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <div class="label">⏰ 提前布置</div>
+                        <div class="desc">观察日记需要时间积累，建议提前一周布置观察任务，让学生在课堂上学完方法后回家实践。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">📋 用表格辅助</div>
+                        <div class="desc">给学生发观察记录表，每天记录变化，最后整理成文，降低写作难度。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">🌿 实物展示</div>
+                        <div class="desc">把学生观察的实物（如豆芽、蒜苗）带到课堂上展示，激发学生的表达欲望。</div>
+                    </div>
+                    <div class="mini-card">
+                        <div class="label">📚 对比阅读</div>
+                        <div class="desc">展示不同风格的观察日记（科学式、文学式），让学生感受不同的表达方式。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div style="text-align:center; margin-top:16px; padding-top:16px; border-top:2px solid #e6ddd0; color:#8a7a6e; font-size:15px;">
+            📚 部编版四年级上册 · 第三单元习作 · 深度预习
+        </div>
+    </div>
+</body>
+</html>

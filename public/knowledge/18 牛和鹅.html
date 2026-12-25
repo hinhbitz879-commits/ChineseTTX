@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🐂🦢 牛和鹅 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #b8a68a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #b8a68a;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #b8a68a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #b8a68a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🐂🦢 牛和鹅 <small>四年级上册 · 第六单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 牛和鹅</p>
+                        <p><span class="tag">年级</span> 四年级上册 第六单元</p>
+                        <p><span class="tag">作者</span> 任大霖（1929—1995），中国当代儿童文学作家，代表作有《蟋蟀》《童年时代的朋友》等。</p>
+                        <p><span class="tag">文体</span> 叙事散文</p>
+                        <p><span class="tag">背景</span> 课文通过童年时“我”被鹅追赶的经历，以及后来在牛和鹅面前的不同态度，揭示了“角度不同，结果不同”的道理。文章以小见大，充满生活气息和人生哲理。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“童年啊！是梦中的真，是真中的梦，是回忆时含泪的微笑。” —— 冰心</p>
+                        <p><strong>✨ 阅读要素：</strong> 学习用批注的方法阅读。</p>
+                        <p><strong>✏️ 习作要素：</strong> 记一次游戏，把游戏过程写清楚。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要学会边读边在边上写写自己的想法和感受；写作文的时候，要按顺序把一件事的过程写清楚。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 课文记叙了“我”因为相信“牛看人大、鹅看人小”的说法，所以不怕牛却怕鹅。一次被鹅追赶的经历让“我”狼狈不堪，后来在金奎叔的帮助下，“我”改变了看法，认识到看待事物要从不同角度出发。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1-4段）</span> 起因：我们不怕牛却怕鹅，因为“牛看人大、鹅看人小”。<br/>
+                            <span class="tag">第二部分（第5-11段）</span> 经过：“我”被鹅追赶，金奎叔赶走了鹅。<br/>
+                            <span class="tag">第三部分（第12-14段）</span> 结果：“我”改变了看法，明白角度不同结果不同。</p>
+                        <p><strong>中心思想：</strong> 通过被鹅追赶的经历，告诉我们：看待事物要从不同角度出发，不能只凭主观印象。换个角度看问题，可能会有完全不同的认识。</p>
+                        <p><strong>作者情感：</strong> 从害怕到领悟，内心发生了成长和变化。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">谓 wèi <span class="pinyin">称谓</span></span>
+                            <span class="word-item">拳 quán <span class="pinyin">拳击</span></span>
+                            <span class="word-item">捶 chuí <span class="pinyin">捶打</span></span>
+                            <span class="word-item">襟 jīn <span class="pinyin">衣襟</span></span>
+                            <span class="word-item">膊 bó <span class="pinyin">赤膊</span></span>
+                            <span class="word-item">瓶 píng <span class="pinyin">花瓶</span></span>
+                            <span class="word-item">怖 bù <span class="pinyin">恐怖</span></span>
+                            <span class="word-item">凭 píng <span class="pinyin">凭证</span></span>
+                            <span class="word-item">欺 qī <span class="pinyin">欺骗</span></span>
+                            <span class="word-item">掐 qiā <span class="pinyin">掐断</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">所谓 <span class="pinyin">suǒ wèi</span> 所说的</span>
+                            <span class="word-item">欺负 <span class="pinyin">qī fù</span> 用态度或动作对待别人</span>
+                            <span class="word-item">恐怖 <span class="pinyin">kǒng bù</span> 令人害怕</span>
+                            <span class="word-item">凭借 <span class="pinyin">píng jiè</span> 依靠、借用</span>
+                            <span class="word-item">掐住 <span class="pinyin">qiā zhù</span> 用指甲用力夹住</span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“大家都说：牛的眼睛看人，觉得人比牛大，所以牛是怕人的；鹅的眼睛看人，觉得人比鹅小，所以鹅不怕人。” —— 开篇点题，引出下文。</div>
+                        <div class="sentence-box">“我们马上都不说话了，贴着墙壁，悄悄地走过去。” —— 动作描写，写出“我们”的害怕。</div>
+                        <div class="sentence-box">“鹅要咬死我了！” —— 语言描写，写出“我”的恐惧。</div>
+                        <div class="sentence-box">“它虽然把我们看得比它小，可我们实在比它强呀！” —— 点明中心，升华主题。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “所谓”“衣襟”“恐怖”“欺负”“掐住”—— 这些词语生动地写出了人物的心理和动作。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> “我们”为什么不怕牛却怕鹅？“我”被鹅追赶时的表现是怎样的？
+                            <div class="answer"><span class="label">参考答案：</span>因为大家都说牛看人觉得人比牛大，所以牛怕人；鹅看人觉得人比鹅小，所以鹅不怕人。“我”被鹅追赶时吓得大哭，又怕又急，大声呼救，非常狼狈。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> 金奎叔是怎么对付鹅的？他的话让“我”明白了什么道理？
+                            <div class="answer"><span class="label">参考答案：</span>金奎叔一把抓住鹅的脖子，把它扔到远处。他告诉“我”：鹅虽然把人看得很小，但人实际上比鹅强得多。这让“我”明白了，看待事物不能只看表面，换个角度就会有不同的认识。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 课文用了哪些方法来描写“我”被鹅追赶时的害怕？
+                            <div class="answer"><span class="label">参考答案：</span>①动作描写：“贴着墙壁，悄悄地走过去”“我吓得腿也软了”；②语言描写：“鹅要咬死我了！”；③心理描写：“我吓得大哭”。这些描写让读者感同身受。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> “它虽然把我们看得比它小，可我们实在比它强呀！”这句话对你有什么启发？
+                            <div class="answer"><span class="label">参考答案：</span>启发我们不要被别人的看法或者表面现象吓倒。要相信自己，用客观的眼光看待事物。有时候我们觉得自己不行，是因为角度不对，换一个角度就会发现自己的优势。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你有没有因为“角度不同”而改变看法的经历？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）有一次我觉得数学很难，总学不好。后来换了一种学习方法，从基础题开始做，慢慢找到了感觉，觉得数学也没有那么可怕了。这就是换一个角度、换一种方法带来的改变。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 任大霖与儿童文学：任大霖是当代中国儿童文学的重要作家，他的作品充满童趣和生活气息，深受小读者喜爱。</p>
+                        <p>📚 推荐阅读：任大霖《蟋蟀》——感受童年生活的快乐与思考。</p>
+                        <p>🌿 关于“视角”的哲理：“横看成岭侧成峰，远近高低各不同”——苏轼的诗句告诉我们同样的事物从不同角度看会有不同的样子。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“所谓”的“谓”正确读音是？', options: ['A. wèi', 'B. wéi', 'C. wěi'],
+                    answer: 0, explanation: '“谓”读 wèi，意思是“说、称为”。' },
+                { id: 2, type: '基础·读音', question: '“捶捶背”的“捶”正确读音是？', options: ['A. chuí', 'B. chuī', 'C. cuí'],
+                    answer: 0, explanation: '“捶”读 chuí，指敲打。' },
+                { id: 3, type: '基础·读音', question: '“衣襟”的“襟”正确读音是？', options: ['A. jīn', 'B. jìn', 'C. qín'],
+                    answer: 0, explanation: '“襟”读 jīn，指衣服的胸前的部分。' },
+                { id: 4, type: '基础·读音', question: '“恐怖”的“怖”正确读音是？', options: ['A. bù', 'B. pù', 'C. bū'],
+                    answer: 0, explanation: '“怖”读 bù，指害怕。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“所谓”在文中的意思是？', options: ['A. 所说的', 'B. 所谓的', 'C. 无所谓的'],
+                    answer: 0, explanation: '“所谓”指所说的、大家常说的。' },
+                { id: 6, type: '基础·词语', question: '“欺负”在文中的意思是？', options: ['A. 用粗暴的态度对待别人', 'B. 帮助别人', 'C. 关心别人'],
+                    answer: 0, explanation: '“欺负”指用态度或动作压迫别人。' },
+                { id: 7, type: '基础·词语', question: '“恐怖”的意思是？', options: ['A. 害怕、可怕', 'B. 高兴', 'C. 平静'],
+                    answer: 0, explanation: '“恐怖”指令人害怕。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '“我们”为什么怕鹅？', options: ['A. 因为鹅很大', 'B. 因为鹅看人觉得人比鹅小', 'C. 因为鹅很凶'],
+                    answer: 1, explanation: '“鹅的眼睛看人，觉得人比鹅小，所以鹅不怕人。”' },
+                { id: 9, type: '理解·细节', question: '“我”被鹅追赶时，谁帮助了“我”？', options: ['A. 爸爸', 'B. 金奎叔', 'C. 老师'],
+                    answer: 1, explanation: '金奎叔赶走了鹅。' },
+                { id: 10, type: '理解·细节', question: '金奎叔是怎么对付鹅的？', options: ['A. 用棍子打', 'B. 抓住鹅脖子扔出去', 'C. 用石头砸'],
+                    answer: 1, explanation: '“金奎叔一把抓住鹅的脖子，把它扔到远处。”' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '“我”为什么后来不怕鹅了？', options: ['A. 因为鹅走了', 'B. 因为明白人比鹅强', 'C. 因为长大了'],
+                    answer: 1, explanation: '金奎叔的话让“我”明白了人比鹅强。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“贴着墙壁，悄悄地走过去”用了什么描写方法？', options: ['A. 动作描写', 'B. 语言描写',
+                        'C. 心理描写'
+                    ], answer: 0, explanation: '这是动作描写，写出了“我们”害怕的样子。' },
+                { id: 13, type: '深度·表达', question: '“鹅要咬死我了！”属于什么描写？', options: ['A. 动作描写', 'B. 语言描写', 'C. 心理描写'],
+                    answer: 1, explanation: '这是“我”说的话，是语言描写。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '课文告诉我们什么道理？', options: ['A. 不要怕鹅', 'B. 换个角度看问题，会有不同认识',
+                        'C. 牛比鹅可爱'
+                    ], answer: 1, explanation: '课文告诉我们要从不同角度看问题。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '本单元学习的阅读方法是？', options: ['A. 默读', 'B. 用批注的方法阅读', 'C. 快速阅读'],
+                    answer: 1, explanation: '本单元学习用批注的方法阅读。' },
+                { id: 16, type: '语文要素', question: '学习用批注的方法阅读，以下哪个做法最能体现？', options: ['A. 只读不写', 'B. 边读边在旁做标记、写感受',
+                        'C. 抄写原文'
+                    ], answer: 1, explanation: '批注就是边读边写下自己的想法和感受。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还读过任大霖的哪些作品？', options: ['A. 《蟋蟀》', 'B. 《童年时代的朋友》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '《蟋蟀》《童年时代的朋友》都是任大霖的作品。' },
+                { id: 18, type: '拓展·生活', question: '你从课文中受到了什么启发？', options: ['A. 要换角度思考问题', 'B. 不要被表面现象吓倒',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '课文告诉我们换角度思考和不要被表面现象吓倒。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“掐住”的近义词是？', options: ['A. 抓住', 'B. 松开', 'C. 放下'],
+                    answer: 0, explanation: '“掐住”指用力夹住，近义词是“抓住”。' },
+                { id: 20, type: '理解·细节', question: '“我”被鹅追赶时的心情是怎样的？', options: ['A. 高兴', 'B. 害怕、慌张', 'C. 平静'],
+                    answer: 1, explanation: '“我”吓得大哭，非常害怕。' },
+                { id: 21, type: '深度·表达', question: '“它虽然把我们看得比它小，可我们实在比它强呀！”这句话在文中的作用是？', options: ['A. 点明中心',
+                        'B. 描写环境', 'C. 介绍人物'
+                    ], answer: 0, explanation: '这句话揭示了文章的主题。' },
+                { id: 22, type: '语文要素', question: '批注阅读时，我们可以写些什么？', options: ['A. 自己的疑问', 'B. 自己的感受', 'C. 以上都是'],
+                    answer: 2, explanation: '批注可以写疑问、感受、评价等。' },
+                { id: 23, type: '拓展·生活', question: '你遇到过因为“角度不同”而改变看法的情况吗？', options: ['A. 遇到过', 'B. 没有', 'C. 不确定'],
+                    answer: 0, explanation: '生活中常会遇到这样的情况。' },
+                { id: 24, type: '基础·读音', question: '“凭借”的“凭”正确读音是？', options: ['A. píng', 'B. bǐng', 'C. pín'],
+                    answer: 0, explanation: '“凭”读 píng，指依靠。' },
+                { id: 25, type: '理解·细节', question: '“我”被鹅追赶时，鹅是怎么样的？', options: ['A. 很温和', 'B. 很凶猛', 'C. 很害怕'],
+                    answer: 1, explanation: '鹅伸直了脖子，嘎嘎地叫着，很凶猛。' },
+                { id: 26, type: '深度·批判', question: '你觉得“牛看人大、鹅看人小”的说法对吗？', options: ['A. 对，因为牛和鹅的眼睛确实不同',
+                        'B. 不对，人的大小不会因为动物怎么看而改变', 'C. 不确定'
+                    ], answer: 1, explanation: '这个说法只是人的想象，不是事实。' },
+                { id: 27, type: '语文要素', question: '用批注的方法阅读时，可以在哪些地方做标记？', options: ['A. 在不懂的地方', 'B. 在写得好的地方',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '批注可以在不懂、有疑问或写得好的地方做标记。' },
+                { id: 28, type: '拓展·生活', question: '你从课文中得到了什么成长？', options: ['A. 学会了换角度思考', 'B. 学会了更勇敢',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '课文让人学会换角度思考和更勇敢。' },
+                { id: 29, type: '基础·词语', question: '“恐怖”的反义词是？', options: ['A. 害怕', 'B. 镇定', 'C. 慌张'],
+                    answer: 1, explanation: '“恐怖”指害怕，反义词是“镇定”。' },
+                { id: 30, type: '理解·推断', question: '金奎叔的话对“我”有什么影响？', options: ['A. 让“我”不再怕鹅', 'B. 让“我”明白了道理',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '金奎叔的话让“我”不再怕鹅，也明白了道理。' },
+                { id: 31, type: '深度·表达', question: '“鹅要咬死我了！”中的“要”写出了什么？', options: ['A. 鹅真的会咬死人', 'B. “我”的极度恐惧',
+                        'C. 鹅在开玩笑'
+                    ], answer: 1, explanation: '“要”写出了“我”当时极度恐惧的心理。' },
+                { id: 32, type: '语文要素', question: '批注阅读时，你可以用什么符号？', options: ['A. 问号', 'B. 星号', 'C. 以上都可以'],
+                    answer: 2, explanation: '批注时可以使用各种符号做标记。' },
+                { id: 33, type: '拓展·生活', question: '你还知道哪些关于“视角”的道理？', options: ['A. “横看成岭侧成峰”', 'B. “只缘身在此山中”',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '两句诗都说明了不同角度看到的不同。' },
+                { id: 34, type: '理解·细节', question: '“我”被鹅追赶时，谁在场？', options: ['A. 金奎叔', 'B. 小伙伴', 'C. 老师'],
+                    answer: 1, explanation: '“我们”是指“我”和几个小伙伴。' },
+                { id: 35, type: '深度·批判', question: '你觉得课文中的“我”是一个怎样的人？', options: ['A. 胆小、容易害怕', 'B. 善于从经历中学习',
+                        'C. 骄傲自大'
+                    ], answer: 1, explanation: '“我”能从经历中领悟道理，善于学习。' },
+                { id: 36, type: '语文要素', question: '如果你要用批注的方法读课文，你会怎么做？', options: ['A. 边读边写自己的想法', 'B. 只读不写',
+                        'C. 只抄好词好句'
+                    ], answer: 0, explanation: '批注阅读要边读边写下自己的想法。' },
+                { id: 37, type: '基础·读音', question: '“胳膊”的“膊”正确读音是？', options: ['A. bó', 'B. pó', 'C. bō'],
+                    answer: 0, explanation: '“膊”读 bó，指胳膊。' },
+                { id: 38, type: '理解·细节', question: '“我们”对牛的态度是什么？', options: ['A. 害怕', 'B. 不怕', 'C. 讨厌'],
+                    answer: 1, explanation: '因为觉得牛怕人，所以不怕牛。' },
+                { id: 39, type: '深度·表达', question: '“它虽然把我们看得比它小，可我们实在比它强呀！”中的“强”指的是什么？', options: ['A. 力气大',
+                        'B. 比鹅强', 'C. 人的智慧和能力'
+                    ], answer: 2, explanation: '“强”不仅指力气，更指人的智慧和能力。' },
+                { id: 40, type: '拓展·生活', question: '如果让你写一篇关于“成长”的故事，你会怎么写？', options: ['A. 写一次害怕的经历',
+                        'B. 写一次领悟道理的经历', 'C. 以上都可以'
+                    ], answer: 2, explanation: '成长的故事可以写害怕的经历，也可以写领悟道理的经历。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

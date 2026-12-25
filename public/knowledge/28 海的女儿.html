@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🌊 28 海的女儿 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #ecfdf5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            border: 1px solid #99f6e4;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #0d9488;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f766e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #ecfdf5;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #5eead4;
+            color: #0d9488;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #f0fdf4;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #99f6e4;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #0d9488;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f766e;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #99f6e4;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #115e59;
+        }
+
+        .highlight-box {
+            background: #ecfdf5;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.8;
+            border: 1px solid #5eead4;
+            margin: 10px 0;
+            color: #0d9488;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #0d9488;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #ecfdf5;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #ecfdf5;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #115e59;
+            border-left: 3px solid #0d9488;
+        }
+
+        .btn-primary {
+            background: #5eead4;
+            border: 1px solid #2dd4bf;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #115e59;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #0d9488;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🌊 28 海的女儿
+                <small>四年级下册 · 第八单元 · 第28课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📌 课文概述</div>
+                    <div class="module-content">
+                        <p><span class="tag">作者</span> 汉斯·克里斯蒂安·安徒生，19世纪丹麦著名的童话大师，被誉为“现代童话之父”。</p>
+                        <p><span class="tag">题材</span> 经典抒情悲剧童话（长篇小说节选）。</p>
+                        <p><span class="tag">主要内容</span> 生活在深海里的小人鱼向往人类的生活。为了获得人类的灵魂和王子的爱，她忍痛用甜美的声音和海巫婆交换药水，让尾巴变成了双腿。虽然她救了王子，但王子却误以为是别国公主救了自己并与之结婚。在破晓之时，小人鱼不忍用能拯救自己的匕首刺向王子，毅然抛弃生命跃入大海，化为纯洁的泡沫，并在空气中赢得了不灭的灵魂。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">✨ 童话里的深刻寓意</div>
+                    <div class="module-content">
+                        <div class="highlight-box">
+                            纯洁高尚的爱是无私奉献，即使化为泡沫，依然闪耀着不灭的灵魂之光。
+                        </div>
+                        <p><strong>【深层哲理】：</strong>小人鱼的追求，不仅是对爱情的执着，更是对更高、更美、更高尚精神世界（“不灭的灵魂”）的执着向往。她的奉献与成全，超越了占有的自私，展示了人性中最闪光、最伟大的善良与纯真。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 重点生词注解</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>向往：</strong> 因热爱、羡慕或憧憬而希望得到或达到。</p>
+                        <p>🔹 <strong>忍受：</strong> 把痛苦、困难、脾气或不幸勉强承受下来。</p>
+                        <p>🔹 <strong>凄美：</strong> 凄凉而又美丽。</p>
+                        <p>🔹 <strong>不灭的灵魂：</strong> 童话中指高尚纯洁的精神生命，代表着不朽的精神追求。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度探究（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 小人鱼为了实现变成人类的梦想，付出了什么沉重的代价？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                ① <strong>牺牲歌声：</strong>她将自己美妙绝伦的歌声送给了海巫婆，被割去了舌头，变成了哑巴。<br/>
+                                ② <strong>肉体剧痛：</strong>巫婆警告她，药水会像一把尖刀割裂她的身体，化为双腿后，她走的每一步路都会像在锋利的刀刃上跳舞一样，痛苦难忍。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 在最后关头，小人鱼为什么没有用匕首刺死王子来换取自己的生存？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                因为小人鱼对王子拥有最纯正、最善良、最不求回报的爱。比起夺走心爱之人的生命来拯救自己，她宁可牺牲自己。这种无私善良的灵魂，超越了大海的生命限制，让她在清晨金色的晨曦中，得到了通往不灭灵魂的机会。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #0d9488;">🎮 海洋女儿智慧大通关</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '《海的女儿》是哪位享誉世界的童话大师一生中最具艺术感染力的经典代表作？',
+                options: ['A. 格林兄弟', 'B. 汉斯·克里斯蒂安·安徒生', 'C. 查尔斯·贝洛', 'D. 奥斯卡·王尔德'],
+                answer: 1,
+                explanation: '安徒生是19世纪丹麦的伟大儿童文学作家，代表作有《海的女儿》《丑小鸭》《卖火柴的小女孩》等。'
+            },
+            {
+                question: '小人鱼向海巫婆换取可以幻化成双腿的药水时，被巫婆拿走了什么作为代价？',
+                options: ['A. 她美丽的五彩鱼尾', 'B. 她最喜欢的红珊瑚项链', 'C. 她甜美、动听的歌声（割掉了舌头）', 'D. 她海里所有的珍珠财宝'],
+                answer: 2,
+                explanation: '海巫婆提出要用小人鱼甜美的嗓音和优美的歌声换取魔药。'
+            },
+            {
+                question: '巫婆警告小人鱼，服下魔药后她走路时会伴随着什么感觉？',
+                options: ['A. 像踩在软绵绵的白云之上轻盈起舞', 'B. 像光脚踩在尖刀和锋利的刀刃上一样剧烈刺痛', 'C. 没有任何感觉，健步如飞', 'D. 感觉像在水里游泳一样滑溜溜的'],
+                answer: 1,
+                explanation: '巫婆明确告诉她，虽然她走起路来比任何人都轻盈，但每走一步都会像踩在锋利的刀口上一样痛不欲生。'
+            },
+            {
+                question: '在婚礼后的清晨，不肯伤害王子的善良的小人鱼，最终迎着清晨的第一缕阳光化作了什么？',
+                options: ['A. 一只快乐的自由海鸥', 'B. 金色沙滩上一颗五彩的贝壳', 'C. 海面上美丽的白色泡沫，并在风中获得了不灭的灵魂', 'D. 回到了海底的深宫之中继续做公主'],
+                answer: 2,
+                explanation: '不愿伤害王子的小人鱼化为了海上的泡沫。但由于她高尚而纯洁的爱和不灭的向往，她被天空中的空气之女接走，赢得了属于自己的“不灭的灵魂”。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">太令人感动了！你已成功通过了《海的女儿》智慧大考研，感悟真爱与崇高的不灭灵魂！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

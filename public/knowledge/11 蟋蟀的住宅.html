@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🏠 蟋蟀的住宅 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #b8a68a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5a4a3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #b8a68a;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #b8a68a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #b8a68a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🏠 蟋蟀的住宅 <small>四年级上册 · 第三单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 蟋蟀的住宅</p>
+                        <p><span class="tag">年级</span> 四年级上册 第三单元</p>
+                        <p><span class="tag">作者</span> 法布尔（1823—1915），法国著名昆虫学家、文学家。代表作《昆虫记》用生动优美的语言记录了昆虫的世界，被誉为“昆虫的史诗”。</p>
+                        <p><span class="tag">文体</span> 说明文 · 观察笔记</p>
+                        <p><span class="tag">背景</span> 法布尔一生致力于昆虫研究，他用毕生精力观察昆虫的生活习性，写成了十卷本的《昆虫记》。这篇课文节选自《昆虫记》，体现了法布尔细致入微的观察和生动的描写。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“处处留心皆学问。” —— 本单元主题为“观察与发现”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 体会文章准确生动的表达，感受作者连续细致的观察。</p>
+                        <p><strong>✏️ 习作要素：</strong> 进行连续观察，学写观察日记。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要学习作者是怎样仔细观察蟋蟀、把它的住宅写得清楚又生动的；写作文的时候，要学会连续观察一样事物，把观察到的变化记录下来。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 课文介绍了蟋蟀住宅的特点——选址谨慎、排水优良、阳光充足、内部平整光滑，以及蟋蟀是如何精心建造这座住宅的，展现了蟋蟀的勤劳与智慧。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1段）</span> 总起：蟋蟀的住宅是伟大的工程。<br/>
+                            <span class="tag">第二部分（第2-6段）</span> 住宅的特点：选址、外部环境、内部结构。<br/>
+                            <span class="tag">第三部分（第7-10段）</span> 建造过程：如何用工具修建住宅，以及不同季节的工作。<br/>
+                            <span class="tag">第四部分（第11段）</span> 总结：蟋蟀的住宅是它辛勤劳动的成果。</p>
+                        <p><strong>中心思想：</strong> 通过介绍蟋蟀住宅的特点和建造过程，表现了蟋蟀的勤劳、智慧和坚持不懈的精神，也体现了作者长期细致观察的科学态度。</p>
+                        <p><strong>作者情感：</strong> 赞叹、敬佩、对自然生命的尊重与热爱。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">蟋 xī <span class="pinyin">蟋蟀</span></span>
+                            <span class="word-item">蟀 shuài <span class="pinyin">蟋蟀</span></span>
+                            <span class="word-item">宅 zhái <span class="pinyin">宅子</span></span>
+                            <span class="word-item">隐 yǐn <span class="pinyin">隐藏</span></span>
+                            <span class="word-item">蔽 bì <span class="pinyin">隐蔽</span></span>
+                            <span class="word-item">毫 háo <span class="pinyin">丝毫</span></span>
+                            <span class="word-item">搜 sōu <span class="pinyin">搜寻</span></span>
+                            <span class="word-item">掘 jué <span class="pinyin">发掘</span></span>
+                            <span class="word-item">抛 pāo <span class="pinyin">抛弃</span></span>
+                            <span class="word-item">倾 qīng <span class="pinyin">倾倒</span></span>
+                            <span class="word-item">扒 bā <span class="pinyin">扒开</span></span>
+                            <span class="word-item">锯 jù <span class="pinyin">电锯</span></span>
+                            <span class="word-item">踏 tà <span class="pinyin">踏实</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">隐蔽 <span class="pinyin">yǐn bì</span> 借旁的事物来遮掩</span>
+                            <span class="word-item">搜索 <span class="pinyin">sōu suǒ</span> 仔细寻找</span>
+                            <span class="word-item">毫不可惜 <span class="pinyin">háo bù kě xī</span> 一点也不觉得可惜</span>
+                            <span class="word-item">倾斜 <span class="pinyin">qīng xié</span> 歪斜</span>
+                            <span class="word-item">平坦 <span class="pinyin">píng tǎn</span> 没有高低凹凸</span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“蟋蟀和它们不同，不肯随遇而安。” —— 用对比写出蟋蟀的与众不同。</div>
+                        <div class="sentence-box">“它用前足扒土，还用钳子搬掉较大的土块。它用强有力的后足踏地。” —— 准确写出蟋蟀建造住宅的动作。</div>
+                        <div class="sentence-box">“假使我们想到蟋蟀用来挖掘的工具是那样简单，这座住宅真可以算是伟大的工程了。” —— 表达对蟋蟀的赞叹。</div>
+                        <div class="sentence-box">“蟋蟀的住宅可以算是伟大的工程。” —— 首尾呼应，突出主题。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “随遇而安”“隐蔽”“毫不可惜”“倾斜”“伟大的工程”—— 这些词语既准确又生动，让读者感受到蟋蟀住宅的精巧和蟋蟀的勤劳。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 蟋蟀的住宅有哪些特点？它和一般的昆虫洞穴有什么不同？
+                            <div class="answer"><span class="label">参考答案：</span>特点：选址谨慎（排水好、阳光足）、外部隐蔽（有草丛遮掩）、内部平整光滑、有墙壁和天花板。一般的昆虫洞穴比较简陋，蟋蟀的住宅则精心设计，像一座小房子。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> “蟋蟀和它们不同，不肯随遇而安”中的“随遇而安”是什么意思？为什么说蟋蟀“不肯”？
+                            <div class="answer"><span class="label">参考答案：</span>“随遇而安”指能适应各种环境，随便找个地方就住下。蟋蟀“不肯”是因为它对住宅要求很高，要自己选择合适的地方，精心建造，而不是随便找个洞穴住进去。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 课文为什么把蟋蟀的洞穴称为“住宅”而不是“洞穴”？
+                            <div class="answer"><span class="label">参考答案：</span>因为蟋蟀的洞穴不是随便挖的，而是经过精心设计和建造的，有卧室、有墙壁、有天花板，就像人类的住宅一样。用“住宅”体现了作者对蟋蟀的尊重和赞叹。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 法布尔为什么能把蟋蟀的住宅写得这么详细？这对你有什么启发？
+                            <div class="answer"><span class="label">参考答案：</span>因为法布尔长期、细致地观察蟋蟀，才能写出这么多细节。启发我们：无论做什么事，只要认真观察、坚持不懈，就一定能发现很多别人发现不了的东西。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你观察过哪种小动物或昆虫的巢穴？它有什么特别之处？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）我观察过蚂蚁窝，外面看只是一个小土堆，但里面有很多通道和房间，有专门放食物的、有专门养幼虫的，非常复杂。小小的蚂蚁居然能建出这么精巧的家，真让人佩服。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 法布尔与《昆虫记》：法布尔用毕生精力观察昆虫，他的《昆虫记》被称为“昆虫的史诗”。他不仅记录了昆虫的生活，还以人性观照虫性，充满了对生命的关爱。</p>
+                        <p>📚 推荐阅读：法布尔《昆虫记》（儿童版）——了解更多昆虫的奇妙世界。</p>
+                        <p>🌿 蟋蟀文化：蟋蟀在中国文化中有着悠久的历史，古人常以斗蟋蟀为乐，蟋蟀也是秋夜鸣叫的代表，在古诗中常被写到，如“蟋蟀在堂，岁聿其莫”。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“蟋蟀”的“蟀”正确读音是？', options: ['A. shuài', 'B. suài', 'C. shuāi'],
+                    answer: 0, explanation: '“蟀”读 shuài，与“蟋”组成“蟋蟀”。' },
+                { id: 2, type: '基础·读音', question: '“隐蔽”的“蔽”正确读音是？', options: ['A. bì', 'B. pì', 'C. bèi'],
+                    answer: 0, explanation: '“蔽”读 bì，指遮盖、挡住。' },
+                { id: 3, type: '基础·读音', question: '“搜索”的“搜”正确读音是？', options: ['A. sōu', 'B. shōu', 'C. sǒu'],
+                    answer: 0, explanation: '“搜”读 sōu，指仔细寻找。' },
+                { id: 4, type: '基础·读音', question: '“倾斜”的“倾”正确读音是？', options: ['A. qīng', 'B. qíng', 'C. qǐn'],
+                    answer: 0, explanation: '“倾”读 qīng，指歪斜。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“随遇而安”在文中的意思是？', options: ['A. 随便找个地方住下', 'B. 精心建造住宅',
+                        'C. 到处流浪'
+                    ], answer: 0, explanation: '“随遇而安”指能适应各种环境，随便住下。' },
+                { id: 6, type: '基础·词语', question: '“隐蔽”在文中形容什么？', options: ['A. 住宅的内部', 'B. 住宅的外部位置', 'C. 蟋蟀的身体'],
+                    answer: 1, explanation: '“隐蔽”形容蟋蟀的住宅被草丛遮掩，不易被发现。' },
+                { id: 7, type: '基础·词语', question: '“毫不可惜”的意思是？', options: ['A. 非常可惜', 'B. 一点也不可惜', 'C. 有点可惜'],
+                    answer: 1, explanation: '“毫不可惜”指一点也不觉得可惜。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '蟋蟀的住宅通常选择在什么地方？', options: ['A. 草丛中', 'B. 排水好、阳光足的草地', 'C. 石头下面'],
+                    answer: 1, explanation: '“它常常慎重地选择住址，一定要排水优良，并且有温和的阳光。”' },
+                { id: 9, type: '理解·细节', question: '蟋蟀的住宅外部有什么特点？', options: ['A. 非常显眼', 'B. 非常隐蔽', 'C. 非常豪华'],
+                    answer: 1, explanation: '“青草丛中隐藏着一条倾斜的隧道。”' },
+                { id: 10, type: '理解·细节', question: '蟋蟀建造住宅时主要用什么工具？', options: ['A. 前足、钳子、后足', 'B. 尾巴', 'C. 触角'],
+                    answer: 0, explanation: '“它用前足扒土，还用钳子搬掉较大的土块。它用强有力的后足踏地。”' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '为什么作者说蟋蟀的住宅是“伟大的工程”？', options: ['A. 因为住宅很大', 'B. 因为蟋蟀用简单的工具建出了精巧的住宅',
+                        'C. 因为住宅很漂亮'
+                    ], answer: 1, explanation: '蟋蟀用前足、钳子这些简单的工具，建出了精心设计的住宅，所以说是“伟大的工程”。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“蟋蟀和它们不同，不肯随遇而安”用了什么写法？', options: ['A. 对比', 'B. 比喻',
+                        'C. 拟人'
+                    ], answer: 0, explanation: '用其他昆虫和蟋蟀对比，突出蟋蟀的特点。' },
+                { id: 13, type: '深度·表达', question: '课文为什么把蟋蟀的洞穴称为“住宅”？', options: ['A. 因为洞穴很漂亮', 'B. 因为洞穴是精心建造的，像人类的住宅',
+                        'C. 因为洞穴很大'
+                    ], answer: 1, explanation: '“住宅”体现了蟋蟀洞穴的精巧和作者对蟋蟀的尊重。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '这篇课文告诉我们什么道理？', options: ['A. 蟋蟀很聪明', 'B. 只要认真观察就能发现很多奥秘',
+                        'C. 蟋蟀很勤劳'
+                    ], answer: 1, explanation: '课文告诉我们认真观察、坚持不懈就能发现事物的奥秘。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '从课文中可以看出作者进行了怎样的观察？', options: ['A. 偶尔看一次', 'B. 连续细致观察',
+                        'C. 只看了一眼'
+                    ], answer: 1, explanation: '作者从选址、外部、内部、建造过程等方面进行了细致描写。' },
+                { id: 16, type: '语文要素', question: '学习本单元，我们要练习“连续观察”，以下哪个做法最能体现？', options: ['A. 只看一次就写',
+                        'B. 长期跟踪观察并记录', 'C. 听别人说就写'
+                    ], answer: 1, explanation: '连续观察需要长期跟踪，记录变化。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道法布尔的哪些作品？', options: ['A. 《昆虫记》', 'B. 《科学的故事》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '法布尔的主要作品是《昆虫记》等。' },
+                { id: 18, type: '拓展·生活', question: '你观察过哪些昆虫？它们有什么特别的本领？', options: ['A. 蚂蚁会搬运食物', 'B. 蜘蛛会织网',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '蚂蚁和蜘蛛都有特别的本领。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“搜索”的近义词是？', options: ['A. 寻找', 'B. 放弃', 'C. 忽视'],
+                    answer: 0, explanation: '“搜索”指仔细寻找，近义词是“寻找”。' },
+                { id: 20, type: '理解·细节', question: '蟋蟀的住宅内部有什么特点？', options: ['A. 粗糙不平', 'B. 光滑平整', 'C. 有很多杂物'],
+                    answer: 1, explanation: '“内部很光滑，墙壁也修得很平整。”' },
+                { id: 21, type: '深度·表达', question: '“假使我们想到蟋蟀用来挖掘的工具是那样简单，这座住宅真可以算是伟大的工程了”表达了什么？',
+                    options: ['A. 作者的惊讶和赞叹', 'B. 作者的怀疑', 'C. 作者的批评'], answer: 0,
+                explanation: '这句话表达了作者对蟋蟀的赞叹和敬佩。' },
+                { id: 22, type: '语文要素', question: '从课文中你学到了什么观察方法？', options: ['A. 要观察事物的外形', 'B. 要观察事物的变化',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '作者既观察了外形，也观察了建造过程。' },
+                { id: 23, type: '拓展·生活', question: '如果你要观察一种昆虫，你会怎么做？', options: ['A. 每天观察一次并记录', 'B. 只看一次',
+                        'C. 听别人说'
+                    ], answer: 0, explanation: '连续观察并记录是最好的方法。' },
+                { id: 24, type: '基础·读音', question: '“挖掘”的“掘”正确读音是？', options: ['A. jué', 'B. juē', 'C. juè'],
+                    answer: 0, explanation: '“掘”读 jué，指挖土。' },
+                { id: 25, type: '理解·细节', question: '蟋蟀的住宅在什么季节开始修建？', options: ['A. 春天', 'B. 秋天', 'C. 冬天'],
+                    answer: 1, explanation: '“在十月，蟋蟀才开始修整它的住宅。”' },
+                { id: 26, type: '深度·批判', question: '你觉得蟋蟀的住宅真的“伟大”吗？为什么？', options: ['A. 伟大，因为小虫子能建出这么精巧的住宅',
+                        'B. 不伟大，只是个洞穴', 'C. 不确定'
+                    ], answer: 0, explanation: '对蟋蟀这样小的昆虫来说，能建出精心设计的住宅确实很了不起。' },
+                { id: 27, type: '语文要素', question: '作者观察了蟋蟀的哪些方面？', options: ['A. 住宅的特点和建造过程', 'B. 只有住宅的外部',
+                        'C. 只有内部'
+                    ], answer: 0, explanation: '作者全面观察了住宅的特点和建造过程。' },
+                { id: 28, type: '拓展·生活', question: '你从这篇课文中学到了什么？', options: ['A. 要仔细观察', 'B. 蟋蟀很勤劳',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '既学到了观察方法，也了解了蟋蟀。' },
+                { id: 29, type: '基础·词语', question: '“平坦”的反义词是？', options: ['A. 崎岖', 'B. 光滑', 'C. 平整'],
+                    answer: 0, explanation: '“平坦”指没有高低凹凸，反义词是“崎岖”。' },
+                { id: 30, type: '理解·推断', question: '作者为什么能把蟋蟀的住宅写得这么详细？', options: ['A. 因为他想象力丰富', 'B. 因为他长期细致观察',
+                        'C. 因为他学过建筑'
+                    ], answer: 1, explanation: '作者长期细致观察才能写得这么详细。' },
+                { id: 31, type: '深度·表达', question: '“蟋蟀的住宅可以算是伟大的工程”这句话在文中出现两次，有什么作用？', options: ['A. 首尾呼应',
+                        'B. 强调主题', 'C. 以上都是'
+                    ], answer: 2, explanation: '首尾呼应，强调了蟋蟀住宅的伟大。' },
+                { id: 32, type: '语文要素', question: '观察昆虫时，我们应该注意什么？', options: ['A. 观察外形和动作', 'B. 观察生活习性',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '观察昆虫要全面，包括外形、动作和生活习性。' },
+                { id: 33, type: '拓展·生活', question: '你还知道哪些会建“房子”的昆虫？', options: ['A. 蚂蚁', 'B. 蜜蜂', 'C. 以上都是'],
+                    answer: 2, explanation: '蚂蚁和蜜蜂都会建造自己的“房子”。' },
+                { id: 34, type: '理解·细节', question: '蟋蟀的住宅隧道有什么特点？', options: ['A. 弯弯曲曲', 'B. 倾斜的', 'C. 笔直的'],
+                    answer: 1, explanation: '“青草丛中隐藏着一条倾斜的隧道。”' },
+                { id: 35, type: '深度·批判', question: '你觉得蟋蟀的住宅和人类的住宅有什么相似之处？', options: ['A. 都精心设计', 'B. 都需要建造',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '蟋蟀的住宅和人类的住宅都需要精心设计和建造。' },
+                { id: 36, type: '语文要素', question: '如果你要写一篇观察日记，你会怎么写？', options: ['A. 记录观察到的现象', 'B. 写出自己的感受',
+                        'C. 以上都要写'
+                    ], answer: 2, explanation: '观察日记既要写现象，也要写感受。' },
+                { id: 37, type: '基础·读音', question: '“抛”正确读音是？', options: ['A. pāo', 'B. bāo', 'C. pào'],
+                    answer: 0, explanation: '“抛”读 pāo，指扔出去。' },
+                { id: 38, type: '理解·细节', question: '课文说蟋蟀“不肯随遇而安”，那其他昆虫呢？', options: ['A. 也一样', 'B. 大多随遇而安',
+                        'C. 不知道'
+                    ], answer: 1, explanation: '“别的昆虫大多在临时的隐蔽所藏身。”说明其他昆虫大多随遇而安。' },
+                { id: 39, type: '深度·表达', question: '“它用前足扒土，还用钳子搬掉较大的土块”中“扒”“搬”写出了什么？', options: ['A. 蟋蟀的动作',
+                        'B. 蟋蟀的勤劳', 'C. 以上都是'
+                    ], answer: 2, explanation: '这些动词既写出了蟋蟀的动作，也写出了它的勤劳。' },
+                { id: 40, type: '拓展·生活', question: '如果你要写一种小动物，你会学习课文的哪些写法？', options: ['A. 描写外形和习性', 'B. 描写它的“家”',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '可以学习课文描写外形、习性和“家”的方法。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

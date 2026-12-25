@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🏹 纪昌学射 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c9a87a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5d4a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #c9a87a;
+            font-size: 18px;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #c9a87a;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #c9a87a;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🏹 纪昌学射 <small>四年级上册 · 第八单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 纪昌学射</p>
+                        <p><span class="tag">年级</span> 四年级上册 第八单元</p>
+                        <p><span class="tag">作者</span> 本文是根据《列子·汤问》中的相关内容改写的。</p>
+                        <p><span class="tag">文体</span> 寓言故事</p>
+                        <p><span class="tag">背景</span> 纪昌是古代传说中的神箭手，他拜飞卫为师学习射箭。这个故事讲述了纪昌在飞卫的指导下，先练习不眨眼，再练习看小东西，经过长期刻苦训练，最终成为神箭手的故事。它告诉我们：做任何事情都要打好基础，持之以恒才能成功。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“时光如川浪淘沙，青史留名多俊杰。” —— 本单元主题为“历史传说故事”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 了解故事情节，简要复述课文。</p>
+                        <p><strong>✏️ 习作要素：</strong> 写一件事，能写出自己的感受。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要弄清楚故事讲了什么，能用自己的话简单地把故事讲出来；写作文的时候，要把事情写清楚，还要写出自己心里的感受。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 纪昌向飞卫学习射箭，飞卫让他先练习不眨眼，纪昌用织布机的梭子训练，练成了；飞卫又让他练习把极小的东西看大，纪昌用虱子训练，练成了。最后飞卫教他射箭，纪昌成了百发百中的神箭手。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1-2段）</span> 拜师学艺：纪昌拜飞卫为师，开始学习射箭。<br/>
+                            <span class="tag">第二部分（第3-5段）</span> 苦练基本功：练习不眨眼和看小东西，打好基础。<br/>
+                            <span class="tag">第三部分（第6段）</span> 学有所成：纪昌成为百发百中的神箭手。</p>
+                        <p><strong>中心思想：</strong> 通过纪昌学射的故事，告诉我们做任何事情都要从基本功练起，持之以恒、刻苦训练才能取得成功。</p>
+                        <p><strong>作者情感：</strong> 对纪昌刻苦精神的赞赏，对飞卫教学方法的肯定。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">纪 jǐ <span class="pinyin">纪律</span></span>
+                            <span class="word-item">昌 chāng <span class="pinyin">昌明</span></span>
+                            <span class="word-item">射 shè <span class="pinyin">发射</span></span>
+                            <span class="word-item">卫 wèi <span class="pinyin">卫生</span></span>
+                            <span class="word-item">织 zhī <span class="pinyin">组织</span></span>
+                            <span class="word-item">梭 suō <span class="pinyin">梭子</span></span>
+                            <span class="word-item">虱 shī <span class="pinyin">虱子</span></span>
+                            <span class="word-item">锥 zhuī <span class="pinyin">锥子</span></span>
+                            <span class="word-item">靶 bǎ <span class="pinyin">靶心</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">纪昌 <span class="pinyin">jǐ chāng</span> 人名</span>
+                            <span class="word-item">飞卫 <span class="pinyin">fēi wèi</span> 人名，神箭手</span>
+                            <span class="word-item">梭子 <span class="pinyin">suō zi</span> 织布用的工具</span>
+                            <span class="word-item">虱子 <span class="pinyin">shī zi</span> 一种小寄生虫</span>
+                            <span class="word-item">百发百中 <span class="pinyin">bǎi fā bǎi zhòng</span> 形容射箭技术高超</span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“纪昌回家后，就开始练习不眨眼。他躺在织布机下面，睁大眼睛，注视着梭子来回穿梭。” —— 动作描写，写出纪昌刻苦训练。</div>
+                        <div class="sentence-box">“他用一根长头发，绑住一只虱子，把它吊在窗口，然后每天站在虱子旁边，聚精会神地盯着它。” —— 写出纪昌的训练方法。</div>
+                        <div class="sentence-box">“那只小虱子，在纪昌的眼里一天天大起来，练到后来，大得竟然像车轮一样。” —— 夸张，写出纪昌眼力的进步。</div>
+                        <div class="sentence-box">“纪昌成了百发百中的射箭能手。” —— 总结纪昌学射的成果。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “梭子”“虱子”“聚精会神”“百发百中”—— 这些词语生动地写出了纪昌训练的过程和成果。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 飞卫教纪昌射箭，先让他练习什么？再让他练习什么？为什么要这样安排？
+                            <div class="answer"><span class="label">参考答案：</span>先练习不眨眼，再练习把极小的东西看大。因为射箭需要眼力好、注意力集中，这些基本功是射箭的基础，必须先练好，才能进一步学习射箭的技巧。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> 纪昌练习不眨眼和看小东西，对他后来学射箭有什么帮助？
+                            <div class="answer"><span class="label">参考答案：</span>练不眨眼让他能长时间集中注意力，不会受干扰；练看小东西让他的眼力变得敏锐，能看清远处的目标。这两项基本功为他学好射箭打下了坚实的基础。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> “那只小虱子，在纪昌的眼里一天天大起来，练到后来，大得竟然像车轮一样”用了什么修辞手法？这样写有什么好处？
+                            <div class="answer"><span class="label">参考答案：</span>用了夸张的修辞手法。这样写突出了纪昌眼力的进步——从看不见虱子到把虱子看得像车轮一样大，形象地写出了他训练的成果。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 纪昌的成功仅仅是因为他聪明吗？你认为成功最重要的是什么？
+                            <div class="answer"><span class="label">参考答案：</span>不全是。成功最重要的是刻苦训练和持之以恒。纪昌花了很长时间练习基本功，付出了很多努力。聪明或许有帮助，但坚持不懈的努力才是成功的关键。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你在学习或生活中，有没有像纪昌一样“练基本功”的经历？这对你有什么帮助？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）我学钢琴时，老师让我每天练习指法，很枯燥。但坚持练了一段时间后，我发现手指灵活了很多，弹曲子也更容易了。基本功虽然枯燥，但真的很重要。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 《列子》中的寓言：《列子》是战国时期列御寇所著的哲学著作，其中包含了许多著名的寓言故事，如《愚公移山》《杞人忧天》等。</p>
+                        <p>📚 推荐阅读：《列子》寓言故事——了解更多古代智慧。</p>
+                        <p>🌿 百发百中的成语：“百发百中”这个成语现在用来形容射击、投篮等技术非常精准，也比喻做事有充分的把握。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“纪昌”的“纪”正确读音是？', options: ['A. jǐ', 'B. jì', 'C. jí'],
+                    answer: 0, explanation: '“纪”读 jǐ，是纪昌的姓。' },
+                { id: 2, type: '基础·读音', question: '“飞卫”的“卫”正确读音是？', options: ['A. wèi', 'B. wéi', 'C. wěi'],
+                    answer: 0, explanation: '“卫”读 wèi，是飞卫的名字。' },
+                { id: 3, type: '基础·读音', question: '“梭子”的“梭”正确读音是？', options: ['A. suō', 'B. shuō', 'C. suǒ'],
+                    answer: 0, explanation: '“梭”读 suō，指织布用的梭子。' },
+                { id: 4, type: '基础·读音', question: '“虱子”的“虱”正确读音是？', options: ['A. shī', 'B. sī', 'C. shǐ'],
+                    answer: 0, explanation: '“虱”读 shī，指虱子。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“梭子”在文中的用途是？', options: ['A. 织布', 'B. 射箭', 'C. 写字'],
+                    answer: 0, explanation: '“梭子”是织布用的工具。' },
+                { id: 6, type: '基础·词语', question: '“虱子”在文中的作用是？', options: ['A. 训练眼力', 'B. 作为食物', 'C. 作为宠物'],
+                    answer: 0, explanation: '纪昌用虱子来训练看小东西的眼力。' },
+                { id: 7, type: '基础·词语', question: '“百发百中”在文中的意思是？', options: ['A. 箭无虚发', 'B. 射不中', 'C. 很少射中'],
+                    answer: 0, explanation: '“百发百中”形容射箭技术高超。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '纪昌拜谁为师学射箭？', options: ['A. 后羿', 'B. 飞卫', 'C. 养由基'],
+                    answer: 1, explanation: '纪昌拜飞卫为师。' },
+                { id: 9, type: '理解·细节', question: '飞卫让纪昌先练习什么？', options: ['A. 射箭', 'B. 不眨眼', 'C. 拉弓'],
+                    answer: 1, explanation: '飞卫让纪昌先练习不眨眼。' },
+                { id: 10, type: '理解·细节', question: '纪昌用什么方法来练习看小东西？', options: ['A. 看蚂蚁', 'B. 看虱子', 'C. 看蚊子'],
+                    answer: 1, explanation: '纪昌用虱子来练习看小东西。' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '飞卫为什么不让纪昌直接学射箭？', options: ['A. 因为飞卫不想教', 'B. 因为射箭需要先练好基本功',
+                        'C. 因为纪昌不想学'
+                    ], answer: 1, explanation: '飞卫认为基本功是学好射箭的基础。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“小虱子大得像车轮”用了什么修辞手法？', options: ['A. 比喻', 'B. 夸张', 'C. 拟人'],
+                    answer: 1, explanation: '用了夸张手法，突出纪昌眼力的进步。' },
+                { id: 13, type: '深度·表达', question: '课文通过什么方法来表现纪昌的刻苦？', options: ['A. 动作描写', 'B. 心理描写', 'C. 外貌描写'],
+                    answer: 0, explanation: '通过纪昌训练的动作来表现他的刻苦。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '这个故事告诉我们什么道理？', options: ['A. 要打好基础', 'B. 要持之以恒', 'C. 以上都是'],
+                    answer: 2, explanation: '故事告诉我们要打好基础、持之以恒。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '本单元学习的阅读方法是？', options: ['A. 了解故事情节，简要复述', 'B. 快速阅读', 'C. 精读句子'],
+                    answer: 0, explanation: '本单元要了解故事情节，学会简要复述。' },
+                { id: 16, type: '语文要素', question: '简要复述课文，以下哪个做法最能体现？', options: ['A. 背诵原文', 'B. 用自己的话讲清故事内容',
+                        'C. 只讲一个情节'
+                    ], answer: 1, explanation: '简要复述要用自己的话讲清故事内容。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道哪些关于“基本功”重要性的故事？', options: ['A. 达芬奇画鸡蛋', 'B. 练字从笔画开始',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '达芬奇画鸡蛋和练字都体现了基本功的重要性。' },
+                { id: 18, type: '拓展·生活', question: '你从纪昌身上学到了什么？', options: ['A. 要刻苦训练', 'B. 要有耐心', 'C. 以上都是'],
+                    answer: 2, explanation: '纪昌教会我们刻苦和耐心。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“聚精会神”在文中的近义词是？', options: ['A. 专心致志', 'B. 心不在焉', 'C. 三心二意'],
+                    answer: 0, explanation: '“聚精会神”指精神集中，近义词是“专心致志”。' },
+                { id: 20, type: '理解·细节', question: '纪昌练习不眨眼时，躺在什么地方？', options: ['A. 床上', 'B. 织布机下面', 'C. 地上'],
+                    answer: 1, explanation: '“他躺在织布机下面。”' },
+                { id: 21, type: '深度·表达', question: '“那只小虱子，在纪昌的眼里一天天大起来”写出了什么？', options: ['A. 虱子在长大', 'B. 纪昌的眼力在进步',
+                        'C. 纪昌在长大'
+                    ], answer: 1, explanation: '写出了纪昌眼力的进步。' },
+                { id: 22, type: '语文要素', question: '这个故事的主要人物是谁？', options: ['A. 纪昌', 'B. 飞卫', 'C. 以上都是'],
+                    answer: 2, explanation: '主要人物是纪昌和飞卫。' },
+                { id: 23, type: '拓展·生活', question: '你学过的技能中，哪些需要练基本功？', options: ['A. 书法', 'B. 乐器', 'C. 以上都是'],
+                    answer: 2, explanation: '书法和乐器都需要练基本功。' },
+                { id: 24, type: '基础·读音', question: '“靶子”的“靶”正确读音是？', options: ['A. bǎ', 'B. bà', 'C. bā'],
+                    answer: 0, explanation: '“靶”读 bǎ，指射箭的目标。' },
+                { id: 25, type: '理解·细节', question: '纪昌练习看小东西时，用什么绑住虱子？', options: ['A. 绳子', 'B. 头发', 'C. 线'],
+                    answer: 1, explanation: '“他用一根长头发，绑住一只虱子。”' },
+                { id: 26, type: '深度·批判', question: '你觉得飞卫的教学方法好吗？为什么？', options: ['A. 好，从基本功开始教', 'B. 不好，太慢了',
+                        'C. 不知道'
+                    ], answer: 0, explanation: '飞卫的方法从基础开始，循序渐进，很好。' },
+                { id: 27, type: '语文要素', question: '这个故事的主要事件是什么？', options: ['A. 纪昌拜师学射', 'B. 纪昌刻苦训练', 'C. 以上都是'],
+                    answer: 2, explanation: '课文包含了拜师和训练两方面。' },
+                { id: 28, type: '拓展·生活', question: '你从“持之以恒”中得到了什么启发？', options: ['A. 坚持很重要', 'B. 不能半途而废', 'C. 以上都是'],
+                    answer: 2, explanation: '持之以恒要求我们坚持到底。' },
+                { id: 29, type: '基础·词语', question: '“高明”的近义词是？', options: ['A. 高超', 'B. 低劣', 'C. 普通'],
+                    answer: 0, explanation: '“高明”指水平高，近义词是“高超”。' },
+                { id: 30, type: '理解·推断', question: '纪昌为什么能成为神箭手？', options: ['A. 因为他聪明', 'B. 因为他刻苦训练', 'C. 因为他运气好'],
+                    answer: 1, explanation: '纪昌的成功主要靠刻苦训练。' },
+                { id: 31, type: '深度·表达', question: '“百发百中”这个成语现在用来比喻什么？', options: ['A. 做事很有把握', 'B. 做事没有把握',
+                        'C. 做事很随便'
+                    ], answer: 0, explanation: '“百发百中”比喻做事很有把握。' },
+                { id: 32, type: '语文要素', question: '复述这个故事时，我们应该抓住什么？', options: ['A. 起因、经过、结果', 'B. 只有经过', 'C. 只有结果'],
+                    answer: 0, explanation: '复述故事要抓住起因、经过、结果。' },
+                { id: 33, type: '拓展·生活', question: '你还知道哪些关于“坚持”的成语？', options: ['A. 坚持不懈', 'B. 锲而不舍', 'C. 以上都是'],
+                    answer: 2, explanation: '坚持不懈、锲而不舍都是关于坚持的成语。' },
+                { id: 34, type: '理解·细节', question: '纪昌练到后来，虱子在他眼里变得像什么？', options: ['A. 车轮', 'B. 石头', 'C. 鸡蛋'],
+                    answer: 0, explanation: '“大得竟然像车轮一样。”' },
+                { id: 35, type: '深度·批判', question: '你觉得成功最重要的因素是什么？', options: ['A. 天赋', 'B. 努力', 'C. 运气'],
+                    answer: 1, explanation: '努力是成功最重要的因素。' },
+                { id: 36, type: '语文要素', question: '复述故事时，以下哪个做法是正确的？', options: ['A. 一字不差地背诵', 'B. 用自己的话讲清故事',
+                        'C. 只讲纪昌训练的内容'
+                    ], answer: 1, explanation: '复述要用自己的话讲清故事。' },
+                { id: 37, type: '基础·读音', question: '“织布”的“织”正确读音是？', options: ['A. zhī', 'B. zhǐ', 'C. zhì'],
+                    answer: 0, explanation: '“织”读 zhī，指纺织。' },
+                { id: 38, type: '理解·细节', question: '飞卫对纪昌的要求是什么？', options: ['A. 直接练习射箭', 'B. 先练好基本功', 'C. 不用练习'],
+                    answer: 1, explanation: '飞卫要求纪昌先练好基本功。' },
+                { id: 39, type: '深度·表达', question: '“聚精会神地盯着它”中的“聚精会神”写出了什么？', options: ['A. 纪昌很认真', 'B. 纪昌很敷衍',
+                        'C. 纪昌很随意'
+                    ], answer: 0, explanation: '“聚精会神”写出了纪昌非常专注。' },
+                { id: 40, type: '拓展·生活', question: '如果让你写一篇关于“坚持”的作文，你会怎么写？', options: ['A. 写一次坚持的经历',
+                        'B. 写坚持的重要性', 'C. 以上都可以'
+                    ], answer: 2, explanation: '关于“坚持”可以写经历，也可以写道理。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

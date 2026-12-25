@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🌸 22 古诗三首墨梅 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fbf9f5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(31, 41, 55, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(120, 113, 108, 0.08) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.02);
+            padding: 24px;
+            border: 1px solid #e7e5e4;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #44403c;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #44403c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #78716c;
+        }
+
+        .star-box {
+            background: #f5f5f4;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #e7e5e4;
+            color: #44403c;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #fafaf9;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #ebd6bf;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #44403c;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #44403c;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #e7e5e4;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #292524;
+        }
+
+        .poem-box {
+            background: #f5f5f4;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            font-size: 19px;
+            line-height: 2;
+            border: 1px solid #e7e5e4;
+            margin: 10px 0;
+            color: #44403c;
+            font-family: 'STKaiti', 'KaiTi', Georgia, serif;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f5f5f4;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #57534e;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #44403c;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #fafaf9;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1c1917;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #a8a29e;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #fafaf9;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #44403c;
+            border-left: 3px solid #78716c;
+        }
+
+        .btn-primary {
+            background: #e7e5e4;
+            border: 1px solid #d6d3d1;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #44403c;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e7e5e4;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #44403c;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e7e5e4;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1c1917;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #fcfcfc;
+            border: 1px solid #e7e5e4;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f5f5f4;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #57534e;
+            background: #f5f5f4;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #d6d3d1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #44403c;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🌸 22 古诗三首 · 墨梅
+                <small>四年级下册 · 第七单元 · 第22课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📁 古诗档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">作者</span> 王冕，元代著名画家、诗人，性情孤傲高洁，一生不慕功名，自号“梅花屋主”。</p>
+                        <p><span class="tag">题材</span> 题画诗 / 托物言志（借梅喻人，表达清高节操）。</p>
+                        <p><span class="tag">艺术特色</span> 这是一首写在作者自己所画的《墨梅图》上的题画诗。诗人运用水墨画的“不施彩色、只用淡墨”的技法来赞美梅花，并将梅花高雅、洁净的精神与自己清高淡泊的品格融为一体。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">📖 古诗原文 & 译文</div>
+                    <div class="module-content">
+                        <div class="poem-box">
+                            <strong>《墨梅》</strong><br/>
+                            吾家洗砚池头树，朵朵花开淡墨痕。<br/>
+                            不要人夸好颜色，只留清气满乾坤。
+                        </div>
+                        <p style="margin-top: 10px; border-top: 1px dashed #ebd6bf; padding-top: 8px;">
+                            <strong>【大意译文】：</strong><br/>
+                            我家洗砚池畔长着一棵梅树，它开出的朵朵梅花，色泽淡雅，就像是用清淡的墨水染成的一样。<br/>
+                            它不需要人们去夸赞它那鲜艳、美丽的色彩，只求将那清香的芬芳之气弥漫留在天地之间。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 重点词汇注释</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>吾家：</strong>我家。</p>
+                        <p>🔹 <strong>洗砚池：</strong>写字临池洗砚的地方。这里化用东晋大书法家王羲之“临池学书，池水尽黑”的典故，也体现了诗人精湛的书画造诣。</p>
+                        <p>🔹 <strong>淡墨痕：</strong>淡淡的墨迹。因为是用墨画出的梅花，所以颜色素雅，不着彩色。</p>
+                        <p>🔹 <strong>不要：</strong>不求，不需要。</p>
+                        <p>🔹 <strong>好颜色：</strong>鲜艳华丽的色彩（常喻指世俗社会中献媚迎合、华而不实的名利外表）。</p>
+                        <p>🔹 <strong>清气：</strong>清香的气味，这里双关比喻清白正直的高尚节操。</p>
+                        <p>🔹 <strong>乾坤 (qián kūn)：</strong>代指天地之间。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度赏析（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ “不要人夸好颜色，只留清气满乾坤”蕴含了怎样的人生志趣？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                这是极负盛名的<strong>托物言志</strong>名句。诗人借由墨梅不需要世人称赞它鲜艳华丽的外表（不迎合世俗、不追名逐利），只愿默默无闻地将高洁、清正的芬芳之气播撒在天地之间，来表明自己<strong>傲骨迎风、特立独行、不与世俗同流合污</strong>的高尚精神追求。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 为什么在这首诗中诗人强调“淡墨痕”和“不施彩色”？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                ① <strong>突出精神世界：</strong>通常的梅花红艳夺目，而王冕画的墨梅素雅端庄、毫无媚俗之态。淡墨的痕迹更有一种古朴、清宁的持久美，以此暗示诗人追求真性情、不随波逐流的豁达。<br/>
+                                ② <strong>书画融合：</strong>“洗砚池畔”的设定更让墨梅带上了浓郁的书卷气和翰墨幽香。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #44403c;">🎮 古诗精魂智慧闯关</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '《墨梅》中，“洗砚池”这个词借用了哪位古代名家的典故？',
+                options: ['A. 李白', 'B. 杜甫', 'C. 王羲之', 'D. 苏轼'],
+                answer: 2,
+                explanation: '“洗砚池”化用了东晋大书法家王羲之“临池学书、池水尽黑”的勤学高雅典故。'
+            },
+            {
+                question: '诗句“朵朵花开淡墨痕”中，“淡墨痕”指的是梅花呈现什么样的颜色？',
+                options: ['A. 鲜红欲滴', 'B. 金黄夺目', 'C. 清淡的水墨印迹', 'D. 翠绿欲滴'],
+                answer: 2,
+                explanation: '墨梅即用水墨画成的梅花，不着彩色，所以呈现淡墨痕迹，极为雅致。'
+            },
+            {
+                question: '“不要人夸好颜色，只留清气满乾坤”中，作者用“清气”象征什么？',
+                options: ['A. 清甜甘冽的泉水', 'B. 清新干净的空气', 'C. 纯洁清白、高洁傲岸的崇高品格', 'D. 冰凉的气候'],
+                answer: 1,
+                answer: 2, // 0-indexed: C is index 2
+                explanation: '“清气”表面指墨梅的清香，深层双关赞美了清白正直、不慕名利的高洁人格。'
+            },
+            {
+                question: '这首《墨梅》在文学创作手法上属于什么类型的诗？',
+                options: ['A. 送别诗', 'B. 题画诗（托物言志）', 'C. 边塞战争诗', 'D. 田园写景诗'],
+                answer: 1,
+                explanation: '这是一首写在墨梅图画上的诗（题画诗），同时运用“托物言志”借墨梅写自己淡泊高尚的志向。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">妙哉！你已通过《墨梅》智慧大通关，只留清气满乾坤！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

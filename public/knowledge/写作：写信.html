@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>✉️ 写作：写信 · 习作锦囊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fdfaf2;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 254, 252, 0.98);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(139, 92, 26, 0.04), 0 8px 16px rgba(0, 0, 0, 0.02);
+            padding: 28px 28px 32px;
+            border: 1px solid #f0e6d2;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #e9dfca;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #5c4017;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #8c6d3f;
+        }
+
+        .header .badge {
+            background: #f5eedc;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 16px;
+            color: #5c4017;
+            font-weight: 600;
+            border: 1px solid #e3d5b8;
+        }
+
+        .card {
+            background: #fafaf9;
+            border-radius: 24px;
+            padding: 20px 22px 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #b3915c;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #5c4017;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed #e9dfca;
+        }
+
+        .card-title .emoji {
+            font-size: 24px;
+        }
+
+        .card-content {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #4b5563;
+        }
+
+        .card-content p {
+            margin: 6px 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f5eedc;
+            font-size: 16px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist .box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #b3915c;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #8c6d3f;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .mindmap .root {
+            background: #f5eedc;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #5c4017;
+            border: 2px solid #e3d5b8;
+        }
+
+        .mindmap .line {
+            width: 2px;
+            height: 20px;
+            background: #e3d5b8;
+        }
+
+        .mindmap .branches {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mindmap .branch .node {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #e3d5b8;
+            font-weight: 600;
+            color: #8c6d3f;
+            font-size: 16px;
+        }
+
+        .mindmap .branch .sub {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mindmap .branch .sub .leaf {
+            background: #fffdf9;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #5c4017;
+            border: 1px solid #f5eedc;
+        }
+
+        .three-tips {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .three-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e3d5b8;
+            text-align: center;
+        }
+
+        .tip-card .big {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tip-card .label {
+            font-weight: 700;
+            color: #8c6d3f;
+            font-size: 16px;
+        }
+
+        .tip-card .desc {
+            font-size: 14px;
+            color: #4b5563;
+            margin-top: 4px;
+        }
+
+        .tip-card .ex {
+            font-size: 14px;
+            font-style: italic;
+            color: #b3915c;
+            margin-top: 6px;
+            padding: 4px 10px;
+            background: #fffdf9;
+            border-radius: 10px;
+        }
+
+        .envelope-preview {
+            background: #fcf8f0;
+            border: 2px solid #e0d0b0;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px 0;
+            font-family: 'Courier New', Courier, monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .envelope-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(45deg, #ff4d4d, #ff4d4d 10px, #ffffff 10px, #ffffff 20px, #4d94ff 20px, #4d94ff 30px, #ffffff 30px, #ffffff 40px);
+        }
+
+        .envelope-preview .postcode-box {
+            display: inline-flex;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .envelope-preview .postcode-box span {
+            width: 20px;
+            height: 24px;
+            border: 1.5px solid #ff4d4d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #ff4d4d;
+            font-size: 16px;
+        }
+
+        .envelope-preview .address {
+            font-size: 15px;
+            color: #5c4017;
+            margin-bottom: 8px;
+            padding-left: 20px;
+        }
+
+        .envelope-preview .receiver {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            text-align: center;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+
+        .envelope-preview .sender-address {
+            font-size: 14px;
+            color: #64748b;
+            text-align: right;
+            padding-right: 20px;
+        }
+
+        .envelope-preview .stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 70px;
+            border: 2px dashed #94a3b8;
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .envelope-preview .stamp .inner-stamp {
+            font-size: 24px;
+        }
+
+        .fanwen {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            border-left: 4px solid #b3915c;
+            margin: 10px 0;
+            box-shadow: 0 4px 12px rgba(139, 92, 26, 0.02);
+        }
+
+        .fanwen .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #5c4017;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fanwen .body {
+            font-size: 16px;
+            line-height: 2.0;
+            color: #374151;
+        }
+
+        .fanwen .body p {
+            margin-bottom: 12px;
+        }
+
+        .letter-format {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #fdfdfd;
+            border: 1px solid #eedfc6;
+            padding: 24px;
+            border-radius: 12px;
+            background-image: linear-gradient(#e9dfca 1px, transparent 1px);
+            background-size: 100% 2.0em;
+            line-height: 2.0em;
+        }
+
+        .letter-format .salutation {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .letter-format .greetings {
+            text-indent: 2em;
+            color: #4b5563;
+        }
+
+        .letter-format .main-text {
+            text-indent: 2em;
+            color: #334155;
+        }
+
+        .letter-format .wishes {
+            text-indent: 2em;
+            color: #475569;
+        }
+
+        .letter-format .closing-wish-right {
+            text-align: right;
+            padding-right: 40px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .letter-format .signature {
+            text-align: right;
+            padding-right: 40px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .letter-format .date {
+            text-align: right;
+            padding-right: 40px;
+            color: #64748b;
+        }
+
+        .fanwen .comment {
+            background: #fcf8f0;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-top: 16px;
+            font-size: 15px;
+            color: #8c6d3f;
+            border-left: 4px solid #e3d5b8;
+        }
+
+        .fanwen .comment strong {
+            color: #5c4017;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .card-title {
+                font-size: 18px;
+            }
+            .card-content {
+                font-size: 16px;
+            }
+            .mindmap .branches {
+                gap: 16px;
+            }
+            .mindmap .branch .node {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                ✉️ 写作：写信
+                <small>四年级 · 第七单元习作</small>
+            </h1>
+            <span class="badge">✏️ 写作锦囊</span>
+        </div>
+
+        <!-- 模块1：习作要求 -->
+        <div class="card" style="border-left-color: #b3915c;">
+            <div class="card-title" style="color: #5c4017; border-bottom-color: #e9dfca;">
+                <span class="emoji">📝</span> 书信的要求
+            </div>
+            <div class="card-content">
+                <p>在电话和电脑普及的今天，书信依然有一种独特的、温润人心的力量。写信不仅能拉近我们与远方亲友的距离，更是学习标准礼仪和格式的重要方法：</p>
+                <ul class="checklist" style="margin-top: 10px;">
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>严格的格式：</strong>写信必须遵循书信的五大标准板块（称呼、问候语、正文、祝颂语、署名及日期）。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>贴心的问候：</strong>开篇要有关切的问候，向对方表达你真挚的关心与挂念。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>诚恳地分享：</strong>在正文中，向对方分享你最近在生活、学习中的趣事、成绩，或是成长中的小烦恼。</div>
+                    </li>
+                    <li>
+                        <span class="box">✓</span>
+                        <div><strong>真诚的祝愿：</strong>信末送上温暖得体的祝福语。</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 模块2：书信标准格式图解 -->
+        <div class="card" style="border-left-color: #ff8c00;">
+            <div class="card-title" style="color: #a0522d; border-bottom-color: #fce6c9;">
+                <span class="emoji">📝</span> 标准书信排版格式 (极重要)
+            </div>
+            <div class="card-content">
+                <div class="letter-format">
+                    <div class="salutation">敬爱的外公：（顶格写，加冒号）</div>
+                    <div class="greetings">您好！（空两格，独立成段）</div>
+                    <div class="main-text">近来身体好吗？告诉您一个好消息，在刚刚结束的学校运动会上，我拿到了女子短跑一等奖呢！这都多亏您暑假里天天带我晨跑。现在我学习也很顺利……（正文每段均空两格）</div>
+                    <div class="wishes">祝（正文最后一句，空两格写“祝”）</div>
+                    <div class="closing-wish-right">身体健康，万事如意！（祝福语另起一行，顶格写）</div>
+                    <br>
+                    <div class="signature">爱您的外孙女 丫丫（右对齐署名）</div>
+                    <div class="date">2026年6月26日（在署名正下方，写具体日期）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 信封填写范例 -->
+        <div class="card" style="border-left-color: #4682b4;">
+            <div class="card-title" style="color: #1c3b5e; border-bottom-color: #d0e0f0;">
+                <span class="emoji">📬</span> 信封的书写格式
+            </div>
+            <div class="card-content">
+                <p>寄信时，必须用标准信封。信封的左上角写<strong>收信人邮政编码</strong>，右上角贴<strong>邮票</strong>，信封中部写<strong>收信人地址和姓名</strong>，右下角写<strong>寄信人地址和邮政编码</strong>：</p>
+                <div class="envelope-preview">
+                    <div class="stamp">
+                        <span class="inner-stamp">🐼</span>
+                        <span>邮票</span>
+                    </div>
+                    <div class="postcode-box">
+                        <span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span>
+                    </div>
+                    <div class="address">北京市朝阳区幸福路 10 号</div>
+                    <div class="receiver">张大伟 爷爷 收</div>
+                    <div class="sender-address">寄信人：湖北省武汉市博学路 5 号 肖睿（邮编：430000）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：写好书信的三大锦囊 -->
+        <div class="card" style="border-left-color: #b3915c;">
+            <div class="card-title" style="color: #5c4017; border-bottom-color: #e9dfca;">
+                <span class="emoji">💡</span> 写信三大妙招
+            </div>
+            <div class="card-content">
+                <div class="three-tips">
+                    <div class="tip-card">
+                        <span class="big">🗣️</span>
+                        <div class="label">妙招一：见字如面，语气亲切</div>
+                        <div class="desc">根据写信的对象（长辈、同辈），使用得体的称呼和语气，长辈要用“您”，朋友可以用“你”。</div>
+                        <div class="ex">“敬爱的姑姑” 或 “亲爱的小伙伴”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🎯</span>
+                        <div class="label">妙招二：围绕一两个主题细聊</div>
+                        <div class="desc">不要把信写成账单。挑出一到两件近期最想和对方分享的典型事情来细细讲述，才真诚。</div>
+                        <div class="ex">“上周我们班组织了春游，最惊险的是……”</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="big">🤝</span>
+                        <div class="label">妙招三：双向交流，发出询问</div>
+                        <div class="desc">信是互动的。不仅自己滔滔不绝，也要在信中询问对方的现状，表达关切与互动意愿。</div>
+                        <div class="ex">“听说您那儿最近降温了，您腿疼的老毛病没犯吧？”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：优秀范文赏析 -->
+        <div class="card" style="border-left-color: #b3915c;">
+            <div class="card-title" style="color: #5c4017; border-bottom-color: #e9dfca;">
+                <span class="emoji">🌟</span> 优秀范文赏析
+            </div>
+            <div class="card-content">
+                
+                <!-- 范文1 -->
+                <div class="fanwen">
+                    <div class="title">✉️ 范文一：写给远方奶奶的一封信</div>
+                    <div class="body">
+                        <div class="letter-format">
+                            <div class="salutation">亲爱的奶奶：</div>
+                            <div class="greetings">您好！</div>
+                            <div class="main-text">好久没有见到您了，我和爸爸妈妈都非常想念您。您那里的天气最近冷不冷？您每天清晨去公园散步时，千万要记得多加件衣裳，别着凉了。您腿疼的老毛病最近好些了吗？</div>
+                            <div class="main-text">奶奶，告诉您一个好消息！在刚刚过去的期末考试中，我拿到了双百的好成绩，还被评为了班里的“书香少年”呢！这全靠您平时经常督促我读书、练字。爸爸妈妈为了奖励我，特意带我去参观了省科技馆。馆里有会跳舞的机器人，还有能模拟龙卷风的神奇装置，简直太好玩了！要是您也能和我们一起去，那该有多好啊。</div>
+                            <div class="main-text">今年寒假，我们全家已经商量好了，一定要回老家去陪您过年。到时候，我还要拉着您的手，听您给我讲老家过去的故事，还要帮您捶背、洗碗呢！</div>
+                            <div class="wishes">祝</div>
+                            <div class="closing-wish-right">身体健康，天天开心！</div>
+                            <br>
+                            <div class="signature">爱您的孙子 睿睿</div>
+                            <div class="date">2026年6月26日</div>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>这封信的情感非常真挚。小作者在信的开头不仅诚恳关切奶奶的身体，更在正文中自豪地汇报了自己的期末考试成绩和出游见闻，并表达了寒假团聚的无限期盼。格式完全正确，语气温馨感人。
+                    </div>
+                </div>
+
+                <!-- 范文2 -->
+                <div class="fanwen" style="margin-top: 24px;">
+                    <div class="title">✉️ 范文二：写给远方同龄好友的一封信</div>
+                    <div class="body">
+                        <div class="letter-format">
+                            <div class="salutation">亲爱的小亮：</div>
+                            <div class="greetings">你好！</div>
+                            <div class="main-text">自从你上学期转学去南方以后，我们就没有再见过了。你在那里的新学校过得怎么样？有没有交到新的好朋友？老师讲课的语气和你以前适应的一样吗？</div>
+                            <div class="main-text">最近我们学校组织了“校园文化艺术节”，这可是我们以前在学校最喜欢的活动了。在这次艺术节上，我和我们组的伙伴们一起表演了舞台剧《神笔马良在现代》。我扮演的是得到了神笔的现代小马良，在舞台上用彩色画笔给贫困山区画了一座美丽宽敞的学校。为了演好这个角色，我连续两周每天放学都在走廊里背台词、练动作，嗓子都哑了。不过最后我们的节目夺得了特等奖，大家都开心地抱在了一起。当时我心里就在想，要是你还在我们班，我们一定能一起登台表演，那肯定会更精彩！</div>
+                            <div class="main-text">好朋友，虽然我们现在隔得很远，但我每天上学路过你以前的座位时，总会想起我们以前一起踢球、一起讨论奥数题的快乐时光。你那儿要是有什么新鲜好玩的事，也一定要写信告诉我哦！</div>
+                            <div class="wishes">祝</div>
+                            <div class="closing-wish-right">学习进步，快乐成长！</div>
+                            <br>
+                            <div class="signature">永远惦记你的好朋友 宇轩</div>
+                            <div class="date">2026年6月26日</div>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <strong>🏆 名师微评：</strong>这是一封同辈之间的真挚友情之信。作者细致地和远方的老同学分享了自己在艺术节表演《神笔马良》获得特等奖的兴奋经历，并表达了对昔日并肩玩耍岁月的怀念，互动感强，极能打动人心。
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

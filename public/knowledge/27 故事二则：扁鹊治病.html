@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🏥 扁鹊治病 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #8ab3a0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d5a4a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #8ab3a0;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #8ab3a0;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #8ab3a0;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🏥 扁鹊治病 <small>四年级上册 · 第八单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 扁鹊治病</p>
+                        <p><span class="tag">年级</span> 四年级上册 第八单元</p>
+                        <p><span class="tag">作者</span> 本文是根据《韩非子·喻老》中的相关内容改写的。</p>
+                        <p><span class="tag">文体</span> 寓言故事</p>
+                        <p><span class="tag">背景</span> 扁鹊是战国时期著名的医学家，被誉为“神医”。这个故事讲述了扁鹊多次劝告蔡桓公治病，但蔡桓公讳疾忌医，最终病入膏肓、不治身亡。故事告诉我们：要善于听取别人的正确意见，防微杜渐，不能讳疾忌医。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“时光如川浪淘沙，青史留名多俊杰。” —— 本单元主题为“历史传说故事”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 了解故事情节，简要复述课文。</p>
+                        <p><strong>✏️ 习作要素：</strong> 写一件事，能写出自己的感受。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读课文的时候，要弄清楚故事讲了什么，能用自己的话简单地把故事讲出来；写作文的时候，要把事情写清楚，还要写出自己心里的感受。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 扁鹊三次拜见蔡桓公，指出他皮肤、皮肉、肠胃有病，但蔡桓公不信，认为医生喜欢给没病的人治病。等到扁鹊第四次拜见时，蔡桓公已病入骨髓，扁鹊只好逃走。蔡桓公最终病重而死。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1-4段）</span> 扁鹊三次劝告：扁鹊三次拜见蔡桓公，指出病情发展。<br/>
+                            <span class="tag">第二部分（第5段）</span> 扁鹊离开：扁鹊第四次拜见，见蔡桓公已病入骨髓，转身离开。<br/>
+                            <span class="tag">第三部分（第6段）</span> 结局：蔡桓公病重而死，印证了扁鹊的话。</p>
+                        <p><strong>中心思想：</strong> 通过扁鹊治病的故事，告诉我们要善于听取别人的正确意见，正视自己的缺点和问题，及时改正，不能讳疾忌医，否则小问题会变成大问题。</p>
+                        <p><strong>作者情感：</strong> 对蔡桓公的惋惜，对扁鹊的敬佩。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">扁 biǎn <span class="pinyin">扁担</span></span>
+                            <span class="word-item">鹊 què <span class="pinyin">鹊桥</span></span>
+                            <span class="word-item">蔡 cài <span class="pinyin">蔡家</span></span>
+                            <span class="word-item">桓 huán <span class="pinyin">桓公</span></span>
+                            <span class="word-item">拜 bài <span class="pinyin">拜年</span></span>
+                            <span class="word-item">诊 zhěn <span class="pinyin">诊所</span></span>
+                            <span class="word-item">皮 pí <span class="pinyin">皮球</span></span>
+                            <span class="word-item">肤 fū <span class="pinyin">肤浅</span></span>
+                            <span class="word-item">肌 jī <span class="pinyin">肌肤</span></span>
+                            <span class="word-item">髓 suǐ <span class="pinyin">精髓</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">扁鹊 <span class="pinyin">biǎn què</span> 古代名医</span>
+                            <span class="word-item">蔡桓公 <span class="pinyin">cài huán gōng</span> 战国时蔡国国君</span>
+                            <span class="word-item">拜见 <span class="pinyin">bài jiàn</span> 会见</span>
+                            <span class="word-item">诊断 <span class="pinyin">zhěn duàn</span> 判断病情</span>
+                            <span class="word-item">骨髓 <span class="pinyin">gǔ suǐ</span> 骨头里面的物质</span>
+                            <span class="word-item">讳疾忌医 <span class="pinyin">huì jí jì yī</span> 怕人知道有病而掩饰</span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“扁鹊在蔡桓公身边站了一会儿，说：‘大王，据我看来，您皮肤上有点小病。要是不治，恐怕会向体内发展。’” —— 扁鹊的第一次诊断，态度诚恳。</div>
+                        <div class="sentence-box">“蔡桓公听了很不高兴，没有理睬他。” —— 写出蔡桓公的固执和自以为是。</div>
+                        <div class="sentence-box">“扁鹊走后，蔡桓公对左右的人说：‘这些做医生的，总喜欢给没病的人治病，医治没病的人，才容易显示自己的高明！’” —— 写出蔡桓公的偏见和误解。</div>
+                        <div class="sentence-box">“过了十天，扁鹊又来拜见蔡桓公，说：‘您的病已经发展到皮肉之间了，要是不治，还会加深。’” —— 病情发展，扁鹊再次劝告。</div>
+                        <div class="sentence-box">“扁鹊解释道：‘皮肤病用热水敷烫就能够治好；发展到皮肉之间，用针灸的方法可以治好；即使发展到肠胃里，服几剂汤药也还能治好；一旦深入骨髓，只能等死，医生再也无能为力了。’” —— 阐述病情发展规律和治疗方法。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “讳疾忌医”“皮肤”“皮肉”“肠胃”“骨髓”—— 这些词语按病情由浅入深的顺序，写出了疾病的发展过程。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 扁鹊一共拜见了蔡桓公几次？每次他诊断的病情有什么不同？
+                            <div class="answer"><span class="label">参考答案：</span>一共四次。第一次：病在皮肤；第二次：病在皮肉之间；第三次：病在肠胃里；第四次：病已深入骨髓，无法医治。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> 蔡桓公为什么不肯相信扁鹊的话？这反映了他怎样的性格特点？
+                            <div class="answer"><span class="label">参考答案：</span>因为他自以为是，认为医生喜欢给没病的人治病来显示高明。反映了他固执己见、听不进忠言、讳疾忌医的性格特点。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 课文是怎样写出蔡桓公病情逐渐加重的？
+                            <div class="answer"><span class="label">参考答案：</span>通过扁鹊每次拜见时诊断的变化——“皮肤→皮肉→肠胃→骨髓”，按由表及里的顺序写出了病情逐渐加重。这种写法让读者清楚地看到小病不治会发展成大病的道理。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> “讳疾忌医”这个成语就是从这篇寓言来的。你认为这个成语在今天有什么现实意义？
+                            <div class="answer"><span class="label">参考答案：</span>“讳疾忌医”不仅指生病不治，也比喻有了缺点错误不愿意改正。在今天，我们学习上有了问题要及时请教，有了错误要勇于承认和改正，不能隐瞒或逃避，否则小问题会变成大问题。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你身边有没有“讳疾忌医”的例子？你从中学到了什么？
+                            <div class="answer"><span class="label">参考答案：</span>（示例）有一次我发现自己数学有些知识点没掌握，但不好意思问老师，就拖着。结果考试时这些题目都不会做，考得很差。后来我主动请教老师，把问题补上了。我明白了：有问题要及时解决，不能逃避。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 扁鹊的故事：扁鹊是战国时期的名医，他医术高超，善于望闻问切。除了《扁鹊治病》，历史上还有“扁鹊见蔡桓公”等多个关于他的故事。</p>
+                        <p>📚 推荐阅读：《韩非子》寓言故事——了解更多古代寓言。</p>
+                        <p>🌿 讳疾忌医的成语：这个成语现在用来比喻有了缺点错误不愿意改正，掩饰自己的问题。它提醒我们要勇于面对自己的不足。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“扁鹊”的“扁”正确读音是？', options: ['A. biǎn', 'B. piān', 'C. biàn'],
+                    answer: 0, explanation: '“扁”读 biǎn，指扁鹊的名字。' },
+                { id: 2, type: '基础·读音', question: '“蔡桓公”的“桓”正确读音是？', options: ['A. huán', 'B. huàn', 'C. héng'],
+                    answer: 0, explanation: '“桓”读 huán，是蔡桓公的名字。' },
+                { id: 3, type: '基础·读音', question: '“拜见”的“拜”正确读音是？', options: ['A. bài', 'B. bái', 'C. bǎi'],
+                    answer: 0, explanation: '“拜”读 bài，指会见。' },
+                { id: 4, type: '基础·读音', question: '“骨髓”的“髓”正确读音是？', options: ['A. suǐ', 'B. suí', 'C. suì'],
+                    answer: 0, explanation: '“髓”读 suǐ，指骨髓。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“拜见”在文中的意思是？', options: ['A. 会见', 'B. 拜年', 'C. 感谢'],
+                    answer: 0, explanation: '“拜见”指会见。' },
+                { id: 6, type: '基础·词语', question: '“诊断”在文中的意思是？', options: ['A. 判断病情', 'B. 治疗疾病', 'C. 开药方'],
+                    answer: 0, explanation: '“诊断”指判断病情。' },
+                { id: 7, type: '基础·词语', question: '“讳疾忌医”在文中的意思是？', options: ['A. 怕人知道有病而掩饰', 'B. 喜欢生病', 'C. 经常看病'],
+                    answer: 0, explanation: '“讳疾忌医”指怕人知道有病而掩饰。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '扁鹊第一次诊断蔡桓公的病在哪里？', options: ['A. 皮肤', 'B. 皮肉之间', 'C. 肠胃'],
+                    answer: 0, explanation: '“您皮肤上有点小病。”' },
+                { id: 9, type: '理解·细节', question: '蔡桓公对扁鹊的诊断是什么态度？', options: ['A. 相信', 'B. 不相信，很不高兴', 'C. 无所谓'],
+                    answer: 1, explanation: '“蔡桓公听了很不高兴，没有理睬他。”' },
+                { id: 10, type: '理解·细节', question: '蔡桓公最后怎么样了？', options: ['A. 病好了', 'B. 病重而死', 'C. 没有被治死'],
+                    answer: 1, explanation: '“蔡桓公病重而死。”' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '蔡桓公为什么会死？', options: ['A. 因为病太重了', 'B. 因为他不相信医生，不听劝告',
+                        'C. 因为扁鹊没有治好他'
+                    ], answer: 1, explanation: '蔡桓公讳疾忌医，不听劝告，导致病入膏肓。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '课文按什么顺序来写蔡桓公的病情发展？', options: ['A. 时间顺序', 'B. 空间顺序', 'C. 逻辑顺序'],
+                    answer: 0, explanation: '按时间顺序，从第一次到第四次拜见。' },
+                { id: 13, type: '深度·表达', question: '“讳疾忌医”这个成语出自这个故事，它的含义是什么？', options: ['A. 喜欢生病', 'B. 怕人知道有病而掩饰',
+                        'C. 经常看医生'
+                    ], answer: 1, explanation: '“讳疾忌医”指怕人知道有病而掩饰。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '这个故事告诉我们什么道理？', options: ['A. 要相信医生', 'B. 要善于听取正确意见，及时改正问题',
+                        'C. 生病了要吃药'
+                    ], answer: 1, explanation: '故事告诉我们要善于听取正确意见，及时改正问题。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '本单元学习的阅读方法是？', options: ['A. 了解故事情节，简要复述', 'B. 快速阅读', 'C. 精读句子'],
+                    answer: 0, explanation: '本单元要了解故事情节，学会简要复述。' },
+                { id: 16, type: '语文要素', question: '简要复述课文，以下哪个做法最能体现？', options: ['A. 背诵原文', 'B. 用自己的话讲清故事内容',
+                        'C. 只讲一个情节'
+                    ], answer: 1, explanation: '简要复述要用自己的话讲清故事内容。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道哪些古代名医？', options: ['A. 华佗', 'B. 李时珍', 'C. 以上都是'],
+                    answer: 2, explanation: '华佗和李时珍都是古代名医。' },
+                { id: 18, type: '拓展·生活', question: '你从蔡桓公身上得到了什么教训？', options: ['A. 要善于听取别人的意见', 'B. 不能固执己见',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '蔡桓公的教训是要听取意见，不能固执。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“不理睬”的意思是？', options: ['A. 不理会', 'B. 理会', 'C. 回答'],
+                    answer: 0, explanation: '“不理睬”指不理会、不回应。' },
+                { id: 20, type: '理解·细节', question: '扁鹊第四次拜见蔡桓公时，他做了什么？', options: ['A. 诊断病情', 'B. 转身走了', 'C. 给蔡桓公开药'],
+                    answer: 1, explanation: '扁鹊看到蔡桓公病入骨髓，转身走了。' },
+                { id: 21, type: '深度·表达', question: '“这些做医生的，总喜欢给没病的人治病”表现了蔡桓公什么态度？', options: ['A. 对医生的误解和偏见',
+                        'B. 对医生的感谢', 'C. 对医生的信任'
+                    ], answer: 0, explanation: '表现了蔡桓公对医生的误解和偏见。' },
+                { id: 22, type: '语文要素', question: '这个故事的主要人物是谁？', options: ['A. 扁鹊', 'B. 蔡桓公', 'C. 以上都是'],
+                    answer: 2, explanation: '主要人物是扁鹊和蔡桓公。' },
+                { id: 23, type: '拓展·生活', question: '你有过“讳疾忌医”的经历吗？', options: ['A. 有过', 'B. 没有', 'C. 不确定'],
+                    answer: 0, explanation: '很多人都有过不愿承认错误的经历。' },
+                { id: 24, type: '基础·读音', question: '“皮肤”的“肤”正确读音是？', options: ['A. fū', 'B. fú', 'C. fǔ'],
+                    answer: 0, explanation: '“肤”读 fū，指皮肤。' },
+                { id: 25, type: '理解·细节', question: '蔡桓公的病从哪里开始发展的？', options: ['A. 皮肤', 'B. 皮肉', 'C. 肠胃'],
+                    answer: 0, explanation: '从皮肤开始，逐渐深入。' },
+                { id: 26, type: '深度·批判', question: '你觉得扁鹊对蔡桓公的治疗方法有效吗？为什么？', options: ['A. 有效，但蔡桓公不听', 'B. 无效，因为是庸医',
+                        'C. 不知道'
+                    ], answer: 0, explanation: '扁鹊的方法有效，但蔡桓公不听。' },
+                { id: 27, type: '语文要素', question: '这个故事的主要事件是什么？', options: ['A. 扁鹊劝告蔡桓公', 'B. 蔡桓公拒绝治疗', 'C. 以上都是'],
+                    answer: 2, explanation: '课文包含了劝告和拒绝治疗两方面。' },
+                { id: 28, type: '拓展·生活', question: '你从“防微杜渐”中得到了什么启发？', options: ['A. 小问题要及时解决', 'B. 要防患于未然',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '防微杜渐要求我们及时解决小问题。' },
+                { id: 29, type: '基础·词语', question: '“高明”的反义词是？', options: ['A. 高超', 'B. 低劣', 'C. 聪明'],
+                    answer: 1, explanation: '“高明”指水平高，反义词是“低劣”。' },
+                { id: 30, type: '理解·推断', question: '蔡桓公如果早点接受治疗，结果会怎样？', options: ['A. 会死', 'B. 可能会好', 'C. 不知道'],
+                    answer: 1, explanation: '如果早点治，病情可能不会发展。' },
+                { id: 31, type: '深度·表达', question: '“讳疾忌医”这个成语现在用来比喻什么？', options: ['A. 掩饰缺点错误', 'B. 治病救人', 'C. 助人为乐'],
+                    answer: 0, explanation: '“讳疾忌医”现在比喻掩饰缺点错误。' },
+                { id: 32, type: '语文要素', question: '复述这个故事时，我们应该抓住什么？', options: ['A. 起因、经过、结果', 'B. 只有经过', 'C. 只有结果'],
+                    answer: 0, explanation: '复述故事要抓住起因、经过、结果。' },
+                { id: 33, type: '拓展·生活', question: '你还知道哪些关于“错误”的成语？', options: ['A. 知错就改', 'B. 亡羊补牢', 'C. 以上都是'],
+                    answer: 2, explanation: '知错就改、亡羊补牢都是关于改正错误的成语。' },
+                { id: 34, type: '理解·细节', question: '扁鹊最后一次拜见蔡桓公时，为什么转身就走？', options: ['A. 因为生气了', 'B. 因为病已无法治了',
+                        'C. 因为有事'
+                    ], answer: 1, explanation: '因为病已深入骨髓，无法医治。' },
+                { id: 35, type: '深度·批判', question: '你觉得扁鹊和蔡桓公谁应该为蔡桓公的死负责？', options: ['A. 扁鹊，因为他没有坚持治疗',
+                        'B. 蔡桓公，因为他讳疾忌医', 'C. 两人都有责任'
+                    ], answer: 1, explanation: '蔡桓公讳疾忌医是主要原因。' },
+                { id: 36, type: '语文要素', question: '复述故事时，以下哪个做法是正确的？', options: ['A. 一字不差地背诵', 'B. 用自己的话讲清故事',
+                        'C. 只讲扁鹊说的话'
+                    ], answer: 1, explanation: '复述要用自己的话讲清故事。' },
+                { id: 37, type: '基础·读音', question: '“肌肤”的“肌”正确读音是？', options: ['A. jī', 'B. jí', 'C. jǐ'],
+                    answer: 0, explanation: '“肌”读 jī，指肌肉。' },
+                { id: 38, type: '理解·细节', question: '蔡桓公对扁鹊的诊断最初的反应是什么？', options: ['A. 很高兴', 'B. 很不高兴', 'C. 很感谢'],
+                    answer: 1, explanation: '“蔡桓公听了很不高兴。”' },
+                { id: 39, type: '深度·表达', question: '“恐怕会向体内发展”中的“恐怕”表现了什么？', options: ['A. 肯定', 'B. 推测', 'C. 命令'],
+                    answer: 1, explanation: '“恐怕”表现了推测和劝告的语气。' },
+                { id: 40, type: '拓展·生活', question: '如果让你写一篇关于“听取意见”的作文，你会怎么写？', options: ['A. 写一次听取意见的经历',
+                        'B. 写听取意见的重要性', 'C. 以上都可以'
+                    ], answer: 2, explanation: '关于“听取意见”可以写经历，也可以写道理。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

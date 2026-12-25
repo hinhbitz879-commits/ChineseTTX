@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>⛰️ 25 挑山工 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fafaf5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(120, 53, 4, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(101, 163, 13, 0.08) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(120, 53, 4, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            border: 1px solid #ebd6bf;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #d97706;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #78350f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #fffbeb;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #fde68a;
+            color: #d97706;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #fcf9f2;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #ebd6bf;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #d97706;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #78350f;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #ebd6bf;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #451a03;
+        }
+
+        .highlight-box {
+            background: #fffbeb;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.8;
+            border: 1px solid #fef3c7;
+            margin: 10px 0;
+            color: #78350f;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #d97706;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #fdfaf6;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #fffbeb;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #78350f;
+            border-left: 3px solid #d97706;
+        }
+
+        .btn-primary {
+            background: #fde68a;
+            border: 1px solid #fcd34d;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #78350f;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #d97706;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                ⛰️ 25 挑山工
+                <small>四年级下册 · 第七单元 · 第25课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📁 课文小百科</div>
+                    <div class="module-content">
+                        <p><span class="tag">作者</span> 冯骥才，当代著名作家、画家。</p>
+                        <p><span class="tag">背景</span> 雄伟陡峭的东岳泰山。</p>
+                        <p><span class="tag">主要内容</span> 作者在登泰山时，发现那些挑着重担、走折线（之字形）路线的挑山工，虽然路程比游人多了一倍，但最后往往先于游人到达山顶。通过对话，作者深受启发，悟出了做事要踏实、认定目标、坚持不懈的人生真理。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">✨ 核心哲理名句</div>
+                    <div class="module-content">
+                        <div class="highlight-box">
+                            “我们哪里敢耽误，耽误了担子就沉了。我们得一步一步稳步走，不停步。”
+                        </div>
+                        <p><strong>【深层哲理】：</strong>挑山工朴实的话语中蕴含着极大的生活智慧：做事一旦松懈，负担和惰性就会倍增。只有认定终点、心无旁骛、脚踏实地、毫不动摇，就一定能超越那些虽然条件好却不够专一的“看客”。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 重点生字词点拨</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>挑山工：</strong>在泰山等名山上，专门靠肩膀挑运建筑材料或生活物资登山以谋生的人。</p>
+                        <p>🔹 <strong>心无旁骛：</strong>心思专一，没有多余的杂念。骛：奔赴，追求。</p>
+                        <p>🔹 <strong>折线：</strong>即“之”字形路线。挑山工走折线是为了省力、缓解膝盖压力，并防止扁担磕到石阶。</p>
+                        <p>🔹 <strong>坚持不懈：</strong>坚持到底，一点也不松懈。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度思考（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 游人明明路程短又轻松，为什么反而经常落在挑山工后面？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                因为<strong>目的和态度不同</strong>！游人是来游山玩水的，常常东张西望、拍照休息、走走停停，心思是散漫的；而挑山工肩膀上担着沉重的生计，他们目标极其单一，心无旁骛，一步一步不停脚，所以效率反而更高。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 课文结尾，作者把挑山工的画挂在书桌前，有什么深意？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                那幅画象征着一种<strong>精神图腾</strong>。作者借此在日常工作、写作和生活中时刻警醒自己，要像挑山工那样脚踏实地，认定目标绝不动摇，持之以恒地前行。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #d97706;">🎮 泰山攀登智慧行</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '《挑山工》一文所描写的背景，是中华五岳之首的哪座名山？',
+                options: ['A. 黄山', 'B. 泰山', 'C. 华山', 'D. 衡山'],
+                answer: 1,
+                explanation: '课文开头明确写到：在泰山上，随处都可以见到挑山工。'
+            },
+            {
+                question: '挑山工上山时为什么要走“折线”（之字形）路线？',
+                options: ['A. 为了吸引游人的拍照', 'B. 这样能保护扁担不磕碰台阶，并让肌肉轮流休息，更加省力', 'C. 因为他们不认路', 'D. 顺便在山路两边捡垃圾'],
+                answer: 1,
+                explanation: '之字形可以减缓坡度、使重担压迫时双膝和腰部肌肉得到轮流放松，同时也避免扁担碰撞两旁的石阶。'
+            },
+            {
+                question: '挑山工能经常走在游人前面的关键原因是什么？',
+                options: ['A. 挑山工抄了近路', 'B. 挑山工有特殊轻功', 'C. 游人经常东张西望、走走停停，而挑山工心无旁骛，一步一步不停脚', 'D. 游人故意让着挑山工'],
+                answer: 2,
+                explanation: '挑山工说：“我们哪里敢耽误，耽误了担子就沉了。我们得稳步不停脚。”专注和不停步是成功的诀窍。'
+            },
+            {
+                question: '作者将挑山工的画挂在书桌前，主要想在生活中勉励自己什么？',
+                options: ['A. 努力练习挑担子', 'B. 学习画画的技巧', 'C. 凡事认定目标，脚踏实地，持之以恒，绝不松懈耽误', 'D. 攒钱去泰山旅游'],
+                answer: 2,
+                explanation: '挑山工代表了脚踏实地、坚韧不拔的崇高人生哲学。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">极其出色！你已经深深悟透了挑山工的坚韧步伐与人生真理！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>

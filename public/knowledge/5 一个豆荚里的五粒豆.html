@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🌱 一个豆荚里的五粒豆 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #8ab3a0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d5a4a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #8ab3a0;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #8ab3a0;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #8ab3a0;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>🌱 一个豆荚里的五粒豆 <small>四年级上册 · 第二单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 一个豆荚里的五粒豆</p>
+                        <p><span class="tag">年级</span> 四年级上册 第二单元</p>
+                        <p><span class="tag">作者</span> 安徒生（1805—1875），丹麦著名童话作家，被誉为“世界儿童文学的太阳”。代表作有《丑小鸭》《卖火柴的小女孩》《海的女儿》等。</p>
+                        <p><span class="tag">文体</span> 童话</p>
+                        <p><span class="tag">背景</span> 这篇童话是安徒生的经典作品之一，通过五粒豆子不同的命运，讲述了关于生命、希望与爱的故事。课文在原文基础上有所改编，更加适合小学生阅读。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“为学患无疑，疑则有进。——[宋]陆九渊”</p>
+                        <p><strong>✨ 阅读要素：</strong> 阅读时尝试从不同角度去思考，提出自己的问题。</p>
+                        <p><strong>✏️ 习作要素：</strong> 写一个人，注意把印象最深的地方写出来。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读故事的时候，要学会问“为什么”“怎么样”，从不同角度想问题；写人的时候，要抓住这个人最特别的地方来写。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>主要内容：</strong> 一个豆荚里的五粒豆子被一个男孩射到不同的地方，各自有了不同的命运。最后一粒豌豆落在窗台下，长出了藤蔓，给一个生病的小女孩带来了希望和快乐，最终小女孩恢复了健康。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">第一部分（第1-8段）</span> 五粒豆子的愿望：豆荚成熟，五粒豆子各自说出了自己的理想。<br/>
+                            <span class="tag">第二部分（第9-12段）</span> 豆子的命运：五粒豆子被男孩射到不同的地方，各自开始了不同的旅程。<br/>
+                            <span class="tag">第三部分（第13-20段）</span> 最后一粒豆与小女孩：最后一粒豌豆落在窗台下，生根发芽，陪伴生病的小女孩，让她恢复了健康。<br/>
+                            <span class="tag">第四部分（第21-22段）</span> 结局：其他豆子的下场与最后一粒豆的意义。</p>
+                        <p><strong>中心思想：</strong> 通过五粒豆子不同的命运，告诉我们：生命的意义在于给予他人希望和快乐，做有用的事才能实现真正的价值。</p>
+                        <p><strong>作者情感：</strong> 赞美生命的力量、希望的价值，以及对弱小生命的关怀。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">豌 wān <span class="pinyin">豌豆</span></span>
+                            <span class="word-item">按 àn <span class="pinyin">按照</span></span>
+                            <span class="word-item">舒 shū <span class="pinyin">舒服</span></span>
+                            <span class="word-item">适 shì <span class="pinyin">适合</span></span>
+                            <span class="word-item">恐 kǒng <span class="pinyin">恐怕</span></span>
+                            <span class="word-item">僵 jiāng <span class="pinyin">僵硬</span></span>
+                            <span class="word-item">硬 yìng <span class="pinyin">坚硬</span></span>
+                            <span class="word-item">枪 qiāng <span class="pinyin">手枪</span></span>
+                            <span class="word-item">耐 nài <span class="pinyin">耐心</span></span>
+                            <span class="word-item">探 tàn <span class="pinyin">探头</span></span>
+                            <span class="word-item">愉 yú <span class="pinyin">愉快</span></span>
+                            <span class="word-item">曾 céng <span class="pinyin">曾经</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">豆荚 <span class="pinyin">dòu jiá</span></span>
+                            <span class="word-item">豌豆 <span class="pinyin">wān dòu</span></span>
+                            <span class="word-item">僵硬 <span class="pinyin">jiāng yìng</span></span>
+                            <span class="word-item">洋溢 <span class="pinyin">yáng yì</span></span>
+                            <span class="word-item">健康 <span class="pinyin">jiàn kāng</span></span>
+                        </div>
+                        <p><strong>🌸 优美句子</strong></p>
+                        <div class="sentence-box">“太阳照在豆荚上，豆荚裂开了，五粒豆子从里面滚了出来。” —— 生动的动作描写，写出豆子成熟的过程。</div>
+                        <div class="sentence-box">“她低下头，轻轻地吻了一下豆荚，然后把它放在窗台上。” —— 写出女孩对豌豆的珍视。</div>
+                        <div class="sentence-box">“豌豆藤绿绿的，弯弯的，像一条小蛇，沿着窗框向上爬。” —— 比喻，写出豌豆藤的形态。</div>
+                        <div class="sentence-box">“小女孩高兴极了，她的脸上露出了很久没有过的笑容。” —— 写出豌豆带来的希望和快乐。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “豆荚裂开”“僵硬的”“洋溢光彩”“健康”—— 这些词语生动地写出了生命的变化和希望的力量。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 五粒豆子的命运分别是什么？哪一粒豆子的生命最有意义？为什么？
+                            <div class="answer"><span class="label">参考答案：</span>第一粒想飞到广阔世界，被鸽子吃了；第二粒想飞到太阳里，掉进臭水沟；第三、四粒想飞得更远，也被鸽子吃了；第五粒落在窗台下，生根发芽，陪伴生病的小女孩，让她恢复了健康。第五粒最有意义，因为它给了小女孩希望和快乐。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> 小女孩看到豌豆发芽后，她的心情发生了什么变化？为什么？
+                            <div class="answer"><span class="label">参考答案：</span>小女孩从“病恹恹”“没有精神”变得“高兴极了”“脸上露出了笑容”。因为豌豆的生长让她看到了生命的希望，她觉得自己也能像豌豆一样坚强地成长。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 课文为什么详细描写豌豆的生长过程，而对其他豆子的命运一笔带过？
+                            <div class="answer"><span class="label">参考答案：</span>因为最后一粒豌豆的故事是课文的重点，它和小女孩的生命紧紧相连。详细写它的生长，能让读者感受到生命的奇迹和希望的力量，突出主题。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 你从这五粒豆子不同的命运中明白了什么道理？
+                            <div class="answer"><span class="label">参考答案：</span>明白了生命的意义不在于走多远、飞多高，而在于对他人有没有帮助。第五粒豆子虽然落在一个小角落里，却给了小女孩希望和快乐，这就是最有价值的生命。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你身边有没有像“最后一粒豆”一样给人带来希望的人或事？说一说。
+                            <div class="answer"><span class="label">参考答案：</span>（示例）有一次我生病了，好朋友每天都给我发消息，问我好点没有，还给我讲笑话。她的关心就像那粒豌豆一样，让我觉得温暖，病也好得快了。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 安徒生童话：安徒生一生写了168篇童话，被誉为“世界儿童文学的太阳”。他笔下的故事总是充满对弱者的同情和对美好品质的赞美。</p>
+                        <p>📚 推荐阅读：安徒生《丑小鸭》《卖火柴的小女孩》——感受童话中的温暖与力量。</p>
+                        <p>🌿 豌豆文化：豌豆是常见的蔬菜，在西方文化中常被视为生命的象征，因为它在春天最早发芽，带来新生的希望。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“豆荚”的“荚”正确读音是？', options: ['A. jiá', 'B. jiā', 'C. jiǎ'],
+                    answer: 0, explanation: '“荚”读 jiá，指豆类的果实。' },
+                { id: 2, type: '基础·读音', question: '“豌豆”的“豌”正确读音是？', options: ['A. wān', 'B. wǎn', 'C. wāng'],
+                    answer: 0, explanation: '“豌”读 wān，指豌豆。' },
+                { id: 3, type: '基础·读音', question: '“僵硬”的“僵”正确读音是？', options: ['A. jiāng', 'B. qiāng', 'C. jiàng'],
+                    answer: 0, explanation: '“僵”读 jiāng，指肢体不能活动。' },
+                { id: 4, type: '基础·读音', question: '“洋溢”的“溢”正确读音是？', options: ['A. yì', 'B. yí', 'C. yè'],
+                    answer: 0, explanation: '“溢”读 yì，指充满而流出。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“僵硬”形容什么？', options: ['A. 很柔软', 'B. 很硬，不能活动', 'C. 很灵活'],
+                    answer: 1, explanation: '“僵硬”指身体或肢体不能弯曲活动。' },
+                { id: 6, type: '基础·词语', question: '“洋溢”形容什么？', options: ['A. 充满、流露', 'B. 缺少', 'C. 消失'],
+                    answer: 0, explanation: '“洋溢”指情绪、气氛等充分流露。' },
+                { id: 7, type: '基础·词语', question: '“豆荚”是植物的什么部分？', options: ['A. 根', 'B. 果实', 'C. 叶子'],
+                    answer: 1, explanation: '豆荚是豆科植物的果实。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '五粒豆子最初生活在哪里？', options: ['A. 泥土里', 'B. 豆荚里', 'C. 窗台上'],
+                    answer: 1, explanation: '课文开头：“有一个豆荚，里面有五粒豌豆。”' },
+                { id: 9, type: '理解·细节', question: '谁把五粒豆子射出去的？', options: ['A. 一个女孩', 'B. 一个男孩', 'C. 一只鸟'],
+                    answer: 1, explanation: '“一个小男孩把豆子一颗一颗地射了出去。”' },
+                { id: 10, type: '理解·细节', question: '最后一粒豌豆落在了哪里？', options: ['A. 水沟里', 'B. 窗台下', 'C. 鸽子的肚子里'],
+                    answer: 1, explanation: '“它落在窗台下面的泥土里。”' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '为什么最后一粒豌豆能让小女孩恢复健康？', options: ['A. 因为豌豆可以治病',
+                        'B. 因为豌豆的生长给了她希望和快乐', 'C. 因为豌豆很神奇'
+                    ], answer: 1, explanation: '豌豆的生长让小女孩看到了生命的奇迹，有了活下去的希望和勇气。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“豌豆藤绿绿的，弯弯的，像一条小蛇，沿着窗框向上爬。”用了什么修辞？',
+                    options: ['A. 拟人', 'B. 比喻', 'C. 夸张'], answer: 1, explanation: '把豌豆藤比作“小蛇”，是比喻，写出了藤蔓弯曲的形态。' },
+                { id: 13, type: '深度·表达', question: '课文中对小豌豆生长的描写有什么作用？', options: ['A. 写出豌豆很漂亮', 'B. 暗示小女孩的希望也在生长',
+                        'C. 写出豌豆很弱小'
+                    ], answer: 1, explanation: '豌豆的生长和小女孩的变化是同步的，豌豆的成长象征着女孩希望的复苏。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '课文为什么以“一个豆荚里的五粒豆”为题？', options: ['A. 因为故事主要写豆荚',
+                        'B. 因为五粒豆不同的命运构成了故事', 'C. 因为豆荚是主角'
+                    ], answer: 1, explanation: '题目点明了故事的核心——五粒豆子不同的命运和选择。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '阅读时从不同角度提问，读完这篇课文，你可以问什么问题？', options: ['A. 为什么最后一粒豆能救小女孩？',
+                        'B. 其他豆子去了哪里？', 'C. 以上都是'
+                    ], answer: 2, explanation: '从不同角度提问可以加深对故事的理解。' },
+                { id: 16, type: '语文要素', question: '学习本单元，我们练习“从不同角度思考”，以下哪个做法最能体现？', options: ['A. 只记住故事内容',
+                        'B. 提出自己的问题和想法', 'C. 只抄写句子'
+                    ], answer: 1, explanation: '从不同角度思考就是主动提问、发表自己的想法。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '如果你是一粒豌豆，你希望像哪一粒？', options: ['A. 像第五粒，帮助别人', 'B. 像第一粒，飞到广阔世界',
+                        'C. 像第二粒，飞到太阳里'
+                    ], answer: 0, explanation: '第五粒的生命最有意义，因为它给别人带来了希望。' },
+                { id: 18, type: '拓展·生活', question: '你还读过安徒生的哪些童话？', options: ['A. 《丑小鸭》', 'B. 《卖火柴的小女孩》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '《丑小鸭》《卖火柴的小女孩》都是安徒生的经典童话。' },
+
+                // 补充更多
+                { id: 19, type: '理解·细节', question: '小女孩生病时，她最大的愿望是什么？', options: ['A. 出去玩', 'B. 看到豌豆开花',
+                        'C. 吃好吃的'
+                    ], answer: 1, explanation: '小女孩每天都看着豌豆生长，盼望它开花。' },
+                { id: 20, type: '基础·词语', question: '“健康”的反义词是？', options: ['A. 疾病', 'B. 强壮', 'C. 快乐'],
+                    answer: 0, explanation: '“健康”指身体好，反义词是“疾病”。' },
+                { id: 21, type: '深度·表达', question: '“太阳照在豆荚上，豆荚裂开了”写出了什么？', options: ['A. 豆子成熟了', 'B. 豆子被晒坏了',
+                        'C. 豆子要发芽了'
+                    ], answer: 0, explanation: '豆荚裂开是豆子成熟的标志。' },
+                { id: 22, type: '语文要素', question: '读完故事，你最大的疑问是什么？', options: ['A. 为什么其他豆子没有发芽', 'B. 小女孩后来怎么样了',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '鼓励学生提出自己的疑问，是语文要素的要求。' },
+                { id: 23, type: '拓展·生活', question: '你会怎样帮助生病的朋友？', options: ['A. 陪他聊天', 'B. 给他讲笑话', 'C. 以上都可以'],
+                    answer: 2, explanation: '陪伴、关心、安慰都能给生病的人带来温暖。' },
+                { id: 24, type: '基础·读音', question: '“囚犯”的“囚”正确读音是？', options: ['A. qiú', 'B. qiū', 'C. qióu'],
+                    answer: 0, explanation: '“囚”读 qiú，指被关押的人。' },
+                { id: 25, type: '理解·细节', question: '第二粒豆子想飞到什么地方？', options: ['A. 广阔世界', 'B. 太阳里去', 'C. 窗台下'],
+                    answer: 1, explanation: '第二粒说：“我将飞到太阳里去。”' },
+                { id: 26, type: '深度·批判', question: '你认为第一粒豆子的理想和第五粒豆子的理想，哪个更有价值？', options: ['A. 第一粒，因为它想看到广阔世界',
+                        'B. 第五粒，因为它给了别人希望', 'C. 都有价值'
+                    ], answer: 1, explanation: '第五粒实现了对他人有帮助的价值，更有意义。' },
+                { id: 27, type: '语文要素', question: '读了这篇课文，你提出的问题是什么？', options: ['A. 为什么男孩要射豆子？', 'B. 小女孩为什么会生病？',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '从不同角度提问，可以问任何你好奇的问题。' },
+                { id: 28, type: '拓展·生活', question: '生命的意义是什么？结合课文说说你的看法。', options: ['A. 做大事', 'B. 帮助别人，给别人带来快乐',
+                        'C. 赚很多钱'
+                    ], answer: 1, explanation: '课文告诉我们，生命的意义在于给予和奉献。' },
+                { id: 29, type: '基础·词语', question: '“耐心”的反义词是？', options: ['A. 急躁', 'B. 细心', 'C. 专心'],
+                    answer: 0, explanation: '“耐心”指不急躁，反义词是“急躁”。' },
+                { id: 30, type: '理解·推断', question: '小女孩看到豌豆开花时，心情怎样？', options: ['A. 悲伤', 'B. 高兴和激动', 'C. 无所谓'],
+                    answer: 1, explanation: '豌豆开花让她看到了希望，非常高兴。' },
+                { id: 31, type: '深度·表达', question: '“她低下头，轻轻地吻了一下豆荚”写出了什么？', options: ['A. 女孩很爱干净', 'B. 女孩对豆子的珍视和感激',
+                        'C. 女孩很喜欢吃豆子'
+                    ], answer: 1, explanation: '“轻轻地吻”表达了女孩对豌豆的珍爱和感激。' },
+                { id: 32, type: '语文要素', question: '从“小女孩高兴极了”你能提出什么问题？', options: ['A. 她为什么高兴？', 'B. 她高兴时会做什么？',
+                        'C. 以上都可以'
+                    ], answer: 2, explanation: '从细节出发，可以问原因，也可以问后续。' },
+                { id: 33, type: '拓展·生活', question: '你种过植物吗？看着它生长有什么感觉？', options: ['A. 很神奇', 'B. 很无聊', 'C. 很累'],
+                    answer: 0, explanation: '看着植物从种子长成植株，是件神奇的事。' },
+                { id: 34, type: '理解·细节', question: '其他几粒豆子最终怎么样了？', options: ['A. 都发芽了', 'B. 都被鸽子吃了或掉进臭水沟',
+                        'C. 都飞走了'
+                    ], answer: 1, explanation: '第一、三、四粒被鸽子吃了，第二粒掉进臭水沟。' },
+                { id: 35, type: '深度·批判', question: '你觉得课文想告诉我们什么道理？', options: ['A. 要像第五粒豆子一样有奉献精神',
+                        'B. 要像第一粒豆子一样走遍世界', 'C. 要像第二粒豆子一样有远大理想'
+                    ], answer: 0, explanation: '课文通过对比，告诉我们奉献和给予才是最有价值的。' },
+                { id: 36, type: '语文要素', question: '如果你要向别人推荐这篇课文，你会怎么说？', options: ['A. 这是一个有趣的故事',
+                        'B. 这个故事让人感受到希望和生命的力量', 'C. 以上都可以'
+                    ], answer: 2, explanation: '可以从情节、主题、感受等多方面推荐。' },
+                { id: 37, type: '基础·读音', question: '“苔藓”的“苔”正确读音是？', options: ['A. tái', 'B. tāi', 'C. tǎi'],
+                    answer: 0, explanation: '“苔”读 tái，指苔藓植物。' },
+                { id: 38, type: '理解·细节', question: '小女孩的妈妈为什么把豆荚放在窗台上？', options: ['A. 为了装饰', 'B. 为了让小女孩看到绿色和希望',
+                        'C. 为了种豆子吃'
+                    ], answer: 1, explanation: '妈妈希望豌豆能给生病的小女孩带来一些安慰和希望。' },
+                { id: 39, type: '深度·表达', question: '课文结尾“这粒豆子是五粒豆中最值得称赞的一粒”说明了什么？', options: ['A. 其他豆子不好',
+                        'B. 作者对第五粒豆的赞美', 'C. 只有这一粒豆子有用'
+                    ], answer: 1, explanation: '直接点明了作者对第五粒豆的肯定和赞美。' },
+                { id: 40, type: '拓展·生活', question: '你能用一句话概括这篇课文给你的启示吗？', options: ['A. 要有一颗善良的心',
+                        'B. 生命的意义在于给予', 'C. 以上都可以'
+                    ], answer: 2, explanation: '课文的核心主题就是关于生命和给予。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

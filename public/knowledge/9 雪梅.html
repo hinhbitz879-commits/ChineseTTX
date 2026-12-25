@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>❄️ 雪梅 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f0ece5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.03);
+            padding: 24px 24px 32px;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e6ddd0;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3d3a35;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            color: #7d7266;
+            margin-left: 6px;
+        }
+
+        .star-box {
+            background: #fff8e1;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e0c0;
+            color: #b8860b;
+            letter-spacing: 2px;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 1000px) {
+            .row {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            .knowledge-area {
+                flex: 0 0 45%;
+                max-height: 900px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+        }
+
+        .game-area {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 20px 20px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f2ebe2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module {
+            background: #fcf9f5;
+            border-radius: 24px;
+            padding: 18px 18px 22px;
+            margin-bottom: 20px;
+            border-left: 6px solid #d4b8b0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5d3d3a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #dacfc4;
+            padding-bottom: 8px;
+        }
+
+        .module-content {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #2f2a26;
+        }
+
+        .module-content p {
+            margin: 6px 0;
+        }
+
+        .module-content .tag {
+            display: inline-block;
+            background: #e3f2fd;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #1a4d6b;
+            margin-right: 6px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px 12px;
+            margin: 10px 0;
+        }
+
+        .word-item {
+            background: white;
+            border-radius: 60px;
+            padding: 6px 14px;
+            font-size: 16px;
+            border: 1px solid #e8ddd2;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-item .pinyin {
+            color: #8a7a6e;
+            font-size: 14px;
+        }
+
+        .sentence-box {
+            background: #f3f0ea;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #d4b8b0;
+            font-size: 18px;
+        }
+
+        .deep-q {
+            background: #f5efe8;
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin: 10px 0;
+            border-left: 4px solid #c7b3a4;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .deep-q:hover {
+            background: #efe8df;
+        }
+
+        .deep-q strong {
+            color: #5d4037;
+        }
+
+        .deep-q .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            background: #f0ebe5;
+            border-radius: 16px;
+            color: #1a3d4f;
+            font-size: 16px;
+            border-left: 4px solid #b8957a;
+        }
+
+        .deep-q .answer .label {
+            font-weight: 600;
+            color: #5d4a3a;
+        }
+
+        .deep-q .hint {
+            font-size: 14px;
+            color: #8a7a6e;
+            margin-top: 4px;
+        }
+
+        .btn-primary {
+            background: #d6e6df;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1e3b31;
+            box-shadow: 0 4px 0 #a7bfb2;
+            cursor: pointer;
+            transition: all 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            border: 1px solid #c2d6cb;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a7bfb2;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a7bfb2;
+            pointer-events: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #ede7e1;
+            height: 12px;
+            border-radius: 30px;
+            margin: 10px 0 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #86b3a6;
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #fcf9f5;
+            border-radius: 28px;
+            padding: 24px 20px;
+            min-height: 220px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 500;
+            color: #2e3d35;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e8ddd2;
+            border-radius: 60px;
+            padding: 12px 22px;
+            font-size: 19px;
+            cursor: pointer;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.selected-correct {
+            background: #d4edda;
+            border-color: #4caf84;
+        }
+
+        .option.selected-wrong {
+            background: #f8d7da;
+            border-color: #d96c6c;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 18px;
+            padding: 16px 20px;
+            border-radius: 24px;
+            background: #f5f0ea;
+            font-size: 17px;
+            border-left: 6px solid #d4b8b0;
+        }
+
+        .feedback .correct {
+            color: #1f7840;
+        }
+        .feedback .wrong {
+            color: #b34141;
+        }
+
+        .result-panel {
+            background: #f9f3ec;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .result-panel .big-number {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2e5c4a;
+        }
+
+        .badge {
+            font-size: 28px;
+            background: #f6e9d0;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .review-item {
+            background: white;
+            border-radius: 20px;
+            padding: 8px 16px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-left: 4px solid #d4b8b0;
+        }
+
+        .text-small {
+            font-size: 15px;
+            color: #5b4d42;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .scrollable {
+            overflow-y: auto;
+            max-height: 100%;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 22px;
+                flex-wrap: wrap;
+            }
+            .module-title {
+                font-size: 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option {
+                font-size: 17px;
+                padding: 10px 16px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .shake {
+            animation: shake 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="header">
+            <h1>❄️ 雪梅 <small>四年级上册 · 第三单元</small></h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 左侧/上方：知识点 -->
+            <div class="knowledge-area scrollable" id="knowledgeArea">
+                <!-- 模块1 课文档案 -->
+                <div class="module">
+                    <div class="module-title">📁 课文档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">标题</span> 雪梅</p>
+                        <p><span class="tag">年级</span> 四年级上册 第三单元</p>
+                        <p><span class="tag">作者</span> 卢钺（yuè），南宋诗人，生平事迹不详。这首诗是他的代表作，以雪和梅的对比写出了深刻的哲理。</p>
+                        <p><span class="tag">文体</span> 七言绝句 · 哲理诗</p>
+                        <p><span class="tag">背景</span> 这首诗写于南宋时期，通过对雪和梅的对比，表达了诗人对事物各有所长、各有所短的深刻认识，体现了辩证的哲学思想。</p>
+                    </div>
+                </div>
+
+                <!-- 模块2 语文要素 -->
+                <div class="module">
+                    <div class="module-title">🎯 语文要素</div>
+                    <div class="module-content">
+                        <p><strong>📌 单元导语：</strong>“处处留心皆学问。” —— 本单元主题为“观察与发现”。</p>
+                        <p><strong>✨ 阅读要素：</strong> 体会文章准确生动的表达，感受作者连续细致的观察。</p>
+                        <p><strong>✏️ 习作要素：</strong> 进行连续观察，学写观察日记。</p>
+                        <p style="background:#eef6f0; padding:10px 16px; border-radius: 20px; margin-top:8px;">🧒 孩子能懂的话：读古诗的时候，要学习诗人是怎样仔细观察事物、把事物写得生动具体的；写作文的时候，要学会连续观察一样事物，把观察到的变化记录下来。</p>
+                    </div>
+                </div>
+
+                <!-- 模块3 整体感知 -->
+                <div class="module">
+                    <div class="module-title">📖 整体感知</div>
+                    <div class="module-content">
+                        <p><strong>古诗原文：</strong></p>
+                        <div style="background:#f5efe8; padding:16px; border-radius:16px; margin:8px 0; font-size:20px; line-height:2; text-align:center; font-family: 'Georgia', serif;">
+                            雪梅<br/>
+                            [宋] 卢钺<br/>
+                            梅雪争春未肯降，<br/>
+                            骚人阁笔费评章。<br/>
+                            梅须逊雪三分白，<br/>
+                            雪却输梅一段香。
+                        </div>
+                        <p><strong>主要内容：</strong> 这首诗通过“梅”和“雪”争春的拟人化描写，写出了梅的白与雪的香各有特色，告诉人们事物各有所长，不要拿一方的短处比另一方的长处。</p>
+                        <p><strong>结构梳理：</strong><br/>
+                            <span class="tag">前两句（叙事）</span> 梅雪争春，诗人难以评判高低。<br/>
+                            <span class="tag">后两句（说理）</span> 梅比雪少三分白，雪比梅少一段香——各有优势，各有不足。</p>
+                        <p><strong>中心思想：</strong> 通过“梅”“雪”的对比，说明万事万物各有所长、各有所短，要善于取长补短，不要盲目比较。</p>
+                        <p><strong>作者情感：</strong> 对自然之美的欣赏，对人生哲理的思考与领悟。</p>
+                    </div>
+                </div>
+
+                <!-- 模块4 语言积累 -->
+                <div class="module">
+                    <div class="module-title">📚 语言积累</div>
+                    <div class="module-content">
+                        <p><strong>✏️ 会写字（含拼音·组词）</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">梅 méi <span class="pinyin">梅树</span></span>
+                            <span class="word-item">雪 xuě <span class="pinyin">冰雪</span></span>
+                            <span class="word-item">争 zhēng <span class="pinyin">争取</span></span>
+                            <span class="word-item">降 xiáng <span class="pinyin">降服</span></span>
+                            <span class="word-item">骚 sāo <span class="pinyin">骚客</span></span>
+                            <span class="word-item">阁 gé <span class="pinyin">楼阁</span></span>
+                            <span class="word-item">评 píng <span class="pinyin">评价</span></span>
+                            <span class="word-item">章 zhāng <span class="pinyin">文章</span></span>
+                            <span class="word-item">逊 xùn <span class="pinyin">逊让</span></span>
+                            <span class="word-item">输 shū <span class="pinyin">输送</span></span>
+                        </div>
+                        <p><strong>📌 重点词语</strong></p>
+                        <div class="word-grid">
+                            <span class="word-item">争春 <span class="pinyin">zhēng chūn</span> 争着表现春天的美好</span>
+                            <span class="word-item">降 <span class="pinyin">xiáng</span> 服输、认输</span>
+                            <span class="word-item">骚人 <span class="pinyin">sāo rén</span> 诗人</span>
+                            <span class="word-item">评章 <span class="pinyin">píng zhāng</span> 品评、评价</span>
+                            <span class="word-item">逊 <span class="pinyin">xùn</span> 差、不如</span>
+                            <span class="word-item">输 <span class="pinyin">shū</span> 输给、比不过</span>
+                        </div>
+                        <p><strong>🌸 诗意赏析</strong></p>
+                        <div class="sentence-box">“梅雪争春未肯降”—— 用拟人手法，把梅花和雪花当作争春的选手，谁也不肯认输。</div>
+                        <div class="sentence-box">“骚人阁笔费评章”—— 诗人放下笔，难以评判梅和雪谁更美，说明两者都很好。</div>
+                        <div class="sentence-box">“梅须逊雪三分白”—— 梅花虽然白，但比雪要差三分白。说明雪更白。</div>
+                        <div class="sentence-box">“雪却输梅一段香”—— 雪虽然白，但没有梅花的香气。说明梅花更香。</div>
+                        <p><strong>✨ 新鲜词句：</strong> “争春”“未肯降”“骚人”“逊”“输”—— 这些词语把梅和雪的对比写得生动形象，又充满哲理。</p>
+                    </div>
+                </div>
+
+                <!-- 模块5 深度理解（含答案，点击展开） -->
+                <div class="module">
+                    <div class="module-title">🧠 深度理解 <span style="font-size:16px; font-weight:400; color:#7d7266;">（点击问题看答案）</span></div>
+                    <div class="module-content">
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 内容理解：</strong> 诗中“梅”和“雪”各自有什么优点和不足？
+                            <div class="answer"><span class="label">参考答案：</span>梅花的优点是香（“雪却输梅一段香”），但它的颜色没有雪白（“梅须逊雪三分白”）；雪的优点是白，但它没有梅花的香气。两者各有所长，各有所短。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 推断探究：</strong> “梅雪争春未肯降”用了什么修辞手法？这样写有什么好处？
+                            <div class="answer"><span class="label">参考答案：</span>用了拟人的修辞手法，把梅花和雪花当作在比赛的人，谁也不肯认输。这样写让诗句更生动有趣，把梅和雪的竞争写得活灵活现。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 表达方式：</strong> 诗人通过“梅”和“雪”的对比想告诉我们什么道理？
+                            <div class="answer"><span class="label">参考答案：</span>告诉我们要辩证地看问题——每种事物都有自己的优点和缺点，不要拿别人的短处比自己的长处，也不要拿自己的短处比别人的长处。要学会互相欣赏、取长补短。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 批判思维：</strong> 你觉得“梅”和“雪”谁更美？诗人为什不直接告诉我们答案？
+                            <div class="answer"><span class="label">参考答案：</span>两者各有各的美：雪白而梅香，很难说谁更美。诗人不直接告诉我们答案，是为了让我们自己思考——美是多样的，每个人、每样事物都有自己的独特之处，不应该简单比较。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                        <div class="deep-q" onclick="toggleAnswer(this)">
+                            <strong>❓ 联系生活：</strong> 你身边有没有像“梅”和“雪”这样各有所长的同学或朋友？说说他们各自的长处。
+                            <div class="answer"><span class="label">参考答案：</span>（示例）我的好朋友小明数学特别好，但语文稍微弱一些；小红的语文特别好，作文经常被老师表扬。他们就像梅和雪，各有长处，互相学习就能变得更好。</div>
+                            <div class="hint">👆 点击展开答案</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块6 拓展链接 -->
+                <div class="module">
+                    <div class="module-title">🔗 拓展链接</div>
+                    <div class="module-content">
+                        <p>📖 梅花与雪的文化意象：梅花在中国传统文化中象征坚韧不拔、高洁脱俗；雪象征纯洁、寒冷。两者常被一起描绘，构成“踏雪寻梅”的经典画面。</p>
+                        <p>📚 推荐阅读：王安石《梅花》“墙角数枝梅，凌寒独自开”——感受梅花不畏严寒的品格。</p>
+                        <p>🌿 卢钺其人：卢钺是南宋诗人，虽然生平不详，但这首《雪梅》因蕴含深刻哲理而流传千古，成为小学语文的经典篇目。</p>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin: 12px 0 6px;">
+                    <button class="btn-primary" id="startGameBtn">🚀 开始挑战 · 闯关答题</button>
+                </div>
+            </div>
+
+            <!-- 右侧/下方：游戏区 -->
+            <div class="game-area" id="gameArea">
+                <div class="game-header">
+                    <span style="font-size:20px; font-weight:500;">🎮 闯关答题</span>
+                    <span id="questionCounter" style="background:#f0e5d8; padding:4px 18px; border-radius:60px;">1 / 12</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+                </div>
+
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button class="btn-primary" id="nextBtn" style="padding:10px 28px; font-size:18px;" disabled>下一题 →</button>
+                    <button class="btn-primary" id="resetBtn" style="padding:10px 28px; font-size:18px; background:#e3d7cc; box-shadow:0 4px 0 #c6b7a8;">🔄 重新挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---- 深度理解答案折叠功能 ----
+        function toggleAnswer(el) {
+            const answer = el.querySelector('.answer');
+            const hint = el.querySelector('.hint');
+            if (answer) {
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    if (hint) hint.style.display = 'none';
+                } else {
+                    answer.style.display = 'none';
+                    if (hint) hint.style.display = 'block';
+                }
+            }
+        }
+
+        // ---- 游戏逻辑 ----
+        (function() {
+            // 丰富题库（40道，涵盖多方面）
+            const fullQuestionBank = [
+                // 基础·读音
+                { id: 1, type: '基础·读音', question: '“雪梅”的“梅”正确读音是？', options: ['A. méi', 'B. meí', 'C. měi'],
+                    answer: 0, explanation: '“梅”读 méi，指梅花。' },
+                { id: 2, type: '基础·读音', question: '“未肯降”的“降”正确读音是？', options: ['A. xiáng', 'B. jiàng', 'C. xiàng'],
+                    answer: 0, explanation: '“降”这里读 xiáng，指服输、认输。' },
+                { id: 3, type: '基础·读音', question: '“骚人”的“骚”正确读音是？', options: ['A. sāo', 'B. shāo', 'C. sǎo'],
+                    answer: 0, explanation: '“骚”读 sāo，指诗人。' },
+                { id: 4, type: '基础·读音', question: '“逊三分”的“逊”正确读音是？', options: ['A. xùn', 'B. sùn', 'C. xūn'],
+                    answer: 0, explanation: '“逊”读 xùn，指差、不如。' },
+
+                // 基础·词语
+                { id: 5, type: '基础·词语', question: '“争春”在诗中的意思是？', options: ['A. 争夺春天', 'B. 争着表现春天的美好', 'C. 春天的比赛'],
+                    answer: 1, explanation: '“争春”指梅和雪争着表现春天的美好。' },
+                { id: 6, type: '基础·词语', question: '“骚人”在诗中指什么？', options: ['A. 诗人', 'B. 骚乱的人', 'C. 文人墨客'],
+                    answer: 0, explanation: '“骚人”是诗人的别称。' },
+                { id: 7, type: '基础·词语', question: '“逊”在诗中的意思是？', options: ['A. 谦逊', 'B. 差、不如', 'C. 退让'],
+                    answer: 1, explanation: '“逊”这里指差、不如。' },
+
+                // 理解·细节
+                { id: 8, type: '理解·细节', question: '诗中“梅”和“雪”在做什么？', options: ['A. 比美', 'B. 争春', 'C. 打架'],
+                    answer: 1, explanation: '“梅雪争春未肯降”——它们在争春。' },
+                { id: 9, type: '理解·细节', question: '诗人对梅和雪的评价是什么？', options: ['A. 梅更好', 'B. 雪更好', 'C. 各有优点，难以评判'],
+                    answer: 2, explanation: '“骚人阁笔费评章”——诗人难以评判。' },
+                { id: 10, type: '理解·细节', question: '梅比雪少了什么？', options: ['A. 一段香', 'B. 三分白', 'C. 一段红'],
+                    answer: 1, explanation: '“梅须逊雪三分白”——梅比雪少三分白。' },
+
+                // 理解·推断
+                { id: 11, type: '理解·推断', question: '“雪却输梅一段香”说明什么？', options: ['A. 雪不够白', 'B. 雪没有梅花的香气', 'C. 雪很冷'],
+                    answer: 1, explanation: '说明雪虽然白，但没有香气。' },
+
+                // 深度·表达
+                { id: 12, type: '深度·表达', question: '“梅雪争春未肯降”用了什么修辞手法？', options: ['A. 比喻', 'B. 拟人', 'C. 夸张'],
+                    answer: 1, explanation: '把梅和雪当作人来写，用了拟人修辞。' },
+                { id: 13, type: '深度·表达', question: '“梅须逊雪三分白，雪却输梅一段香”用了什么手法？', options: ['A. 对比', 'B. 比喻',
+                        'C. 排比'
+                    ], answer: 0, explanation: '用梅和雪进行对比，写出各自的特点。' },
+
+                // 深度·批判
+                { id: 14, type: '深度·批判', question: '这首诗告诉我们什么道理？', options: ['A. 梅花比雪好', 'B. 雪比梅花好',
+                        'C. 事物各有所长，要全面看待'
+                    ], answer: 2, explanation: '告诉我们每种事物都有自己的优点和缺点。' },
+
+                // 语文要素
+                { id: 15, type: '语文要素', question: '从诗中可以看出诗人观察细致，以下哪句最能体现？', options: ['A. “梅雪争春未肯降”',
+                        'B. “梅须逊雪三分白，雪却输梅一段香”', 'C. 以上都是'
+                    ], answer: 2, explanation: '两句都体现了诗人细致的观察。' },
+                { id: 16, type: '语文要素', question: '学习本单元，我们要练习“连续观察”，诗人观察了梅和雪的哪些方面？', options: ['A. 颜色和香气',
+                        'B. 形状和大小', 'C. 高矮和胖瘦'
+                    ], answer: 0, explanation: '诗人观察了梅和雪的颜色（白）和香气。' },
+
+                // 拓展·生活
+                { id: 17, type: '拓展·生活', question: '你还知道哪些写梅花的诗？', options: ['A. 王安石《梅花》', 'B. 王维《杂诗》',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '王安石《梅花》、王维《杂诗》都写过梅花。' },
+                { id: 18, type: '拓展·生活', question: '你的同学中有人数学好有人语文好，就像诗中的梅和雪，你应该怎么做？', options: ['A. 只和数学好的同学玩',
+                        'B. 和同学们互相学习', 'C. 不理成绩差的同学'
+                    ], answer: 1, explanation: '应该互相学习，取长补短。' },
+
+                // 补充更多
+                { id: 19, type: '基础·词语', question: '“阁笔”的意思是？', options: ['A. 放下笔', 'B. 拿起笔', 'C. 扔掉笔'],
+                    answer: 0, explanation: '“阁笔”指放下笔，因为难以评判。' },
+                { id: 20, type: '理解·细节', question: '诗中“骚人”为什么要“阁笔”？', options: ['A. 因为手累了', 'B. 因为难以评判梅雪谁更美',
+                        'C. 因为不想写了'
+                    ], answer: 1, explanation: '因为梅和雪各有优点，难以评判谁更好。' },
+                { id: 21, type: '深度·表达', question: '“梅须逊雪三分白”中“逊”用得好在哪里？', options: ['A. 写出了梅比雪少白', 'B. 写出了梅很谦虚',
+                        'C. 写出了雪很骄傲'
+                    ], answer: 0, explanation: '“逊”准确写出了梅在“白”这个方面不如雪。' },
+                { id: 22, type: '语文要素', question: '从诗中你学到了什么观察方法？', options: ['A. 要观察事物的不同方面', 'B. 只观察一个方面',
+                        'C. 只看表面'
+                    ], answer: 0, explanation: '诗人既观察了颜色，又观察了香气。' },
+                { id: 23, type: '拓展·生活', question: '如果你要写一种花，你会写它的哪些特点？', options: ['A. 颜色、形状、气味', 'B. 只写颜色',
+                        'C. 只写形状'
+                    ], answer: 0, explanation: '写一种花可以从颜色、形状、气味等多方面写。' },
+                { id: 24, type: '基础·读音', question: '“评章”的“评”正确读音是？', options: ['A. píng', 'B. pīng', 'C. pìn'],
+                    answer: 0, explanation: '“评”读 píng，指评价、品评。' },
+                { id: 25, type: '理解·细节', question: '“雪却输梅一段香”中“输”的意思是？', options: ['A. 输赢', 'B. 比不过', 'C. 输送'],
+                    answer: 1, explanation: '“输”这里指比不过、不如。' },
+                { id: 26, type: '深度·批判', question: '你觉得诗中的“梅”和“雪”谁赢了？', options: ['A. 梅赢了', 'B. 雪赢了', 'C. 没有输赢，各有优点'],
+                    answer: 2, explanation: '两者各有优点，没有输赢。' },
+                { id: 27, type: '语文要素', question: '诗人观察了梅和雪的哪些特点？', options: ['A. 颜色和香气', 'B. 形状和大小', 'C. 高矮和胖瘦'],
+                    answer: 0, explanation: '诗人观察了梅和雪的“白”和“香”。' },
+                { id: 28, type: '拓展·生活', question: '你从这首诗中得到什么启发？', options: ['A. 每个人都有自己的优点', 'B. 要学会欣赏别人',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '这首诗启发我们要看到每个人的优点。' },
+                { id: 29, type: '基础·词语', question: '“三分白”中“三分”的意思是？', options: ['A. 三份', 'B. 一些、一点', 'C. 三种'],
+                    answer: 1, explanation: '“三分”这里指一些、一点，不是确数。' },
+                { id: 30, type: '理解·推断', question: '诗人写这首诗时的心情可能是什么样的？', options: ['A. 纠结、思考', 'B. 高兴、兴奋',
+                        'C. 悲伤、难过'
+                    ], answer: 0, explanation: '诗人在思考如何评判梅和雪，心情是纠结的。' },
+                { id: 31, type: '深度·表达', question: '“一段香”中的“一段”用得好在哪里？', options: ['A. 写出了香气的长度', 'B. 写出了香气是有形的',
+                        'C. 用通感手法，把无形的香气写得有形'
+                    ], answer: 2, explanation: '“一段”把无形的香气写得具体可感。' },
+                { id: 32, type: '语文要素', question: '学了这首诗，你觉得“观察”对写诗有什么帮助？', options: ['A. 能发现事物的细节', 'B. 能写出真实感受',
+                        'C. 以上都是'
+                    ], answer: 2, explanation: '观察细致才能写出真实、生动的诗句。' },
+                { id: 33, type: '拓展·生活', question: '你还知道哪些写雪的诗？', options: ['A. 岑参《白雪歌送武判官归京》',
+                        'B. 柳宗元《江雪》', 'C. 以上都是'
+                    ], answer: 2, explanation: '《白雪歌送武判官归京》和《江雪》都是写雪的名诗。' },
+                { id: 34, type: '理解·细节', question: '“未肯降”中“降”的意思是？', options: ['A. 降落', 'B. 服输、认输', 'C. 下降'],
+                    answer: 1, explanation: '“降”这里指服输、认输。' },
+                { id: 35, type: '深度·批判', question: '你觉得“梅”和“雪”的比较公平吗？为什么？', options: ['A. 公平，因为它们都代表冬天的美',
+                        'B. 不公平，因为梅和雪不是同类', 'C. 不清楚'
+                    ], answer: 0, explanation: '梅和雪都是冬天的象征，比较它们的白和香是有意义的。' },
+                { id: 36, type: '语文要素', question: '如果你要观察一种自然现象，你会怎么做？', options: ['A. 从多角度观察', 'B. 只看一眼',
+                        'C. 只记录不思考'
+                    ], answer: 0, explanation: '从多角度观察才能全面了解。' },
+                { id: 37, type: '基础·读音', question: '“章”正确读音是？', options: ['A. zhāng', 'B. zāng', 'C. zhàn'],
+                    answer: 0, explanation: '“章”读 zhāng，指文章、篇章。' },
+                { id: 38, type: '理解·细节', question: '诗人为什么“阁笔”？', options: ['A. 因为写累了', 'B. 因为难以评判', 'C. 因为不想写了'],
+                    answer: 1, explanation: '因为梅和雪各有优点，难分高下。' },
+                { id: 39, type: '深度·表达', question: '“梅须逊雪三分白，雪却输梅一段香”这两句诗的结构有什么特点？', options: ['A. 对仗工整',
+                        'B. 意思重复', 'C. 没有特点'
+                    ], answer: 0, explanation: '两句形成对仗，句式工整，对比鲜明。' },
+                { id: 40, type: '拓展·生活', question: '如果你要比较两个事物，你会注意什么？', options: ['A. 它们的相同点和不同点', 'B. 只看一个方面',
+                        'C. 随便比较'
+                    ], answer: 0, explanation: '比较事物要全面，既看相同点，也看不同点。' },
+            ];
+
+            // 游戏状态
+            let currentQuestions = [];
+            let currentIndex = 0;
+            let stars = 0;
+            let userAnswers = [];
+            let quizFinished = false;
+
+            const starDisplay = document.getElementById('starDisplay');
+            const questionCounter = document.getElementById('questionCounter');
+            const progressFill = document.getElementById('progressFill');
+            const dynamicQuestion = document.getElementById('dynamicQuestion');
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const startBtn = document.getElementById('startGameBtn');
+
+            function pickRandomQuestions() {
+                const byType = {};
+                fullQuestionBank.forEach(q => {
+                    const t = q.type.split('·')[0];
+                    if (!byType[t]) byType[t] = [];
+                    byType[t].push(q);
+                });
+                const selected = [];
+                const types = ['基础', '理解', '深度', '语文要素', '拓展'];
+                types.forEach(t => {
+                    if (byType[t] && byType[t].length > 0) {
+                        const shuffled = [...byType[t]].sort(() => Math.random() - 0.5);
+                        for (let i = 0; i < Math.min(2, shuffled.length); i++) {
+                            selected.push(shuffled[i]);
+                        }
+                    }
+                });
+                const remaining = fullQuestionBank.filter(q => !selected.includes(q));
+                const shuffledRemaining = remaining.sort(() => Math.random() - 0.5);
+                while (selected.length < 12 && shuffledRemaining.length > 0) {
+                    selected.push(shuffledRemaining.pop());
+                }
+                return selected.sort(() => Math.random() - 0.5);
+            }
+
+            function updateStars() {
+                starDisplay.textContent = '⭐ ' + stars;
+            }
+
+            function renderQuestion() {
+                if (quizFinished) {
+                    renderResultPanel();
+                    return;
+                }
+                const q = currentQuestions[currentIndex];
+                if (!q) return;
+                const answered = userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null;
+                const selectedIdx = userAnswers[currentIndex];
+
+                let html = `<div class="question-text">${currentIndex+1}. ${q.question}</div><div class="options">`;
+                q.options.forEach((opt, idx) => {
+                    let cls = 'option';
+                    if (answered) {
+                        cls += ' disabled';
+                        if (idx === q.answer) cls += ' selected-correct';
+                        else if (idx === selectedIdx && idx !== q.answer) cls += ' selected-wrong';
+                    }
+                    html += `<div class="${cls}" data-optindex="${idx}">${opt}</div>`;
+                });
+                html += `</div>`;
+
+                if (answered) {
+                    const isCorrect = (selectedIdx === q.answer);
+                    const icon = isCorrect ? '✅' : '❌';
+                    const msgs = ['太棒啦！', '真厉害！', '你真是个小天才！'];
+                    const errMsgs = ['再想想哦！', '没关系，看看解析吧！', '加油，你可以的！'];
+                    const msg = isCorrect ? msgs[Math.floor(Math.random() * msgs.length)] : errMsgs[Math.floor(Math
+                    .random() * errMsgs.length)];
+                    const explain = q.explanation;
+                    const correctAns = q.options[q.answer];
+                    html += `<div class="feedback"><span class="${isCorrect ? 'correct' : 'wrong'}">${icon} ${msg}</span><br/>`;
+                    if (!isCorrect) {
+                        html += `正确答案：${correctAns}<br/>`;
+                    }
+                    html += `📖 ${explain}</div>`;
+                    if (isCorrect && !window._starAddedForQ) {
+                        window._starAddedForQ = true;
+                        stars++;
+                        updateStars();
+                        triggerConfetti();
+                    }
+                    if (!isCorrect) {
+                        document.querySelector('.question-box').classList.add('shake');
+                        setTimeout(() => {
+                            document.querySelector('.question-box').classList.remove('shake');
+                        }, 400);
+                    }
+                } else {
+                    html += `<div class="feedback" style="background:transparent; border-left-color:transparent;">💡 选择一个选项吧</div>`;
+                }
+
+                dynamicQuestion.innerHTML = html;
+
+                if (!answered) {
+                    document.querySelectorAll('.option').forEach(el => {
+                        el.addEventListener('click', function(e) {
+                            const idx = parseInt(this.dataset.optindex);
+                            if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !==
+                                null) return;
+                            userAnswers[currentIndex] = idx;
+                            window._starAddedForQ = false;
+                            renderQuestion();
+                            updateProgressAndCounter();
+                            nextBtn.disabled = false;
+                            if (idx === q.answer) {
+                                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                                window._autoNextTimer = setTimeout(() => {
+                                    goToNext();
+                                }, 1200);
+                            }
+                        });
+                    });
+                }
+                updateProgressAndCounter();
+            }
+
+            function updateProgressAndCounter() {
+                const total = currentQuestions.length;
+                const answeredCount = userAnswers.filter(a => a !== undefined && a !== null).length;
+                questionCounter.textContent = `${currentIndex+1} / ${total}`;
+                const pct = Math.round((answeredCount / total) * 100);
+                progressFill.style.width = pct + '%';
+                if (answeredCount === total && !quizFinished) {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function renderResultPanel() {
+                const total = currentQuestions.length;
+                let correct = 0;
+                let detailHtml = '';
+                for (let i = 0; i < total; i++) {
+                    const ans = userAnswers[i];
+                    const q = currentQuestions[i];
+                    const isCorrect = (ans === q.answer);
+                    if (isCorrect) correct++;
+                    const icon = isCorrect ? '✅' : '❌';
+                    detailHtml +=
+                        `<div class="review-item"><span>${i+1}. ${q.question.slice(0,20)}...</span> <span>${icon} ${isCorrect ? '正确' : '错误'}</span></div>`;
+                }
+                const rate = Math.round((correct / total) * 100);
+                let badge = '💪 继续加油哦！';
+                if (rate === 100) badge = '🏆 课文小博士';
+                else if (rate >= 80) badge = '🌟 阅读小达人';
+                else if (rate >= 60) badge = '📖 勤奋小读者';
+
+                let html = `
+                    <div class="result-panel">
+                        <div class="big-number">${correct} / ${total}</div>
+                        <div style="font-size:20px;">正确率 ${rate}%</div>
+                        <div class="progress-container" style="width:80%; margin:12px auto;">
+                            <div class="progress-fill" style="width:${rate}%; background:#6daa8a;"></div>
+                        </div>
+                        <div class="badge">${badge}</div>
+                        <div style="margin-top:20px; max-height:200px; overflow-y:auto; text-align:left;">
+                            ${detailHtml}
+                        </div>
+                        <div style="margin-top:16px; font-size:18px;">⭐ 获得星星 ${stars} 颗</div>
+                    </div>
+                `;
+                dynamicQuestion.innerHTML = html;
+                questionCounter.textContent = `✅ 完成`;
+                progressFill.style.width = '100%';
+                nextBtn.disabled = true;
+            }
+
+            function triggerConfetti() {
+                const emojis = ['🌟', '✨', '⭐', '🌈', '🎉'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const span = document.createElement('span');
+                        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        span.style.position = 'fixed';
+                        span.style.left = (10 + Math.random() * 80) + '%';
+                        span.style.top = (10 + Math.random() * 30) + '%';
+                        span.style.fontSize = (25 + Math.random() * 45) + 'px';
+                        span.style.pointerEvents = 'none';
+                        span.style.zIndex = '999';
+                        span.style.transition = 'all 1s ease-out';
+                        span.style.opacity = '1';
+                        document.body.appendChild(span);
+                        setTimeout(() => {
+                            span.style.opacity = '0';
+                            span.style.transform = `translateY(-${100+Math.random()*200}px) rotate(${Math.random()*720}deg)`;
+                        }, 50);
+                        setTimeout(() => span.remove(), 1100);
+                    }, i * 100);
+                }
+            }
+
+            function goToNext() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                if (quizFinished) return;
+                if (userAnswers[currentIndex] === undefined || userAnswers[currentIndex] === null) return;
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                    if (userAnswers[currentIndex] !== undefined && userAnswers[currentIndex] !== null) {
+                        nextBtn.disabled = false;
+                    }
+                } else {
+                    quizFinished = true;
+                    renderQuestion();
+                    nextBtn.disabled = true;
+                }
+            }
+
+            function resetGame() {
+                if (window._autoNextTimer) {
+                    clearTimeout(window._autoNextTimer);
+                    window._autoNextTimer = null;
+                }
+                currentQuestions = pickRandomQuestions();
+                currentIndex = 0;
+                stars = 0;
+                userAnswers = new Array(currentQuestions.length).fill(null);
+                quizFinished = false;
+                window._starAddedForQ = false;
+                updateStars();
+                nextBtn.disabled = true;
+                renderQuestion();
+                updateProgressAndCounter();
+            }
+
+            function initGame() {
+                resetGame();
+                document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            startBtn.addEventListener('click', initGame);
+            nextBtn.addEventListener('click', goToNext);
+            resetBtn.addEventListener('click', function() {
+                resetGame();
+            });
+
+            resetGame();
+        })();
+    </script>
+</body>
+</html>

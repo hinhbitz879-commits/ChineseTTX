@@ -1,0 +1,6 @@
+{
+  "name": "小学语文知识点提前学",
+  "description": "部编版小学语文1-6年级课文与五个学习板块提前自主学习系统，提供全书进度统计、进度持久化及未学清单导出。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

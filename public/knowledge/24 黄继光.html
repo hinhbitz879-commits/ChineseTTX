@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>🎖️ 24 黄继光 · 深度预习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fdfaf6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(185, 28, 28, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+        }
+
+        .app {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 36px;
+            box-shadow: 0 10px 30px rgba(127, 29, 29, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 24px;
+            border: 1px solid #fee2e2;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 3px dashed #b91c1c;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #991b1b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #64748b;
+        }
+
+        .star-box {
+            background: #fef2f2;
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 18px;
+            border: 1px solid #fee2e2;
+            color: #b91c1c;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        @media (min-width: 900px) {
+            .row {
+                flex-direction: row;
+            }
+            .knowledge-area {
+                flex: 0 0 50%;
+                max-height: 800px;
+                overflow-y: auto;
+                padding-right: 12px;
+            }
+            .game-area {
+                flex: 1;
+            }
+        }
+
+        .knowledge-area, .game-area {
+            background: #fffdfa;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #fecaca;
+        }
+
+        .module {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border-left: 5px solid #b91c1c;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+        }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #991b1b;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #fca5a5;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #374151;
+        }
+
+        .highlight-box {
+            background: #fff5f5;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.8;
+            border: 1px solid #fecaca;
+            margin: 10px 0;
+            color: #991b1b;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #475569;
+            margin-right: 4px;
+            font-weight: 600;
+        }
+
+        .click-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid #b91c1c;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .click-card:hover {
+            background: #fff5f5;
+        }
+
+        .click-card .question {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .click-card .hint-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .click-card .answer-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #fff5f5;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #991b1b;
+            border-left: 3px solid #ef4444;
+        }
+
+        .btn-primary {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #991b1b;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #b91c1c;
+            transition: width 0.3s;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option.selected-correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .option.selected-wrong {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #475569;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .result-panel {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-panel .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <h1>
+                🎖️ 24 黄继光
+                <small>四年级下册 · 第七单元 · 第24课</small>
+            </h1>
+            <div class="star-box" id="starDisplay">⭐ 0</div>
+        </div>
+
+        <div class="row">
+            <!-- 知识点区域 -->
+            <div class="knowledge-area">
+                <div class="module">
+                    <div class="module-title">📌 历史英雄档案</div>
+                    <div class="module-content">
+                        <p><span class="tag">人物</span> 黄继光（1931 - 1952），中国人民志愿军特级英雄。</p>
+                        <p><span class="tag">历史背景</span> 抗美援朝战争（1952年10月，上甘岭战役）。</p>
+                        <p><span class="tag">核心情节</span> 在惨烈的上甘岭高地争夺战中，敌人居高临下的碉堡火力点异常猛烈，爆破队员接连牺牲。眼看天将黎明，大部队进攻受阻。身负重伤且弹药用尽的黄继光为了战斗胜利，决然地扑向敌人的枪眼，用胸膛堵住了火舌，英勇献身。这一惊天动地的壮举为大部队开辟了胜利冲锋的道路。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">✨ 英雄气概语段</div>
+                    <div class="module-content">
+                        <div class="highlight-box">
+                            “黄继光张开双臂，向喷吐着火舌的火力点猛扑过去，用自己的胸膛堵住了敌人的枪眼！”
+                        </div>
+                        <p><strong>【文学品味】：</strong>通过对“扑、堵”等一系列极具张力和动感的瞬间动作描写，将黄继光视死如归、大无畏的英雄主义精神跃然纸上，令人潸然泪下，肃然起敬。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">💡 重点词汇点拨</div>
+                    <div class="module-content">
+                        <p>🔹 <strong>战役：</strong>军队为实现特定战略目的，在一系列战斗中展开的大规模军事行动。</p>
+                        <p>🔹 <strong>匍匐 (pú fú)：</strong>爬行。在文中写出了黄继光身体受重伤时极度艰难却又极其坚决地逼近敌人的状态。</p>
+                        <p>🔹 <strong>狂暴：</strong>暴躁、凶猛而残暴。在文中写出了敌人子弹像暴风雨般扫射的状态。</p>
+                        <p>🔹 <strong>惊天动地：</strong>惊动天地。形容声势极其浩大，或者行为极度悲壮感人。</p>
+                    </div>
+                </div>
+
+                <div class="module">
+                    <div class="module-title">🧠 深度思考（点击卡片）</div>
+                    <div class="module-content">
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 战斗在什么样的情况下陷入了极端的危急关头？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                ① <strong>时间紧迫：</strong>临近天亮，如果黎明前不能攻下高地，整个战役计划将受阻。<br/>
+                                ② <strong>伤亡惨重：</strong>爆破小组多名战友牺牲，黄继光自己也身负多处重伤，没有了爆破器材。<br/>
+                                ③ <strong>敌人火力极猛：</strong>暗堡里的机枪发了疯似地扫射，压制得大部队抬不起头来。
+                            </div>
+                        </div>
+                        <div class="click-card" onclick="toggleAnswer(this)">
+                            <div class="question">❓ 黄继光的壮举给我们留下了什么精神遗产？</div>
+                            <div class="hint-text">点击查看</div>
+                            <div class="answer-box">
+                                留下了崇高的<strong>爱国主义精神</strong>和<strong>革命英雄主义气概</strong>。他为了祖国、人民和朝鲜的和平，不畏牺牲、敢于担当的浩然正气，生生不息。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互动游戏区域 -->
+            <div class="game-area">
+                <div class="game-header">
+                    <span style="font-weight: 700; color: #b91c1c;">🎮 上甘岭英魂挑战赛</span>
+                    <span id="questionCounter">1 / 4</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-box" id="questionBox">
+                    <div id="dynamicQuestion"></div>
+                </div>
+                <div style="margin-top:12px; display:flex; justify-content: space-between;">
+                    <button class="btn-primary" id="resetBtn">🔄 重置</button>
+                    <button class="btn-primary" id="nextBtn" disabled>下一题 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(el) {
+            const answerBox = el.querySelector('.answer-box');
+            if (answerBox) {
+                answerBox.style.display = answerBox.style.display === 'block' ? 'none' : 'block';
+            }
+        }
+
+        const questions = [
+            {
+                question: '课文《黄继光》中，英雄牺牲所在的著名战役名称是？',
+                options: ['A. 上甘岭战役', 'B. 台儿庄大捷', 'C. 飞夺泸定桥', 'D. 百团大战'],
+                answer: 0,
+                explanation: '黄继光在上甘岭战役中，为了打下敌人的597.9高地而英勇牺牲。'
+            },
+            {
+                question: '黄继光用生命开辟道路时的具体壮举动作是？',
+                options: ['A. 用红旗引开敌人的视线', 'B. 扑在战友身上挡住弹片', 'C. 张开双臂用胸膛死死堵住敌人的机枪眼', 'D. 架起大炮炸飞了碉堡'],
+                answer: 1,
+                explanation: '在爆破手雷用尽、身负重伤的绝境中，黄继光用肉身堵住了狂扫的机枪，为战友开辟了胜利道路。'
+            },
+            {
+                question: '当黄继光身负重伤，“艰难地匍匐前进”时，“匍匐”在文中指？',
+                options: ['A. 高声大喊', 'B. 趴在地上爬行', 'C. 迅速奔跑', 'D. 假装倒地不起'],
+                answer: 1,
+                explanation: '“匍匐”指肚子贴着地面爬行。这描写出黄继光是在没有力气站立的情况下极度坚韧前进的。'
+            },
+            {
+                question: '课文《黄继光》一文主要赞美了黄继光什么伟大的精神？',
+                options: ['A. 不畏自然险阻的探险精神', 'B. 善于和敌人谈判的交际手腕', 'C. 视死如归、坚贞高洁的爱国主义和革命英雄主义精神', 'D. 勤劳致富的劳动品质'],
+                answer: 2,
+                explanation: '黄继光的行为闪耀着崇高的革命英雄主义和伟大的爱国主义。'
+            }
+        ];
+
+        let currentIndex = 0;
+        let stars = 0;
+
+        const dynamicQuestion = document.getElementById('dynamicQuestion');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const starDisplay = document.getElementById('starDisplay');
+
+        function render() {
+            if (currentIndex >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIndex];
+            questionCounter.textContent = `${currentIndex + 1} / ${questions.length}`;
+            progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+
+            let html = `<div class="question-text">${q.question}</div><div class="options">`;
+            q.options.forEach((opt, idx) => {
+                html += `<div class="option" onclick="selectOption(${idx})">${opt}</div>`;
+            });
+            html += `</div>`;
+            dynamicQuestion.innerHTML = html;
+            nextBtn.disabled = true;
+        }
+
+        window.selectOption = function(idx) {
+            const q = questions[currentIndex];
+            const optionsDiv = document.querySelector('.options');
+            const optionEls = optionsDiv.querySelectorAll('.option');
+            
+            optionEls.forEach((el, i) => {
+                el.classList.add('disabled');
+                if (i === q.answer) {
+                    el.classList.add('selected-correct');
+                } else if (i === idx) {
+                    el.classList.add('selected-wrong');
+                }
+            });
+
+            if (idx === q.answer) {
+                stars++;
+                starDisplay.textContent = `⭐ ${stars}`;
+            }
+
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.innerHTML = `<strong>解析：</strong>${q.explanation}`;
+            document.getElementById('questionBox').appendChild(feedback);
+
+            nextBtn.disabled = false;
+            if (idx === q.answer) {
+                if (window._autoNextTimer) clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = setTimeout(() => {
+                    currentIndex++;
+                    render();
+                }, 1200);
+            }
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex++;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            if (window._autoNextTimer) {
+                clearTimeout(window._autoNextTimer);
+                window._autoNextTimer = null;
+            }
+            currentIndex = 0;
+            stars = 0;
+            starDisplay.textContent = `⭐ ${stars}`;
+            render();
+        });
+
+        function renderResult() {
+            progressFill.style.width = '100%';
+            questionCounter.textContent = `完成`;
+            dynamicQuestion.innerHTML = `
+                <div class="result-panel">
+                    <div class="score">⭐ ${stars} / ${questions.length}</div>
+                    <p style="margin-top: 10px;">英雄不朽！你已经非常深刻地学习并掌握了黄继光的事迹与课本要点！</p>
+                </div>
+            `;
+            nextBtn.disabled = true;
+        }
+
+        render();
+    </script>
+</body>
+</html>
